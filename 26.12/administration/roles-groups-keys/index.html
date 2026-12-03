@@ -1,0 +1,2517 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../sign-in-methods/">
+      
+      
+        <link rel="next" href="../audit-log/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>角色、群組與 key - VegaFlow 文件</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#roles-groups-keys" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../.." title="VegaFlow 文件" class="md-header__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VegaFlow 文件
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              角色、群組與 key
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換為深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換為淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="VegaFlow 文件" class="md-nav__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VegaFlow 文件
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概觀
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物件與關係
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生命週期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一次執行怎麼走
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架構與元件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    權限模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安裝
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    先決條件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝步驟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/openshift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    升級與回滾
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/version/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/flows-and-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 與 Task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/run-and-rerun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執行與重跑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    看執行結果
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/periodic-and-webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    週期執行與 webhook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/members/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 的成員
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自己的帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用 API 做畫面上的事
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/agent-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    讓 AI agent 操作 VF（agent client）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常見問題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    管理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    叢集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安全設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sign-in-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    登入方式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    角色、群組與 key
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    角色、群組與 key
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#platform-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        平台角色
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="平台角色">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        建立與修改
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        刪除
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#builtin-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        內建角色
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assign-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指派角色
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用者群組
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flow-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow 的角色與 Manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Flow 的角色與 Manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flows-without-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flows Without a Manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API key
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-machine-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        建立機器 key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#machine-key-all-flows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帶「管理所有 Flow」的機器 key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        管理者對各種 key 能做什麼
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        key 的格式與認證失敗
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rate-limit-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        限流的例外
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已知限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    稽核紀錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平台服務
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    寄信
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../peers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    締結
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常維運
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    參考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/task/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task 設定規格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用詞表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    撰寫規則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#platform-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        平台角色
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="平台角色">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        建立與修改
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        刪除
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#builtin-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        內建角色
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assign-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指派角色
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用者群組
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flow-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow 的角色與 Manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Flow 的角色與 Manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flows-without-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flows Without a Manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API key
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-machine-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        建立機器 key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#machine-key-all-flows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帶「管理所有 Flow」的機器 key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        管理者對各種 key 能做什麼
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        key 的格式與認證失敗
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rate-limit-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        限流的例外
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已知限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="roles-groups-keys">平台角色、群組與 API key<a class="headerlink" href="#roles-groups-keys" title="Permanent link">&para;</a></h1>
+<p>這一頁說明管理者怎麼管理平台角色、使用者群組、Flow 的 Manager 與 API key。平台角色、Flow 角色、群組與 key 的模型見<a href="../../overview/access/">權限模型</a>；這裡只寫管理畫面上的操作與限制。</p>
+<table>
+<thead>
+<tr>
+<th>畫面</th>
+<th>需要的能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admin Center &gt; VegaFlow Platform Manage Roles</td>
+<td><code>platform.manage_api_keys</code>（角色清單本身經 API 任何登入的人都讀得到，各處的角色下拉選單要用）</td>
+</tr>
+<tr>
+<td>Admin Center &gt; User Groups</td>
+<td><code>platform.manage_user_groups</code></td>
+</tr>
+<tr>
+<td>Admin Center &gt; Flows Without a Manager</td>
+<td><code>platform.administer_all_flows</code></td>
+</tr>
+<tr>
+<td>Admin Center &gt; VegaFlow API Access Control</td>
+<td><code>platform.manage_api_keys</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>platform.manage_api_keys</code>、<code>platform.manage_user_groups</code> 與 <code>platform.manage_users</code> 都可以替自己取得其他權限，只能交給信任的人；完整的清單見<a href="../#powerful-capabilities">先管好這幾項能力</a>。</p>
+<h2 id="platform-roles">平台角色<a class="headerlink" href="#platform-roles" title="Permanent link">&para;</a></h2>
+<p>Admin Center &gt; VegaFlow Platform Manage Roles（<code>/admin_center/platform_roles</code>）列出所有平台角色：</p>
+<table>
+<thead>
+<tr>
+<th>欄</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>名稱與說明；內建角色標有 built-in</td>
+</tr>
+<tr>
+<td>Capabilities</td>
+<td>包含的能力。沒有任何能力時顯示「None — flow-level roles still apply」</td>
+</tr>
+<tr>
+<td>Held by</td>
+<td>有幾個帳號、幾把 key 持有它</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>編輯、刪除；內建角色兩者都不能按</td>
+</tr>
+</tbody>
+</table>
+<h3 id="create-role">建立與修改<a class="headerlink" href="#create-role" title="Permanent link">&para;</a></h3>
+<p>按 <code>Create Role</code>，填 Name、Slug（小寫字母、數字與單一連字號，建立後不能改）、Description，再勾選能力。每個能力旁有一句說明與它的名稱。</p>
+<ul>
+<li>勾選清單列出所有能力，包括給 VF 元件、TI pod watcher 與締結的 VF 用的能力；給人的角色只需要勾管理類的能力，清單見<a href="../../overview/access/#platform-roles">權限模型</a>。</li>
+<li>經 API 送出不存在的能力名稱會被拒絕，不會默默略過。</li>
+<li>修改角色的能力，持有它的每個帳號與 key 從下一個請求起就照新的能力判斷，不需要重新登入。</li>
+</ul>
+<h3 id="delete-role">刪除<a class="headerlink" href="#delete-role" title="Permanent link">&para;</a></h3>
+<ul>
+<li>還有 key 持有的角色不能刪除，回應會列出那些 key；先把 key 改成別的角色或撤銷。</li>
+<li>只有帳號持有的角色可以刪除。那些帳號變成沒有平台角色：仍然可以登入，但沒有任何平台能力；回應會列出他們。</li>
+</ul>
+<h3 id="builtin-roles">內建角色<a class="headerlink" href="#builtin-roles" title="Permanent link">&para;</a></h3>
+<p><code>platform-admin</code>、<code>member</code>、<code>ti-pod-watcher</code>、<code>peer-vf</code> 不能修改或刪除。每次執行資料庫 migration 後，VF 把內建角色的能力重設回程式裡的定義；所以新版本新增的能力會自動加進 <code>platform-admin</code>。要不同的組合，建立新角色。</p>
+<h3 id="assign-role">指派角色<a class="headerlink" href="#assign-role" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>給誰</th>
+<th>在哪裡</th>
+<th>需要的能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>帳號</td>
+<td>Users &gt; 帳號 &gt; Role，見<a href="../accounts/#user-page">帳號</a></td>
+<td><code>platform.manage_users</code></td>
+</tr>
+<tr>
+<td>機器 key</td>
+<td>建立 key 時選；之後經 API 修改</td>
+<td><code>platform.manage_api_keys</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>peer-vf</code> 不能手動指派給帳號或 key，只由締結時 VF 發出的 key 持有，選單裡也不會出現。</p>
+<h2 id="user-groups">使用者群組<a class="headerlink" href="#user-groups" title="Permanent link">&para;</a></h2>
+<p>群組的模型（只授予 Flow 角色、不巢狀、群組 Manager）見<a href="../../overview/access/#user-groups">權限模型</a>。</p>
+<p>Admin Center &gt; User Groups（<code>/admin_center/user_groups</code>）列出<strong>所有</strong>群組，可以篩選 <code>All</code> 或 <code>No enabled Manager</code>（沒有啟用中 Manager 的群組）。</p>
+<ul>
+<li>持有 <code>platform.manage_user_groups</code> 的人，對每個群組都等同群組 Manager：改名、刪除、增減成員、改成員的群組角色，<strong>包括把自己加進任何群組</strong>，因而取得該群組在各 Flow 的角色。</li>
+<li>誰能建立群組由 Security 頁的 <a href="../security-settings/#user-groups">Let anyone create user groups</a> 決定：關閉時只有持有這項能力的人，打開時所有登入的人。建立的人是群組的第一位 Manager。</li>
+<li>群組只能由人操作（瀏覽器或個人 key），機器 key 與系統憑證都被拒絕，因為不是人建立的群組不會有 Manager。</li>
+<li>每個群組至少要有一位 Manager。刪除群組時，它在所有 Flow 上的角色一起刪除，每個 Flow 各記一筆稽核紀錄。</li>
+<li>群組的變動不寄信。</li>
+<li>不是該群組 Manager、靠這項能力做的變更，稽核紀錄的 <code>detail</code> 會帶 <code>by_capability</code>。</li>
+</ul>
+<h2 id="flow-roles">Flow 的角色與 Manager<a class="headerlink" href="#flow-roles" title="Permanent link">&para;</a></h2>
+<p>Flow 的成員平常由該 Flow 的 Manager 在 Flow 的成員對話框管理。管理者有兩條路：</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>platform.administer_all_flows</code></td>
+<td>持有它的<strong>帳號</strong>在每個 Flow 上都是 Manager，可以打開任何 Flow 的成員對話框</td>
+</tr>
+<tr>
+<td><code>platform.manage_users</code></td>
+<td>在 Users &gt; 帳號 &gt; Flow Permissions 編輯這個人在各 Flow 的個人角色</td>
+</tr>
+</tbody>
+</table>
+<p>機器 key 持有 <code>platform.administer_all_flows</code> 時，仍然沒有 Flow 角色，不能管理成員，見<a href="#machine-key-all-flows">帶「管理所有 Flow」的機器 key</a>。</p>
+<p>兩條路都受「每個 Flow 至少要有一位個人 Manager」的限制：經群組或預設角色取得的 Manager 不算。</p>
+<h3 id="flows-without-manager">Flows Without a Manager<a class="headerlink" href="#flows-without-manager" title="Permanent link">&para;</a></h3>
+<p>Admin Center &gt; Flows Without a Manager（<code>/admin_center/flows_without_manager</code>）列出沒有<strong>啟用中</strong>個人 Manager 的 Flow：完全沒有，或個人 Manager 的帳號都已停用。</p>
+<table>
+<thead>
+<tr>
+<th>欄</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flow ID、Flow</td>
+<td>Flow 的 ID 與名稱；名稱連到 Flow 的圖</td>
+</tr>
+<tr>
+<td>Disabled Managers</td>
+<td>已停用的個人 Manager；沒有時顯示 none</td>
+</tr>
+</tbody>
+</table>
+<p>都有 Manager 時顯示「Every flow has an enabled Manager of its own.」。</p>
+<p>處理方式：打開那個 Flow 的成員對話框，把某個人設成 Manager。這張表沒有直接打開成員對話框的連結。帳號被停用（閒置、到期或管理者停用）之後，它管理的 Flow 就可能出現在這裡，定期檢查。</p>
+<h2 id="api-keys">API key<a class="headerlink" href="#api-keys" title="Permanent link">&para;</a></h2>
+<p>Admin Center &gt; VegaFlow API Access Control（<code>/admin_center/api_access</code>）列出這套 VF 上<strong>所有</strong>的 key：</p>
+<table>
+<thead>
+<tr>
+<th>欄</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>名稱</td>
+</tr>
+<tr>
+<td>Prefix</td>
+<td>key 的前 12 個字元（例如 <code>vfk_</code> 開頭）。認證失敗的 log 只記這一段，用它把 log 對回這裡的 key</td>
+</tr>
+<tr>
+<td>Held by</td>
+<td>個人 key 寫擁有者；<code>peer: &lt;VF ID&gt;</code> 是發給締結對象的 key；<code>Cluster &lt;slug&gt;</code> 是那座叢集的 TI pod watcher 用的 key；<code>Unassigned machine key</code> 是一般的機器 key</td>
+</tr>
+<tr>
+<td>Platform Role</td>
+<td>key 上記錄的平台角色，見<a href="#limitations">已知限制</a></td>
+</tr>
+<tr>
+<td>State</td>
+<td>啟用或停用、是否過期、到期時間</td>
+</tr>
+<tr>
+<td>Rate limit</td>
+<td>怎麼計算限流，見<a href="#rate-limit-exceptions">限流的例外</a></td>
+</tr>
+<tr>
+<td>Last used</td>
+<td>最後使用時間，最多每 5 分鐘更新一次。叢集的 VF API key 很久沒用，表示那座叢集的 TI pod watcher 停了</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>停用／啟用、撤銷</td>
+</tr>
+</tbody>
+</table>
+<h3 id="create-machine-key">建立機器 key<a class="headerlink" href="#create-machine-key" title="Permanent link">&para;</a></h3>
+<p>按 <code>Create API Key</code>，建立<strong>不屬於任何人</strong>的機器 key，給腳本或服務使用：</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>用途，只顯示在這張表</td>
+</tr>
+<tr>
+<td>Platform Role</td>
+<td>key 能做的事完全由它決定</td>
+</tr>
+<tr>
+<td>Expires</td>
+<td>選填，ISO 8601 時間；空白表示永不過期</td>
+</tr>
+</tbody>
+</table>
+<p>key 的值只在建立時顯示一次。VF 只存雜湊值，之後沒有任何方法再顯示。</p>
+<h3 id="machine-key-all-flows">帶「管理所有 Flow」的機器 key<a class="headerlink" href="#machine-key-all-flows" title="Permanent link">&para;</a></h3>
+<p>機器 key 沒有 Flow 角色。給它含 <code>platform.administer_all_flows</code> 的角色時，它能做什麼，要看呼叫的是哪一組 API：</p>
+<table>
+<thead>
+<tr>
+<th>能做</th>
+<th>不能做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>列出所有 Flow、Task 與 TI；執行、重跑任何 Task</td>
+<td>經 Task 與 Flow 的 API（<code>/api/manager/</code>）建立、修改或讀取單一的 Flow 與 Task</td>
+</tr>
+<tr>
+<td>經網頁介面用的 API（<code>/api/ui/</code>）讀任何 Flow、Task、TI 的卡片與樹狀圖</td>
+<td>管理 Flow 的成員</td>
+</tr>
+<tr>
+<td>瀏覽、上傳、刪除任何 FlowInstance 共享儲存裡的檔案</td>
+<td>建立 Flow</td>
+</tr>
+<tr>
+<td>設定與刪除任何 Task 的遠端上游</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>也就是說，它經 <code>/api/manager/</code> 讀不到單一的 Flow 與 Task，經 <code>/api/ui/</code> 卻讀得到，而且能改共享儲存的檔案與遠端上游，見<a href="#limitations">已知限制</a>。給機器 key 這種角色之前，要當成它讀得到每個 Flow 的內容、改得了每個 FlowInstance 的共享儲存檔案。要以 Flow 角色操作單一的 Flow 與 Task，用個人 key。權限的三層見<a href="../../overview/access/#layers">權限模型</a>。</p>
+<h3 id="key-actions">管理者對各種 key 能做什麼<a class="headerlink" href="#key-actions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>個人 key</th>
+<th>機器 key</th>
+<th>叢集的 VF API key</th>
+<th>締結用 key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建立</td>
+<td>不能，只有本人在 Account Center 建立</td>
+<td>能</td>
+<td>在叢集頁產生</td>
+<td>由 Peer VegaFlows 頁發出</td>
+</tr>
+<tr>
+<td>停用</td>
+<td>能</td>
+<td>能</td>
+<td>能，先確認</td>
+<td>能，先確認</td>
+</tr>
+<tr>
+<td>重新啟用</td>
+<td><strong>不能</strong>，只有本人能</td>
+<td>能</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td>改到期日</td>
+<td><strong>不能</strong></td>
+<td>能（經 API）</td>
+<td>能（經 API）</td>
+<td>不能</td>
+</tr>
+<tr>
+<td>改平台角色</td>
+<td>見<a href="#limitations">已知限制</a></td>
+<td>能（經 API）</td>
+<td>能（經 API）</td>
+<td>不能</td>
+</tr>
+<tr>
+<td>撤銷（刪除）</td>
+<td>能</td>
+<td>能</td>
+<td>能</td>
+<td>不能，要先結束締結</td>
+</tr>
+<tr>
+<td>設限流例外</td>
+<td>在擁有者帳號的 Security 分頁</td>
+<td>能</td>
+<td>不受限流</td>
+<td>不受限流</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>撤銷之後，任何拿這把 key 的請求立即被拒絕，不能復原。</li>
+<li>停用或撤銷<strong>叢集的 VF API key</strong>，那座叢集的 TI pod watcher 會被拒絕，在那裡執行中的 TI 不再前進，直到重新產生並套用新的 key。畫面會在動作前說明這一點，但不會阻止你：發現 key 外洩時，必須能立即撤銷。</li>
+<li>停用<strong>締結用 key</strong>，對方 VF 對這裡的每個呼叫都被拒絕，締結本身仍在。它的角色與到期日不能改，否則對方會變成這裡的管理者，或在對方不知道的日期突然中斷；要換 key，在 Peer VegaFlows 頁輪換。</li>
+</ul>
+<p><strong>為什麼管理者不能替別人建立、重新啟用個人 key</strong>：個人 key 就是那個人的身分。管理者如果能替別人建立或恢復，就能不經對方的密碼與驗證碼，以對方的身分行事。所以管理者只能停用或刪除，恢復只能由本人做。</p>
+<h3 id="key-format">key 的格式與認證失敗<a class="headerlink" href="#key-format" title="Permanent link">&para;</a></h3>
+<p>key 共 44 個字元：<code>vfk_</code> 加上 40 個英數字。前 12 個字元（含 <code>vfk_</code>）是 prefix，明文存在資料庫、會出現在 log。</p>
+<p>認證失敗時，manager 的 log 寫一行：</p>
+<ul>
+<li>不是 <code>vfk_</code> 開頭：「refused a Bearer credential that is not in VegaFlow API key format」。通常是還在用舊版憑證的 TI pod watcher，重新產生並套用那座叢集的 bundle。</li>
+<li>其他：「refused API key with prefix "<prefix>" (unknown, revoked or expired).」。用 prefix 在這一頁找出是哪一把。</li>
+</ul>
+<h2 id="rate-limit-exceptions">限流的例外<a class="headerlink" href="#rate-limit-exceptions" title="Permanent link">&para;</a></h2>
+<p>限流的三類、開關與每分鐘次數在 <a href="../security-settings/#rate-limits">Security 頁</a>設定；個別的帳號或機器 key 可以另設例外：</p>
+<table>
+<thead>
+<tr>
+<th>給誰</th>
+<th>在哪裡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一個人的瀏覽器 session、他的個人 key（兩類分開設）</td>
+<td>Users &gt; 帳號 &gt; Security 的 <code>API Rate Limit: Browser sessions</code>、<code>API Rate Limit: Personal API keys</code>（需要 <code>platform.manage_users</code>）</td>
+</tr>
+<tr>
+<td>一把機器 key</td>
+<td>API Access 頁那一列的 <code>Change its rate limit</code>（需要 <code>platform.manage_api_keys</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>每個例外三選一：</p>
+<table>
+<thead>
+<tr>
+<th>選項</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Follow the Security page</td>
+<td>照 Security 頁的數字</td>
+</tr>
+<tr>
+<td>Its own number a minute</td>
+<td>自己的數字，1～100000</td>
+</tr>
+<tr>
+<td>No limit</td>
+<td>不限流</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>不能設 0。要擋人，停用帳號或 key。</li>
+<li>某一類的開關在 Security 頁關掉時，那一類的例外都不作用，但會保留到再打開。</li>
+<li>個人 key 計在擁有者身上（他所有個人 key 合計），所以在帳號上設，不在 key 上設。叢集的 VF API key、締結用 key 與 VF 自己的元件不受限流，不能設例外。</li>
+<li>每次改變寫一筆稽核紀錄 <code>rate_limit_exception.changed</code>。</li>
+<li>Users 頁與 API Access 頁都有 <code>With a rate limit exception</code> 篩選，列出有例外的帳號或 key。</li>
+</ul>
+<h2 id="limitations">已知限制<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>帶「管理所有 Flow」的機器 key，兩條權限檢查給的答案不同：Task 與 Flow 的 API（<code>/api/manager/</code>）因為它沒有 Flow 角色而拒絕讀寫單一的 Flow 與 Task；網頁介面用的 API 與遠端上游的 API 只看這項能力，讓它讀任何 Flow、Task、TI 的卡片與樹狀圖，瀏覽、上傳、刪除任何 FlowInstance 的共享儲存檔案，並設定與刪除任何 Task 的遠端上游。見<a href="#machine-key-all-flows">帶「管理所有 Flow」的機器 key</a>。</li>
+<li>API Access 頁的說明寫「A key carries a Platform Role and nothing else」，對個人 key 不成立：個人 key 就是擁有者本人，權限是本人<strong>現在</strong>的平台角色與 Flow 角色。表上個人 key 那一列的 Platform Role，是 key 建立時記下的角色，之後不跟著本人的角色變動，也不影響這把 key 能做什麼；經 API 修改它同樣沒有作用。</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

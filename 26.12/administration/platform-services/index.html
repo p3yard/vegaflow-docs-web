@@ -1,0 +1,3050 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../audit-log/">
+      
+      
+        <link rel="next" href="../mail/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>平台服務 - VegaFlow 文件</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#platform-services" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../.." title="VegaFlow 文件" class="md-header__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VegaFlow 文件
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              平台服務
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換為深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換為淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="VegaFlow 文件" class="md-nav__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VegaFlow 文件
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概觀
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物件與關係
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生命週期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一次執行怎麼走
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架構與元件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    權限模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安裝
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    先決條件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝步驟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/openshift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    升級與回滾
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/version/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/flows-and-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 與 Task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/run-and-rerun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執行與重跑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    看執行結果
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/periodic-and-webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    週期執行與 webhook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/members/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 的成員
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自己的帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用 API 做畫面上的事
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/agent-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    讓 AI agent 操作 VF（agent client）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常見問題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    管理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    叢集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安全設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sign-in-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    登入方式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roles-groups-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    角色、群組與 key
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    稽核紀錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平台服務
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平台服務
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        畫面
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        狀態
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每一列
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="每一列">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        事件的落後量
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#settings-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定從哪裡來
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        存檔
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什麼時候生效
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定一覽
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定一覽">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#settings-db-cleaner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        db-cleaner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-fiss-folder-cleaner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fiss-folder-cleaner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-checkers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩個 TI 檢查程式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-webhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩個 webhook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-auto-rerun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        auto-rerun
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-peer-child-task-trigger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        peer-child-task-trigger
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-fallback-producers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩個事件補送
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-mail-sender" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mail-sender
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        保留期限
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rate-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        限流
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="限流">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rate-limit-valkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        valkey 列
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rate-limit-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        關掉限流
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已知限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    寄信
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../peers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    締結
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常維運
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    參考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/task/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task 設定規格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用詞表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    撰寫規則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        畫面
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        狀態
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每一列
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="每一列">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        事件的落後量
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#settings-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定從哪裡來
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        存檔
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什麼時候生效
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定一覽
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="設定一覽">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#settings-db-cleaner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        db-cleaner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-fiss-folder-cleaner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fiss-folder-cleaner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-checkers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩個 TI 檢查程式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-webhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩個 webhook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-auto-rerun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        auto-rerun
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-peer-child-task-trigger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        peer-child-task-trigger
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-fallback-producers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        兩個事件補送
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-mail-sender" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mail-sender
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        保留期限
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rate-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        限流
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="限流">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rate-limit-valkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        valkey 列
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rate-limit-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        關掉限流
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已知限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="platform-services">平台服務<a class="headerlink" href="#platform-services" title="Permanent link">&para;</a></h1>
+<p><strong>VegaFlow Platform Services Dashboard</strong>（Admin Center，<code>/admin_center/platform_services</code>）列出 VF 自己的背景服務：哪個正常、落後、停擺或失敗，以及每個服務可以在執行中調整的設定。看和改都只需要 <code>platform.manage_platform_services</code> 這一項能力。</p>
+<p>這些狀態從哪裡來（心跳與執行紀錄），見<a href="../../overview/architecture/#health">健康狀態</a>。這一頁寫怎麼讀、怎麼判斷、怎麼調。</p>
+<h2 id="dashboard">畫面<a class="headerlink" href="#dashboard" title="Permanent link">&para;</a></h2>
+<p>每個服務一列，欄位是 Service、State、Last seen、Summary：</p>
+<ul>
+<li><strong>Service</strong>：服務名稱與一句說明。有設定可改的，名稱旁有齒輪；部署時給的預設值沒被採用的，旁邊有警告圖示（見<a href="#settings-source">設定從哪裡來</a>）。</li>
+<li><strong>State</strong>：見<a href="#states">狀態</a>。</li>
+<li><strong>Last seen</strong>：服務最近一次回報的時間，以瀏覽器的時區顯示；「多久以前」以伺服器的時鐘計算，和決定狀態的時鐘相同。</li>
+<li><strong>Summary</strong>：服務自己回報的重點，例如刪了多少、還有多少在等。</li>
+</ul>
+<p>點一列打開這個服務的對話框：它最近一次回報的完整內容、回報的間隔（Reports every）、事件落後量，以及它的設定。</p>
+<p>頁面每 10 秒自動重新整理。自動重新整理預設不算使用者的操作，不會延後閒置登出；要讓它算，打開頁面上的 Monitor Mode（見<a href="../accounts/">帳號</a>）。</p>
+<p><strong>Dashboard 上沒有的東西</strong>：manager 本身（看它的 <code>/healthz</code> 與 <code>/readyz</code>）、資料庫、Kafka、kubectl 沙盒，以及各叢集的 TI pod watcher（看 Admin Center &gt; Clusters，見<a href="../clusters/">叢集</a>）。</p>
+<h2 id="states">狀態<a class="headerlink" href="#states" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>畫面上的字</th>
+<th>意思</th>
+<th>要做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Running</td>
+<td>正常回報，沒有積壓</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Behind</td>
+<td>還在回報，但服務自己說有一部分工作沒做好。原因依服務而不同，例如事件或信件等太久、定期工作有一部分沒能處理（連不上某座叢集或某套締結的 VF、有 TI 沒能標記完成）、取不到 manager 給的計畫；各服務的原因見<a href="#services">每一列</a>。等待時間的門檻多半是該服務自己的設定</td>
+<td>看 Summary 與對話框，找出卡住的對象</td>
+</tr>
+<tr>
+<td>Far behind</td>
+<td>同上，積壓超過較長的門檻</td>
+<td>同上，優先處理</td>
+</tr>
+<tr>
+<td>Cannot measure</td>
+<td>畫面保留了這個字樣，但目前沒有服務會顯示它。量不到落後量時，那一列<strong>不會</strong>變成這個狀態，見<a href="#lag">事件的落後量</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Not reporting</td>
+<td>回報過，但已經超過預期間隔的 3 倍沒有再回報：程式停了、當掉、副本數被縮成 0，或定期工作沒有被排程、被暫停、在時限內被終止而來不及寫紀錄</td>
+<td>故意停掉它時這是正常狀態；否則看 Pod 或 CronJob 的狀態與 log</td>
+</tr>
+<tr>
+<td>Not enabled in this environment</td>
+<td>這個資料庫裡完全沒有這個服務的回報紀錄：它從來沒有在用這個資料庫的環境跑過</td>
+<td>從來沒部署、或從沒啟動過。跑過再停掉的服務不會是這個狀態，而是 Not reporting</td>
+</tr>
+<tr>
+<td>Not set up</td>
+<td>程式活著，但要先完成某個設定才有事做。目前只有寄信程式在郵件伺服器還沒設好時會這樣</td>
+<td>到 SMTP Relay 設定，見<a href="../mail/">寄信</a></td>
+</tr>
+<tr>
+<td>Last run failed</td>
+<td>定期工作執行了，但回報沒做完，對話框寫出錯誤；或寄信程式解不開郵件伺服器的密碼或信件內容</td>
+<td>依錯誤處理</td>
+</tr>
+<tr>
+<td>Not configured</td>
+<td>只有 <code>valkey</code> 列：沒有設定 Valkey 的密碼，限流完全關閉</td>
+<td>見<a href="#rate-limit">限流</a></td>
+</tr>
+<tr>
+<td>Unreachable</td>
+<td>只有 <code>valkey</code> 列：Valkey 沒有回應，限流暫時放行所有請求</td>
+<td>見<a href="#rate-limit">限流</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>資料庫複本</strong>：狀態只看資料庫裡的回報紀錄，不看 Deployment 或副本數。<a href="../../installation/install/#restore-elsewhere">用另一套 VF 的資料庫複本建的環境</a>帶著原環境的回報紀錄，所以在新環境故意停掉的服務，一開始顯示原環境最後的狀態（通常是 Running），超過預期間隔的 3 倍後變成 Not reporting，不會顯示 Not enabled in this environment。每天跑一次的定期工作，可能要三天才變成 Not reporting。</p>
+<p><strong>預期間隔怎麼算</strong>：常駐程式用自己宣告的心跳間隔。定期工作用<strong>最近 5 次執行間隔的中位數</strong>，但不短於程式宣告的間隔（也就是隨附設定的排程）。所以 overlay 把排程改長了，VF 會跟著量到；手動多跑幾次（<code>kubectl create job --from=cronjob/...</code>）也不會讓它被誤判為停擺。對話框的 Reports every 會註明這個數字是不是量出來的。</p>
+<h2 id="services">每一列<a class="headerlink" href="#services" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>服務</th>
+<th>類型</th>
+<th>做什麼</th>
+<th>異常時代表什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>periodic-task-trigger</code></td>
+<td>心跳</td>
+<td>依排程啟動<a href="../../overview/execution/#periodic-trigger">週期觸發</a></td>
+<td>停擺期間排定的時刻不會補跑</td>
+</tr>
+<tr>
+<td><code>delayed-rerun</code></td>
+<td>心跳</td>
+<td>時間到了執行延遲重跑</td>
+<td>預設的重跑規則有延遲，它停了，這些重跑就不會發生</td>
+</tr>
+<tr>
+<td><code>auto-rerun</code></td>
+<td>心跳＋落後量</td>
+<td>依 TI 的狀態變化事件發動自動重跑</td>
+<td>落後＝失敗的 TI 晚重跑；它沒在跑時，其他地方都不會報錯</td>
+</tr>
+<tr>
+<td><code>task-webhook-trigger</code>、<code>flow-webhook-trigger</code></td>
+<td>心跳＋落後量</td>
+<td>送出 Task 與 Flow 的 <a href="../../overview/execution/#webhook">webhook</a></td>
+<td>落後＝webhook 晚送；它沒在跑時，webhook 就停止，其他地方不會報錯</td>
+</tr>
+<tr>
+<td><code>peer-child-task-trigger</code></td>
+<td>心跳＋落後量</td>
+<td><a href="../../overview/execution/#remote-wake">跨 VF 觸發</a>：通知締結的 VF 它的下游該檢查了</td>
+<td>Summary 列出每套締結的 VF 的 <code>sent</code>、<code>refused</code>、<code>missed</code>、<code>waiting</code>；取不到 manager 給的計畫時顯示 <code>no_plan</code> 並為 Behind。見<a href="../peers/">締結</a></td>
+</tr>
+<tr>
+<td><code>ti-status-event-queue-fallback-producer</code>、<code>fi-status-event-queue-fallback-producer</code></td>
+<td>心跳</td>
+<td>把 manager 沒送進 Kafka 的 TI、FI <a href="../../overview/execution/#status-events">狀態變化事件</a>補送進去</td>
+<td>最舊的未送事件等太久時 Behind／Far behind</td>
+</tr>
+<tr>
+<td><code>ti-status-event-queue-consumer-lag-monitor</code>、<code>fi-status-event-queue-consumer-lag-monitor</code></td>
+<td>心跳</td>
+<td>量上面四個訂閱者落後多少</td>
+<td>它停了，那四列的落後量就停在最後一次量到的值，狀態不受影響，見<a href="#lag">事件的落後量</a></td>
+</tr>
+<tr>
+<td><code>mail-sender</code></td>
+<td>心跳</td>
+<td>寄出排隊的信</td>
+<td>最久一封等了 15 分鐘 Behind、2 小時 Far behind；郵件伺服器沒設好時 Not set up。見<a href="../mail/">寄信</a></td>
+</tr>
+<tr>
+<td><code>db-cleaner</code></td>
+<td>執行紀錄，每天</td>
+<td>依保留期限刪除過期的紀錄</td>
+<td>見<a href="#retention">保留期限</a></td>
+</tr>
+<tr>
+<td><code>fiss-folder-cleaner</code></td>
+<td>執行紀錄，每小時</td>
+<td>刪除已刪除 FI 的共享儲存資料夾</td>
+<td>最舊一個等待刪除的資料夾等太久時 Behind／Far behind；Summary 的 <code>refused</code> 是路徑形狀不對、不會自動處理的資料夾，見<a href="../operations/">日常維運</a></td>
+</tr>
+<tr>
+<td><code>ti-job-err-checker</code></td>
+<td>執行紀錄，每 5 分鐘</td>
+<td>把 Job 已失敗或已消失的 TI 標成對應的狀態</td>
+<td>有叢集連不上，或有 TI 所在的叢集已停用時 Behind</td>
+</tr>
+<tr>
+<td><code>ti-issue-timeout-checker</code></td>
+<td>執行紀錄，每 5 分鐘</td>
+<td>把在 <code>PENDING_TO_ISSUE</code> 等太久的 TI 標成 <code>FAILED_TO_ISSUE</code></td>
+<td>有 TI 這一次沒能標記完成時 Behind，Summary 的 <code>report_failed</code>、<code>deferred</code> 寫出數量</td>
+</tr>
+<tr>
+<td><code>cluster-drift-checker</code></td>
+<td>執行紀錄，每 5 分鐘</td>
+<td>檢查到期的叢集上的物件和預期是否一致</td>
+<td>結果標在叢集頁上，見<a href="../clusters/">叢集</a>。有叢集連不上、或結果沒能記下時 Behind</td>
+</tr>
+<tr>
+<td><code>password-expiry-notifier</code></td>
+<td>執行紀錄，每天</td>
+<td>寄信通知 14 天內密碼到期的本機帳號</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>account-disabler</code></td>
+<td>執行紀錄，每小時</td>
+<td>停用已過到期日與閒置太久的帳號</td>
+<td>見<a href="../accounts/">帳號</a></td>
+</tr>
+<tr>
+<td><code>remote-task-parent-mapping-reconciler</code></td>
+<td>執行紀錄，每小時</td>
+<td>和每套締結的 VF 核對遠端上游的關係</td>
+<td>有締結的 VF 沒能核對時 Behind，Summary 寫出原因</td>
+</tr>
+<tr>
+<td><code>valkey</code></td>
+<td>頁面每次讀取時即時檢查，不存</td>
+<td>限流的計數器</td>
+<td>見<a href="#rate-limit">限流</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="lag">事件的落後量<a class="headerlink" href="#lag" title="Permanent link">&para;</a></h3>
+<p><code>auto-rerun</code>、兩個 webhook 與 <code>peer-child-task-trigger</code> 這四個訂閱者，各有一份<strong>落後量</strong>：兩個 lag monitor 每 30 秒從 Kafka 自己的紀錄量一次，看還有幾筆事件沒處理、最舊的一筆等了多久。</p>
+<ul>
+<li>落後量併在訂閱者自己那一列，狀態取兩者中較差的。所以訂閱者整個沒在跑、事件一直堆積時，這一列也看得出來。</li>
+<li>判斷用的是<strong>最舊那一筆等了多久</strong>，不是筆數：一千筆在幾秒內處理完沒問題，一筆卡了一小時才有問題。門檻是各訂閱者自己的設定（預設 5 分鐘 Behind、1 小時 Far behind）。</li>
+<li><strong>量不到落後量時，訂閱者那一列只看它自己的心跳</strong>，不會變成 Behind、也不會顯示 Cannot measure：</li>
+<li>lag monitor 停了：Summary 停在最後一次量到的「N event(s) waiting」，看起來像是還在更新。要看 lag monitor 自己那一列是否 Not reporting。</li>
+<li>lag monitor 在跑、但這次讀不到 Kafka：Summary 顯示 <code>lag: &lt;原因&gt;</code>。</li>
+</ul>
+<p>所以訂閱者那一列是 Running，不代表事件沒有積壓；要一起看兩個 <code>...-consumer-lag-monitor</code> 列。見<a href="#known-limits">已知限制</a>。</p>
+<h2 id="settings">設定<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
+<p>對話框裡的設定都<strong>不必重啟</strong>就生效。Security 頁的設定和這裡的存在同一張表，但只能在 Security 頁改（見<a href="../security-settings/">安全設定</a>）。</p>
+<h3 id="settings-source">設定從哪裡來<a class="headerlink" href="#settings-source" title="Permanent link">&para;</a></h3>
+<p>每個設定的值依序取：這裡存過的值、部署時的 <code>VEGAFLOW_SETTING_&lt;鍵&gt;</code>、程式內建的預設（見<a href="../../installation/configuration/#where">設定在哪裡生效</a>）。對話框在每個設定下註明目前的值來自哪一層：</p>
+<table>
+<thead>
+<tr>
+<th>對話框的字</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saved here</td>
+<td>在這裡存過；之後部署預設怎麼改都不影響它</td>
+</tr>
+<tr>
+<td>Deployment default, never saved here</td>
+<td>部署時的環境變數</td>
+</tr>
+<tr>
+<td>Built-in default, never saved here</td>
+<td>程式內建的預設</td>
+</tr>
+</tbody>
+</table>
+<p>部署預設超出範圍，或和另一個設定的部署預設或內建預設矛盾時，VF <strong>不採用它</strong>，改用內建預設，並在那一列與那個設定旁顯示警告。部署預設和這裡存過的值矛盾時，不檢查。它不會把值挪到最近的邊界，因為那等於在部署者不知情時改了他的值。</p>
+<p><strong>畫面上沒有「恢復預設」</strong>。把存過的值改回和預設相同，來源仍是 Saved here，之後部署預設改了也不會跟著變。反過來，輸入和目前生效的值相同的數字，對話框不會送出，什麼都不會存。要真的回到部署預設或內建預設，只能刪掉資料庫裡那一筆：</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/vegaflow-manager<span class="w"> </span>-c<span class="w"> </span>manager<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>shell<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"from vf.apps.manager.models import PlatformSetting; PlatformSetting.objects.filter(key='&lt;設定的鍵&gt;').delete()"</span>
+</code></pre></div>
+<p>從 shell 刪除不會進稽核紀錄，要另外記錄這次處理。</p>
+<h3 id="settings-save">存檔<a class="headerlink" href="#settings-save" title="Permanent link">&para;</a></h3>
+<ul>
+<li>只送出有改的值。任一個值不合法、或改完後兩個設定互相矛盾，<strong>整批都不存</strong>，訊息以 <code>Nothing was saved:</code> 開頭，逐一點名有問題的設定。</li>
+<li>互相約束的設定：每組 Behind after 必須<strong>短於</strong> Far behind after；webhook 的 Requests in flight per target host 不能超過 Requests in flight、Timeout, when the hook sets none 不能超過 Timeout, upper bound；<code>retention.flow_instance_min_days</code> 不能超過 <code>retention.flow_instance_days</code>。</li>
+<li>對話框顯示每個設定最後由誰、在什麼時候改。每次存檔也以 <code>admin_write.performed</code> 記入<a href="../audit-log/">稽核紀錄</a>，但不記值。</li>
+</ul>
+<h3 id="settings-applies">什麼時候生效<a class="headerlink" href="#settings-applies" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>服務</th>
+<th>存檔後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>兩個事件補送</td>
+<td>下次用到時就讀，不快取</td>
+</tr>
+<tr>
+<td>所有 Behind after、Far behind after 的落後量門檻（<code>auto-rerun</code>、兩個 webhook、<code>peer-child-task-trigger</code>）</td>
+<td>由 lag monitor 在下一次量測時讀，30 秒內</td>
+</tr>
+<tr>
+<td>兩個 webhook 的同時送出數量與 Backlog（<code>workers</code>、<code>per_host</code>、<code>backlog</code>）</td>
+<td>在下一次心跳的回應裡拿到，約 10 秒內</td>
+</tr>
+<tr>
+<td>兩個 webhook 的逾時（<code>timeout_default</code>、<code>timeout_max</code>）</td>
+<td>manager 替每一個 webhook 請求組計畫時套用，存檔後的下一個請求就生效</td>
+</tr>
+<tr>
+<td><code>peer-child-task-trigger</code> 的 Wakes in flight per peer、Backlog per peer、Give up a wake after</td>
+<td>在下一次心跳的回應裡拿到，約 10 秒內</td>
+</tr>
+<tr>
+<td><code>mail-sender</code></td>
+<td>下一輪，10 秒內；Give up mail without a link after 只套用到改了之後才排隊的信</td>
+</tr>
+<tr>
+<td><code>db-cleaner</code></td>
+<td>下一次每日執行</td>
+</tr>
+<tr>
+<td><code>fiss-folder-cleaner</code></td>
+<td>下一次每小時執行</td>
+</tr>
+<tr>
+<td>兩個 TI 檢查程式</td>
+<td>下一次執行，5 分鐘內</td>
+</tr>
+</tbody>
+</table>
+<p><strong>為什麼不快取</strong>：設定表只有幾十列，讀一次很便宜；快取會讓「已存」與「已生效」有一段時間不一致。</p>
+<p>部署預設（環境變數）在容器啟動時只讀一次：改了 ConfigMap，要對讀它的程式 <code>rollout restart</code>。</p>
+<h3 id="settings-list">設定一覽<a class="headerlink" href="#settings-list" title="Permanent link">&para;</a></h3>
+<p>共 44 個，依服務分組。時間單位照表上寫的；範圍是可以存的最小值到最大值。</p>
+<h4 id="settings-db-cleaner">db-cleaner<a class="headerlink" href="#settings-db-cleaner" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>畫面上的名稱</th>
+<th>預設</th>
+<th>範圍</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>retention.flow_instance_days</code></td>
+<td>Delete FlowInstances older than</td>
+<td>180 天</td>
+<td>1～18262</td>
+<td>已結束的 FI 從最後一次狀態改變起超過這麼久，一律刪除</td>
+</tr>
+<tr>
+<td><code>retention.flow_instance_min_days</code></td>
+<td>Keep every FlowInstance for at least</td>
+<td>7 天</td>
+<td>0～18262</td>
+<td>未滿這麼久的 FI，不會因為不在最新的幾個之內而被刪。0 關掉這道保護</td>
+</tr>
+<tr>
+<td><code>retention.flow_instance_min_count</code></td>
+<td>Number of newest FlowInstances kept per Flow</td>
+<td>720 個</td>
+<td>0～1000000</td>
+<td>每個 Flow 最新的這麼多個 FI（執行中的也算）不會在最大天數前被刪。0 關掉這道保護</td>
+</tr>
+<tr>
+<td><code>retention.periodic_task_trigger_instance_days</code></td>
+<td>Keep periodic task trigger instances for</td>
+<td>180 天</td>
+<td>1～18262</td>
+<td>週期觸發每次到期的紀錄</td>
+</tr>
+<tr>
+<td><code>retention.task_instance_delayed_rerun_days</code></td>
+<td>Keep delayed rerun records for</td>
+<td>180 天</td>
+<td>1～18262</td>
+<td>延遲重跑的紀錄</td>
+</tr>
+<tr>
+<td><code>retention.task_instance_auto_rerun_days</code></td>
+<td>Keep automatic rerun records for</td>
+<td>180 天</td>
+<td>1～18262，且不短於 Kafka 上事件能存活的時間</td>
+<td>自動重跑的紀錄。見<a href="#retention">保留期限</a></td>
+</tr>
+<tr>
+<td><code>retention.remote_task_instance_wake_days</code></td>
+<td>Keep records of wakes from peers for</td>
+<td>14 天</td>
+<td>7～18262</td>
+<td>締結的 VF 送來的跨 VF 觸發的紀錄</td>
+</tr>
+<tr>
+<td><code>retention.task_instance_status_event_hours</code></td>
+<td>Delete sent TaskInstance status events older than</td>
+<td>24 小時</td>
+<td>1～720</td>
+<td>已送進 Kafka 的 TI 事件，以一小時為單位整批刪</td>
+</tr>
+<tr>
+<td><code>retention.flow_instance_status_event_hours</code></td>
+<td>Delete sent FlowInstance status events older than</td>
+<td>24 小時</td>
+<td>1～720</td>
+<td>同上，FI 事件</td>
+</tr>
+<tr>
+<td><code>retention.mail_message_days</code></td>
+<td>Keep sent mail records for</td>
+<td>180 天</td>
+<td>1～18262</td>
+<td>已結束的信件紀錄（寄出、被拒或放棄）。還在嘗試寄送的不刪</td>
+</tr>
+</tbody>
+</table>
+<p>這個服務另外會刪兩種沒有設定的紀錄，對話框列在 Also deletes, with no setting：超過 Security 頁設定期限的稽核紀錄，以及已過期的登入 session。</p>
+<h4 id="settings-fiss-folder-cleaner">fiss-folder-cleaner<a class="headerlink" href="#settings-fiss-folder-cleaner" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>畫面上的名稱</th>
+<th>預設</th>
+<th>範圍</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fiss_folder_cleaner.budget_minutes</code></td>
+<td>Time budget per run</td>
+<td>45 分鐘</td>
+<td>1～50</td>
+<td>超過這個時間就不再開始新的資料夾，剩下的留給下次。也不會超過兩次執行間隔的十分之九</td>
+</tr>
+<tr>
+<td><code>fiss_folder_cleaner.behind_hours</code></td>
+<td>Behind after</td>
+<td>24 小時</td>
+<td>1～720</td>
+<td>最舊一個等待刪除的資料夾等超過這麼久，顯示 Behind</td>
+</tr>
+<tr>
+<td><code>fiss_folder_cleaner.far_behind_hours</code></td>
+<td>Far behind after</td>
+<td>72 小時</td>
+<td>2～2160</td>
+<td>超過這麼久，顯示 Far behind</td>
+</tr>
+</tbody>
+</table>
+<p>時間預算的「十分之九」用的是<strong>量到的</strong>執行間隔中位數，比宣告的短也照用：手動多跑幾次，接下來幾次的預算會變小，直到排程的執行在最近 5 次中佔多數。預算變小只會讓一次少刪一些，剩下的下次繼續。</p>
+<h4 id="settings-checkers">兩個 TI 檢查程式<a class="headerlink" href="#settings-checkers" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>畫面上的名稱</th>
+<th>預設</th>
+<th>範圍</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ti_job_err_checker.no_job_grace_seconds</code></td>
+<td>Judge a missing Job after</td>
+<td>300 秒</td>
+<td>60～3600</td>
+<td>執行中的 TI 在叢集上找不到 Job 與 Pod 時，先等這麼久（Job 可能正在建立），再標成 <code>JOB_MISSING</code>，沒送出過的標成 <code>FAILED_TO_ISSUE</code></td>
+</tr>
+<tr>
+<td><code>ti_issue_timeout_checker.pending_to_issue_timeout_seconds</code></td>
+<td>Give up waiting to issue after</td>
+<td>1800 秒</td>
+<td>300～86400</td>
+<td>因同時執行上限而停在 <code>PENDING_TO_ISSUE</code> 的 TI，等超過這麼久就變成 <code>FAILED_TO_ISSUE</code>，除非它有延遲重跑在等。重跑會重新計時</td>
+</tr>
+</tbody>
+</table>
+<h4 id="settings-webhooks">兩個 webhook<a class="headerlink" href="#settings-webhooks" title="Permanent link">&para;</a></h4>
+<p><code>task-webhook-trigger</code> 的 7 個設定如下；<code>flow-webhook-trigger</code> 有同樣 7 個，鍵的前綴是 <code>flow_webhook_trigger.</code>，只有 <code>timeout_default</code> 預設 2 秒。</p>
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>畫面上的名稱</th>
+<th>預設</th>
+<th>範圍</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task_webhook_trigger.workers</code></td>
+<td>Requests in flight</td>
+<td>16</td>
+<td>1～128</td>
+<td>每個副本同時送出的請求數，所有目標合計</td>
+</tr>
+<tr>
+<td><code>task_webhook_trigger.per_host</code></td>
+<td>Requests in flight per target host</td>
+<td>4</td>
+<td>1～64</td>
+<td>對同一台主機同時送出的上限，慢的目標只佔自己那一份</td>
+</tr>
+<tr>
+<td><code>task_webhook_trigger.backlog</code></td>
+<td>Backlog</td>
+<td>256</td>
+<td>1～10000</td>
+<td>每個副本已接下、還沒送完的請求。滿了就暫停讀事件，不會遺失</td>
+</tr>
+<tr>
+<td><code>task_webhook_trigger.timeout_default</code></td>
+<td>Timeout, when the hook sets none</td>
+<td>5 秒</td>
+<td>1～60</td>
+<td>webhook 沒有自己設 <code>request_template.timeout</code> 時等多久</td>
+</tr>
+<tr>
+<td><code>task_webhook_trigger.timeout_max</code></td>
+<td>Timeout, upper bound</td>
+<td>30 秒</td>
+<td>1～60</td>
+<td>webhook 自己設的逾時超過這個值就降到這個值</td>
+</tr>
+<tr>
+<td><code>task_webhook_trigger.lag_warn_seconds</code></td>
+<td>Behind after</td>
+<td>300 秒</td>
+<td>30～86400</td>
+<td>最舊一筆未處理事件等超過這麼久，顯示 Behind</td>
+</tr>
+<tr>
+<td><code>task_webhook_trigger.lag_critical_seconds</code></td>
+<td>Far behind after</td>
+<td>3600 秒</td>
+<td>60～604800</td>
+<td>超過這麼久，顯示 Far behind</td>
+</tr>
+</tbody>
+</table>
+<h4 id="settings-auto-rerun">auto-rerun<a class="headerlink" href="#settings-auto-rerun" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>畫面上的名稱</th>
+<th>預設</th>
+<th>範圍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auto_rerun.lag_warn_seconds</code></td>
+<td>Behind after</td>
+<td>300 秒</td>
+<td>30～86400</td>
+</tr>
+<tr>
+<td><code>auto_rerun.lag_critical_seconds</code></td>
+<td>Far behind after</td>
+<td>3600 秒</td>
+<td>60～604800</td>
+</tr>
+</tbody>
+</table>
+<h4 id="settings-peer-child-task-trigger">peer-child-task-trigger<a class="headerlink" href="#settings-peer-child-task-trigger" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>畫面上的名稱</th>
+<th>預設</th>
+<th>範圍</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>peer_child_task_trigger.per_peer</code></td>
+<td>Wakes in flight per peer</td>
+<td>2</td>
+<td>1～16</td>
+<td>每個副本對同一套締結的 VF 同時送出的通知數</td>
+</tr>
+<tr>
+<td><code>peer_child_task_trigger.backlog_per_peer</code></td>
+<td>Backlog per peer</td>
+<td>500</td>
+<td>1～100000</td>
+<td>等某一套沒回應的 VF 的事件上限；超過時最舊的一筆記為錯過</td>
+</tr>
+<tr>
+<td><code>peer_child_task_trigger.retry_seconds_max</code></td>
+<td>Give up a wake after</td>
+<td>3600 秒</td>
+<td>60～604800</td>
+<td>對方沒回應時重試多久；超過就記為錯過</td>
+</tr>
+<tr>
+<td><code>peer_child_task_trigger.lag_warn_seconds</code></td>
+<td>Behind after</td>
+<td>300 秒</td>
+<td>30～86400</td>
+<td></td>
+</tr>
+<tr>
+<td><code>peer_child_task_trigger.lag_critical_seconds</code></td>
+<td>Far behind after</td>
+<td>3600 秒</td>
+<td>60～604800</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>錯過的通知怎麼查、怎麼補，見<a href="../peers/">締結</a>。</p>
+<h4 id="settings-fallback-producers">兩個事件補送<a class="headerlink" href="#settings-fallback-producers" title="Permanent link">&para;</a></h4>
+<p><code>ti-status-event-queue-fallback-producer</code> 的兩個設定如下；FI 那一個同名，前綴是 <code>fi_status_event_queue_fallback_producer.</code>。</p>
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>畫面上的名稱</th>
+<th>預設</th>
+<th>範圍</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ti_status_event_queue_fallback_producer.unsent_warn_seconds</code></td>
+<td>Behind after</td>
+<td>300 秒</td>
+<td>30～86400</td>
+<td>最舊一筆還沒送進 Kafka 的事件等超過這麼久，顯示 Behind</td>
+</tr>
+<tr>
+<td><code>ti_status_event_queue_fallback_producer.unsent_critical_seconds</code></td>
+<td>Far behind after</td>
+<td>3600 秒</td>
+<td>60～604800</td>
+<td>超過這麼久，顯示 Far behind</td>
+</tr>
+</tbody>
+</table>
+<h4 id="settings-mail-sender">mail-sender<a class="headerlink" href="#settings-mail-sender" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>畫面上的名稱</th>
+<th>預設</th>
+<th>範圍</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mail_sender.timeout_seconds</code></td>
+<td>Give up one try after</td>
+<td>30 秒</td>
+<td>5～300</td>
+<td>一次 SMTP 交易（連線、加密、登入、送出）最多花多久，超過算一次失敗。SMTP Relay 頁的測試信也用這個值</td>
+</tr>
+<tr>
+<td><code>mail_sender.retry_seconds_max</code></td>
+<td>Longest wait between tries</td>
+<td>3600 秒</td>
+<td>60～86400</td>
+<td>沒被收下的信先等 1 分鐘再試，之後每次加倍，最多等這麼久</td>
+</tr>
+<tr>
+<td><code>mail_sender.give_up_hours</code></td>
+<td>Give up mail without a link after</td>
+<td>24 小時</td>
+<td>1～720</td>
+<td>不含連結的信排隊後這麼久還沒寄出就放棄。含連結或驗證碼的信改為試到連結或驗證碼過期為止</td>
+</tr>
+<tr>
+<td><code>mail_sender.transactions_per_minute</code></td>
+<td>SMTP transactions per minute</td>
+<td>60</td>
+<td>1～6000</td>
+<td>每分鐘最多寄幾封，每封是一次交易。安全相關的信先寄</td>
+</tr>
+</tbody>
+</table>
+<p>信件紀錄的保留期限 <code>retention.mail_message_days</code> 屬於 db-cleaner，見上面。</p>
+<h2 id="retention">保留期限<a class="headerlink" href="#retention" title="Permanent link">&para;</a></h2>
+<p>保留的規則（哪些 FI 會被刪、連帶刪掉什麼）見<a href="../../overview/lifecycle/#retention">紀錄保留多久</a>。管理者另外要知道：</p>
+<ul>
+<li><strong>寧長勿短。</strong> 刪掉的紀錄救不回來，VF 也不提供備份（見<a href="../../installation/upgrade/#backup">備份與還原</a>）。縮短期限後，下一次每日執行就開始刪除符合新期限的紀錄。</li>
+<li><strong>0 是關掉保護、刪得更多，不是「不限」</strong>：<code>retention.flow_instance_min_count</code> 設 0，每個超過 <code>retention.flow_instance_min_days</code> 的已結束 FI 都會被刪；<code>retention.flow_instance_min_days</code> 設 0，每個 Flow 最新 <code>min_count</code> 個以外的已結束 FI 一次全刪。</li>
+<li><strong>只要最大天數這一條規則</strong>：把 <code>retention.flow_instance_min_days</code> 設成和 <code>retention.flow_instance_days</code> 一樣，或把 <code>retention.flow_instance_min_count</code> 設得比任何 Flow 的 FI 數都多。</li>
+<li>對話框裡，每個決定刪除的設定旁有一個標記，列出它會刪哪些表的哪些紀錄。</li>
+<li><strong>兩個不能設太短的期限</strong>：</li>
+<li><code>retention.task_instance_auto_rerun_days</code> 不能短於一筆事件在 Kafka 上能存活的時間（隨附設定是保留 7 天，加上最多一個 1 天的 segment，約 8 天）。這些紀錄同時用來避免同一筆事件被處理兩次。存檔時太短會被拒絕；之後部署把 Kafka 的保留時間加長，只會顯示警告。Kafka 上能存活多久，是 TI 的 lag monitor 量到後記下的；它還沒量過時（例如剛部署），這個下限不檢查。</li>
+<li><code>retention.remote_task_instance_wake_days</code> 最少 7 天：締結的 VF 在它的 Kafka 保留期間內可能重送同一筆通知，紀錄刪得太早，同一次觸發會被執行兩次。對方 Kafka 保留得更久時，這裡也要跟著設得更久；VF 量不到對方的設定。</li>
+<li><strong>事件的暫存區</strong>：已送進 Kafka 的狀態變化事件保留 <code>retention.*_status_event_hours</code>；<strong>還沒送出的事件不論多舊都不刪</strong>，因為那是它唯一的一份。</li>
+<li><strong>稽核紀錄</strong>的保留期限在 Security 頁設定（至少 180 天），由 db-cleaner 刪除。</li>
+<li><strong>沒有保留期限、不會依時間刪除的</strong>：締結的紀錄與它的歷史、遠端上游的關係（隨 Task 刪除或解除締結而刪）、kubectl 沙盒的使用紀錄。</li>
+<li>手動執行一次、只對這次覆寫期限，或先看會刪什麼：見<a href="../operations/">日常維運</a>。</li>
+</ul>
+<h2 id="rate-limit">限流<a class="headerlink" href="#rate-limit" title="Permanent link">&para;</a></h2>
+<p>VF 限制每個呼叫者每分鐘的 API 請求數，超過時回 429。機制見 <a href="../../overview/access/#api-keys">API key</a>；上限與開關在 Security 頁設定（見<a href="../security-settings/">安全設定</a>），狀態看 Dashboard 的 <code>valkey</code> 列。</p>
+<table>
+<thead>
+<tr>
+<th>類別</th>
+<th>怎麼算</th>
+<th>預設上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>瀏覽器 session</td>
+<td>每個人，他所有的 session 合計；拿 session cookie 呼叫的腳本也算這類</td>
+<td>每分鐘 600</td>
+</tr>
+<tr>
+<td>個人 key</td>
+<td>每個人，他所有的個人 key 合計</td>
+<td>每分鐘 300</td>
+</tr>
+<tr>
+<td>機器 key</td>
+<td>每把 key 各自計算</td>
+<td>每分鐘 600</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>不限流的</strong>：VF 自己的元件（系統憑證）、任何一座叢集登錄時用的 key（不論它的角色、叢集是否停用），以及締結的 VF 用的 key。依「是什麼憑證」決定，不依角色。</li>
+<li><strong>怎麼計數</strong>：每個呼叫者一個權杖桶，容量是上限，依經過的時間連續補充，一分鐘補滿一個上限的量，不是每分鐘整批補滿。所以短時間內可以一次用掉整個上限，之後大約每 60/上限 秒多一次；被拒絕的請求不扣，等待不會因為一直重試而變長。所有 manager 程序共用 Valkey 裡的同一份計數。</li>
+<li><strong>在哪裡計數</strong>：在認證之後、權限檢查之前。所以權限不足（403）或物件不存在（404）的請求<strong>也算</strong>；網址不存在、沒帶有效憑證、被 middleware 先擋下（例如必須先改密碼的 session）的請求不算。</li>
+<li><strong>被擋時</strong>：回 429，錯誤碼 <code>rate_limited</code>，訊息說出是哪一類、上限多少、幾秒後再試，並帶 <code>Retry-After</code>、<code>X-RateLimit-Limit</code>、<code>X-RateLimit-Remaining</code> 標頭。網頁介面在頁面上方倒數，被擋的讀取在等待結束後自動重送。</li>
+<li><strong>稽核</strong>：同一個呼叫者被擋，每 10 分鐘最多記一筆 <code>rate_limit.exceeded</code>。</li>
+<li><strong>個人或單一機器 key 的例外</strong>：照預設、自己的數字（每分鐘 1～100000）、或不限。帳號的例外在 Users 頁設定（見<a href="../accounts/">帳號</a>），機器 key 的在 API Access 頁（見<a href="../roles-groups-keys/">角色、群組與 key</a>）。<strong>不能設 0</strong>：要擋住某人，停用他的帳號或 key。某一類的總開關關掉時，那一類的例外也不作用，但會保留到再打開。</li>
+<li>兩套 VF 不小心指到同一個 Valkey，計數也不會混在一起：計數的鍵帶著 VF ID。</li>
+</ul>
+<h3 id="rate-limit-valkey">valkey 列<a class="headerlink" href="#rate-limit-valkey" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Running</td>
+<td>Valkey 有回應；Summary 列出被擋的呼叫者與次數。每個呼叫者的計數在最後一次被擋的一小時後才清除，每被擋一次就重新計時，所以持續被擋的呼叫者，次數會一直累加，不只是最近一小時的</td>
+</tr>
+<tr>
+<td>Not configured</td>
+<td>Secret 裡沒有 <code>VEGAFLOW_VALKEY_PASSWORD</code>：<strong>完全不計數</strong>，所有請求放行</td>
+</tr>
+<tr>
+<td>Unreachable</td>
+<td>Valkey 沒有回應：所有請求放行。被擋的次數顯示「未知」，不是 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Valkey 出問題時一律放行</strong>：連不上、100 毫秒內沒回應、密碼錯，請求照常處理，那個 manager 程序 10 秒內不再問 Valkey。manager 的健康檢查不看 Valkey。<strong>為什麼</strong>：限流不值得讓整個服務停擺。Valkey 重啟只是讓所有計數重新從滿的開始。</p>
+<p>叢集有限制網路連線時，要放行 manager 到 <code>vegaflow-valkey</code> 的 6379 埠（見<a href="../../installation/prerequisites/#egress">對外連線</a>）。</p>
+<h3 id="rate-limit-off">關掉限流<a class="headerlink" href="#rate-limit-off" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>一次關一類</strong>：Security 頁的 Limit requests from … 開關，下一個請求起生效。</li>
+<li><strong>全部一次關掉、不經畫面</strong>：把 Valkey 縮成 0，manager 立刻全部放行；縮回 1 就恢復，不必重啟任何東西。</li>
+</ul>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow<span class="w"> </span>scale<span class="w"> </span>deployment/vegaflow-valkey<span class="w"> </span>--replicas<span class="o">=</span><span class="m">0</span><span class="w">   </span><span class="c1"># 關</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow<span class="w"> </span>scale<span class="w"> </span>deployment/vegaflow-valkey<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span><span class="w">   </span><span class="c1"># 開</span>
+</code></pre></div>
+<p>下次套用部署設定時，副本數會被改回設定值（見<a href="../../installation/upgrade/#notes">升級時要知道的事</a>）。</p>
+<h2 id="known-limits">已知限制<a class="headerlink" href="#known-limits" title="Permanent link">&para;</a></h2>
+<ul>
+<li>量不到事件的落後量時（lag monitor 停了，或讀不到 Kafka），訂閱者那一列不會變成 Cannot measure，狀態只看它自己的心跳；lag monitor 停了時，Summary 停在最後一次量到的數字。見<a href="#lag">事件的落後量</a>。</li>
+<li><code>peer-child-task-trigger</code> 那一列的計數（<code>sent</code>、<code>missed</code> 等）是單一程序自啟動以來的數字：重啟就歸零；有多個副本時，只顯示最後回報的那一個。</li>
+<li>對話框沒有「恢復預設」，要刪資料庫裡的那一筆（見<a href="#settings-source">設定從哪裡來</a>）。</li>
+<li>限流不以來源 IP 計數：沒帶有效憑證的請求不受限流。</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

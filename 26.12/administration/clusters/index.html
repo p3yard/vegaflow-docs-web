@@ -1,0 +1,3643 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../accounts/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>叢集 - VegaFlow 文件</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#clusters" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../.." title="VegaFlow 文件" class="md-header__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VegaFlow 文件
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              叢集
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換為深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換為淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="VegaFlow 文件" class="md-nav__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VegaFlow 文件
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概觀
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物件與關係
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生命週期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一次執行怎麼走
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架構與元件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    權限模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安裝
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    先決條件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝步驟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/openshift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    升級與回滾
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/version/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/flows-and-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 與 Task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/run-and-rerun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執行與重跑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    看執行結果
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/periodic-and-webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    週期執行與 webhook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/members/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 的成員
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自己的帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用 API 做畫面上的事
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/agent-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    讓 AI agent 操作 VF（agent client）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常見問題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    管理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    叢集
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    叢集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        叢集清單
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增叢集
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="新增叢集">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BASIC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#k8s-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        K8S API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ti-pod-watcher-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TI POD WATCHER
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fiss-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FISS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ti-pod-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TI POD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vf-api-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VF API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#onboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登錄
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="登錄">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onboard-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三種方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onboard-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步驟
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onboard-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        套用前的檢查
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#store-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        存回派工用的 token
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sandbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kubectl 沙盒
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cluster-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        叢集的 VF API key
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="叢集的 VF API key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rotate-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        輪換
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claim-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改用既有的 key
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reonboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修改設定與重新登錄
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#health-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        健康檢查
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="健康檢查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preflight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        連線與權限檢查
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify-fiss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享儲存檢查
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watcher-health" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TI pod watcher 是否在回報
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        物件和預期不一致時
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享儲存範本
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="共享儲存範本">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rename-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改共享儲存的 claim 名稱
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        優先層級
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="優先層級">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#priority-tiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority Tiers 頁
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#priority-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每座叢集的對照
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-tier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增層級
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#disable-offboard-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        停用、卸除與刪除
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="停用、卸除與刪除">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#disable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        停用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#offboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卸除
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        刪除叢集紀錄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-vfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一座叢集給好幾套 VF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reveal-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查看已存的派工用 token
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指令列：run_cluster_manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已知限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安全設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sign-in-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    登入方式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roles-groups-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    角色、群組與 key
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    稽核紀錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平台服務
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    寄信
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../peers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    締結
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常維運
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    參考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/task/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task 設定規格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用詞表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    撰寫規則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        叢集清單
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增叢集
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="新增叢集">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BASIC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#k8s-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        K8S API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ti-pod-watcher-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TI POD WATCHER
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fiss-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FISS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ti-pod-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TI POD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vf-api-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VF API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#onboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登錄
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="登錄">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onboard-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三種方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onboard-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步驟
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onboard-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        套用前的檢查
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#store-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        存回派工用的 token
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sandbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kubectl 沙盒
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cluster-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        叢集的 VF API key
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="叢集的 VF API key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rotate-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        輪換
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claim-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改用既有的 key
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reonboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修改設定與重新登錄
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#health-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        健康檢查
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="健康檢查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preflight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        連線與權限檢查
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify-fiss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享儲存檢查
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watcher-health" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TI pod watcher 是否在回報
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        物件和預期不一致時
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享儲存範本
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="共享儲存範本">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rename-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改共享儲存的 claim 名稱
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        優先層級
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="優先層級">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#priority-tiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority Tiers 頁
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#priority-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每座叢集的對照
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-tier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增層級
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#disable-offboard-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        停用、卸除與刪除
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="停用、卸除與刪除">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#disable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        停用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#offboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卸除
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        刪除叢集紀錄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-vfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一座叢集給好幾套 VF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reveal-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查看已存的派工用 token
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指令列：run_cluster_manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已知限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="clusters">叢集<a class="headerlink" href="#clusters" title="Permanent link">&para;</a></h1>
+<p>這一頁寫登錄與管理叢集時，管理者在每個畫面要做什麼、做錯了會怎樣。VF 在叢集上裝了什麼、兩種憑證的方向，見<a href="../../overview/architecture/#on-cluster">叢集上的 VF</a>；第一座叢集的整體流程與 VF ID，見<a href="../../installation/install/#first-cluster">安裝步驟</a>。</p>
+<ul>
+<li>叢集相關的三個頁面 <strong>Clusters</strong>、<strong>Shared Storage</strong>、<strong>Priority Tiers</strong> 都需要 <code>platform.manage_clusters</code>。</li>
+<li>Clusters 頁最上方是 VF ID 的卡片。<strong>VF ID 沒設好之前，<code>Add New Cluster</code> 按不下去</strong>，見<a href="../../installation/install/#vf-id">設定 VF ID</a>。</li>
+</ul>
+<h2 id="list">叢集清單<a class="headerlink" href="#list" title="Permanent link">&para;</a></h2>
+<p>每座叢集一列：</p>
+<table>
+<thead>
+<tr>
+<th>欄</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>叢集名稱與 Cluster ID（slug）。點名稱打開編輯對話框</td>
+</tr>
+<tr>
+<td>API Server</td>
+<td>API server 的位址</td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>有沒有存 CA（沒有就寫 <code>CA: public trust list</code>）；有沒有存派工用的 token（<code>Dispatch token</code>）與 VF API key（<code>VegaFlow API key</code>）</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><code>Onboarding incomplete</code>（還沒存派工用的 token）、<code>Enabled</code>、<code>Disabled</code>；卸除過的寫出卸除的時間與人；以及叢集上的物件和預期一致嗎的標記，見<a href="#drift">物件和預期不一致時</a></td>
+</tr>
+<tr>
+<td>TI Pod Watcher</td>
+<td>是否在回報，見<a href="#watcher-health">TI pod watcher 是否在回報</a></td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td>指向這座叢集的 Task 數</td>
+</tr>
+<tr>
+<td>Regist At、Modify At</td>
+<td>建立與修改的時間</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>編輯、刪除</td>
+</tr>
+</tbody>
+</table>
+<p><strong>叢集的狀態只看一件事：有沒有存派工用的 token。</strong> 沒有的是「登錄中」，有的是「已登錄」。編輯對話框的分頁跟著變：</p>
+<table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>分頁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>登錄中</td>
+<td>BASIC、K8S API、TI POD WATCHER、FISS、TI POD、VF API、ONBOARD</td>
+</tr>
+<tr>
+<td>已登錄</td>
+<td>同上，ONBOARD 改成 RE-ONBOARD，另外多 OFFBOARD、HEALTH CHECKS</td>
+</tr>
+</tbody>
+</table>
+<p>編輯對話框只有一個 Save，送出所有分頁的值。存檔時，VF 會提醒還缺什麼，但不會拒絕存檔，讓你可以分段完成登錄：</p>
+<ul>
+<li>有 API server 位址，但還沒有派工用的 token 或 VF API key。</li>
+<li>已登錄，但一個監看的 namespace 都沒有：派工會被拒絕，TI pod watcher 也沒有東西可看。</li>
+<li>已登錄，但沒有任何優先層級對應到 PriorityClass：沒有層級可選，Pod 的優先順序是 0。</li>
+</ul>
+<h2 id="add">新增叢集<a class="headerlink" href="#add" title="Permanent link">&para;</a></h2>
+<p>按 <code>Add New Cluster</code> 打開六頁的精靈：BASIC、K8S API、TI POD WATCHER、FISS、TI POD、VF API。</p>
+<ul>
+<li><strong>精靈只把設定存進 VF，不會在目標叢集建立任何東西。</strong> 要在叢集上建立的東西，之後在 ONBOARD 頁產生 bundle、由叢集管理者套用。</li>
+<li>存檔前關掉精靈，什麼都不會留下。</li>
+<li>最後一頁的按鈕 <code>SAVE CLUSTER PROFILE AND GO ONBOARD</code> 存下設定；選擇了產生新 key 的話，同時產生這座叢集的 VF API key，<strong>只顯示這一次</strong>。</li>
+<li>新的叢集一律是<strong>停用</strong>的：這時 VF 還沒有辦法在那裡建立 Job。存回派工用的 token 時，畫面會問要不要啟用。</li>
+<li>存檔時產生了 key、之後卻沒有繼續登錄，那把 key 會留著；刪除叢集時會一併撤銷。</li>
+<li>存檔成功但產生 key 失敗時，叢集已經存在，只是沒有 key：到這座叢集的 VF API 分頁補上，不要重跑精靈，否則會多出一筆叢集紀錄。</li>
+</ul>
+<p>每一頁要填的欄位如下。編輯對話框的前六個分頁就是這六頁，另外多幾個只在叢集存在之後才有意義的欄位，表中註明「只在編輯時」。</p>
+<h3 id="basic">BASIC<a class="headerlink" href="#basic" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cluster Name</td>
+<td>必填。給人看的名稱，隨時可以改</td>
+</tr>
+<tr>
+<td>Cluster Slug (Cluster ID)</td>
+<td>輸入名稱後由 VF 產生，格式是「名稱前綴-六個隨機字元」，例如 <code>sweep-a3f9c1</code>；前綴最多 12 個字元，依字詞截斷。<strong>不能修改</strong>；不能和現有的叢集重複（只比對現有的叢集紀錄，刪掉的叢集的 Cluster ID 不在比對之內）</td>
+</tr>
+<tr>
+<td>Enable To Receive Task Job</td>
+<td>只在編輯時。可不可以把新的 Job 派到這座叢集。還沒存派工用的 token 時不能勾</td>
+</tr>
+</tbody>
+</table>
+<p><strong>為什麼 Cluster ID 不能改</strong>：它記在每一個派到這座叢集的 TI 上，也是這座叢集的 TI pod watcher 回報時的身分。改了，歷史紀錄就對不上，TI pod watcher 的回報也會被拒絕。要換，就新增一座叢集。</p>
+<h3 id="k8s-api">K8S API<a class="headerlink" href="#k8s-api" title="Permanent link">&para;</a></h3>
+<p>VF 怎麼連到這座叢集的 API server（VF → 叢集的方向）。</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K8s API Base URL</td>
+<td>必填。主機名或位址必須在 API server 憑證涵蓋的名稱內，用 IP 之前先確認憑證的 SAN 有它。VF 自己所在的叢集是 <code>https://kubernetes.default.svc</code></td>
+</tr>
+<tr>
+<td>CA Bundle</td>
+<td>只在 <code>https</code> 時出現，選填。<strong>空白</strong>：用 VF 內建的公開根憑證清單驗證，不看作業系統的信任庫。<strong>填了</strong>：只信任這裡的 CA。API server 的憑證通常由叢集自己的 CA 簽發，這時一定要填</td>
+</tr>
+<tr>
+<td>K8s API Token</td>
+<td>只在編輯時。派工用的 token，只能寫入、不能讀回；留空表示不變。新增時還沒有這個 token，它由 bundle 建立，登錄時再存回</td>
+</tr>
+</tbody>
+</table>
+<p>這一頁的按鈕 <code>TEST CONNECTION | NEXT</code> 先測試再到下一頁；下拉選單的 <code>NEXT W/O TEST</code> 不測試直接往下。測試<strong>不需要 token</strong>，不存任何東西，不經過 proxy（VF 對叢集 API server 的所有呼叫，包括正式派工，都不經過 proxy），10 秒逾時：</p>
+<ol>
+<li>TLS 交握。失敗時會說是哪一種：不信任的根、CA 不對、主機名不符、憑證過期等，並列出簽發者，讓你決定要不要貼 CA。</li>
+<li>呼叫不需要認證的 <code>/version</code>。</li>
+<li>呼叫一個需要認證的資源。<strong>回 401 或 403 算通過。</strong></li>
+</ol>
+<p><strong>為什麼 401、403 算通過</strong>：這證明位址、TLS 與 CA 都對，而且回應的是真的會做授權的 API server，不是 proxy 或錯誤頁。這樣在拿到 token 之前，就能先排除網路問題。</p>
+<h3 id="ti-pod-watcher-page">TI POD WATCHER<a class="headerlink" href="#ti-pod-watcher-page" title="Permanent link">&para;</a></h3>
+<p>VF 裝在那座叢集上的 <a href="../../overview/architecture/#ti-pod-watcher">TI pod watcher</a>（叢集 → VF 的方向）。除了 Report Stale After，這一頁的內容都會寫進 bundle。</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TI Pod Watcher Image</td>
+<td>空白時用部署設定的 <code>VEGAFLOW_TI_POD_WATCHER_IMAGE</code>。那座叢集要從別的 registry 拉映像時才填。畫面同時顯示這套 VF 建置時的映像；兩者的 tag 不同時會警告 TI pod watcher 會跑不同版本的程式</td>
+</tr>
+<tr>
+<td>TI Pod Watcher Image Pull Secret</td>
+<td>那座叢集拉 TI pod watcher 映像用的 Secret 名稱，放在 TI pod watcher 的 namespace 裡。VF 不建立它；公開映像留空。這不是 Task 的 Pod 用的，Task 的 Pod 用什麼拉映像由工作負載規格決定</td>
+</tr>
+<tr>
+<td>TI Pod Watcher Running Namespace</td>
+<td>固定為 <code>vegaflow-&lt;VF ID&gt;-ti-pod-watcher</code>，不能改。不會派任何 Job 到這裡</td>
+</tr>
+<tr>
+<td>Monitoring Namespaces</td>
+<td>必填，逗號分隔。允許執行 Task 的 namespace：每一個都會得到三個 RoleBinding（派工、TI pod watcher、卸除用）與一份共享儲存的 PV 與 claim，TI pod watcher 也只觀察這些 namespace</td>
+</tr>
+<tr>
+<td>Report Stale After</td>
+<td>單位是秒。TI pod watcher 多久沒有回報就顯示為停擺。空白是 900 秒（15 分鐘），<strong>最少 600 秒</strong>，低於會被拒絕。只在 VF 這邊使用，不寫進 bundle</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Monitoring Namespaces 是最容易出錯的欄位。</strong> 漏了一個 namespace，bundle 照樣套用成功，看起來已經登錄好；要等 Task 派到那裡，TI 才以 <code>FAILED_TO_ISSUE</code> 結束，原因是 <code>No permission to create Jobs in namespace …</code>。編輯時，欄位下方會列出 VF 知道的 namespace，點一下加進清單：琥珀色的是有 Task 指定了、但上次的 bundle 沒有涵蓋的 namespace，派到那裡會被拒絕。</p>
+<ul>
+<li>留空不代表「不變」，代表「一個都沒有」。</li>
+<li>列進來的 namespace，它的擁有者能讀寫整個共享儲存，見<a href="../#three-kinds">三種管理者</a>。</li>
+<li>Pull Secret：卸除叢集會刪掉 TI pod watcher 的 namespace，連同裡面的這個 Secret；重新登錄前要再建一次。</li>
+</ul>
+<p><strong>為什麼 Report Stale After 有下限</strong>：TI pod watcher 的「最近一次回報」最多每 5 分鐘才記一次，門檻太接近 5 分鐘，正常的 TI pod watcher 也會被顯示為停擺。</p>
+<h3 id="fiss-page">FISS<a class="headerlink" href="#fiss-page" title="Permanent link">&para;</a></h3>
+<p>每個監看的 namespace 要掛到同一個<a href="../../overview/objects/#fiss">共享儲存</a>。</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FISS PVC Name</td>
+<td>claim 的名稱，每個監看的 namespace 一份，Task 的 Pod 以這個名稱掛載。空白是 <code>vegaflow-&lt;VF ID&gt;-fiss</code>。<strong>套用過 bundle 之後不要改</strong>，見<a href="#rename-claim">改共享儲存的 claim 名稱</a></td>
+</tr>
+<tr>
+<td>FISS Volume Template</td>
+<td>這座叢集自己的一份 PV 與 claim 範本，VF 依它為每個 namespace 各產生一組。精靈打開時先複製一份<a href="#shared-storage">平台範本</a>；<code>LOAD FROM VF TEMPLATE</code> 再複製一次（會蓋掉這裡的內容）</td>
+</tr>
+<tr>
+<td>Cluster already has FISS PV/PVC</td>
+<td>勾了，bundle 就不含任何 PV 與 claim</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>範本裡的 <code>server</code> 等「怎麼連到儲存」的部分，依這座叢集改成它連得到的位址；<code>subdir</code> 等「是哪一份儲存」的部分，每座叢集都必須一字不差。改了後者，就變成另一個檔案系統，而且不會有任何錯誤。</li>
+<li>範本是空的、又沒有勾 <code>Cluster already has FISS PV/PVC</code>，產生 bundle 時會被拒絕。</li>
+<li><code>Cluster already has FISS PV/PVC</code> 是全有或全無：之後新增的 namespace 也不會得到 PV 與 claim。要新增 namespace 時取消勾選；既有 namespace 的那幾份文件內容完全相同，重新套用不會改變什麼。勾著又新增了 namespace，ONBOARD 頁會警告。</li>
+</ul>
+<h3 id="ti-pod-page">TI POD<a class="headerlink" href="#ti-pod-page" title="Permanent link">&para;</a></h3>
+<p>VF 寫進每一個派到這座叢集的 Pod 的設定。每一項留空時沿用部署設定的值，欄位下方會顯示沿用的值。</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task ServiceAccount</td>
+<td>預設勾選 <code>Use the namespace's default ServiceAccount</code>。取消勾選並填名稱時，這個 ServiceAccount 必須存在於<strong>每一個</strong>監看的 namespace，否則 Job 建不出 Pod，停在 0/1、沒有任何 Pod 可查。Task 的工作負載規格自己寫了 ServiceAccount 時，以 Task 的為準</td>
+</tr>
+<tr>
+<td>VegaFlow utility image</td>
+<td>只給<a href="#verify-fiss">共享儲存檢查</a>的 Job 用，VF 不在 Task 的 Pod 裡注入任何容器。只需要 shell，預設 <code>busybox:1.36</code>；要在做共享儲存檢查的 namespace 拉得到，不必每個監看的 namespace 都拉得到</td>
+</tr>
+<tr>
+<td>Utility image pull secret</td>
+<td>只給上面那個映像用，只加在共享儲存檢查的 Pod 上，不加到 Task 的 Pod。填了就必須存在於做共享儲存檢查的 namespace</td>
+</tr>
+<tr>
+<td>Priority Classes Manifest</td>
+<td>這座叢集要建立的 PriorityClass，見<a href="#priority">優先層級</a>。<code>LOAD SUGGESTED MANIFEST</code> 載入 VF 的建議</td>
+</tr>
+<tr>
+<td>Cluster already has PriorityClasses for VF TI Pods</td>
+<td>勾了，bundle 不建立任何 PriorityClass。叢集已有別人管的優先順序制度時用，之後再把層級對應到既有的 PriorityClass</td>
+</tr>
+</tbody>
+</table>
+<p>已登錄的叢集，這一頁下方多一個「VF / K8S TI Pod Priorities Mapping」，見<a href="#priority-mapping">每座叢集的對照</a>。</p>
+<h3 id="vf-api-page">VF API<a class="headerlink" href="#vf-api-page" title="Permanent link">&para;</a></h3>
+<p>那座叢集的 TI pod watcher 怎麼連回 VF、以什麼身分。兩者都寫進 bundle。</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VF API Base URL</td>
+<td><strong>那座叢集</strong>連得到 VF 的位址，通常是 Ingress 的主機名。<strong>實際上必填</strong>：空白時用部署設定 <code>VEGAFLOW_API_BASE_URL</code>，而它是叢集內的 Service 網址。指向 loopback、叢集內部網域（<code>.svc</code>、<code>.cluster.local</code>）或只有一個名稱、沒有點的位址，產生 bundle 時會被拒絕，所以空白一定被拒（見<a href="../../installation/install/#first-cluster">登錄第一座叢集</a>）</td>
+</tr>
+<tr>
+<td>VF API CA Bundle</td>
+<td>只在 <code>https</code> 時出現。VF 的憑證由私有 CA 簽發時才填，填了就<strong>取代</strong>公開根憑證清單，要給完整的鏈。改了之後要重新產生 bundle 並套用</td>
+</tr>
+<tr>
+<td>VF API Key</td>
+<td>只在新增時。<code>Mint a new key for this cluster</code>（產生新的）或 <code>Use a key I already have</code>（貼上既有的）</td>
+</tr>
+<tr>
+<td>VF API Key Name</td>
+<td>產生新 key 時的名稱。空白是 <code>&lt;Cluster ID&gt; TI pod watcher</code>。log 只記錄 key 的前綴，名稱是把那行 log 對回叢集的線索</td>
+</tr>
+<tr>
+<td>VF Platform Role of Key</td>
+<td>產生新 key 時的平台角色，預設 <code>ti-pod-watcher</code></td>
+</tr>
+<tr>
+<td>Paste the key</td>
+<td>貼上既有 key 時，離開欄位就會驗證；驗證不過不能存檔</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>CHECK CERTIFICATE</code>：只在 <code>https</code> 且貼了 CA 時能按。VF 只信任貼上的 CA 連一次自己的位址，證明憑證鏈與主機名正確，<strong>不證明那座叢集連得到這個位址</strong>。</li>
+<li>角色缺少回報 TI 狀態或取得觀察清單的能力時，畫面只警告、不擋：TI pod watcher 認證會過，但每次回報都被拒絕，TI 停在 <code>RUNNING</code>。</li>
+<li>角色的能力比 TI pod watcher 需要的多時也只警告：這把 key 放在別人管的叢集的 Secret 裡，多出來的能力等於交給那座叢集的管理者。</li>
+<li><code>peer-vf</code> 角色不能給叢集的 key，會被拒絕。</li>
+</ul>
+<h2 id="onboard">登錄<a class="headerlink" href="#onboard" title="Permanent link">&para;</a></h2>
+<p>ONBOARD 頁（已登錄的叫 RE-ONBOARD）依這座叢集存下的設定產生 bundle 並套用。這一頁沒有設定；要改 bundle 的內容，改前六頁再存檔。</p>
+<h3 id="onboard-modes">三種方式<a class="headerlink" href="#onboard-modes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>做法</th>
+<th>需要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manual</td>
+<td>貼上這座叢集的 VF API key，按 <code>GENERATE K8S CLUSTER ONBOARD MANIFEST</code>，複製或下載 bundle，在你自己的終端機照畫面列出的指令執行</td>
+<td>能在那座叢集建立 namespace、ClusterRole、ClusterRoleBinding、PV 的權限</td>
+</tr>
+<tr>
+<td>Automatic</td>
+<td>貼上 VF API key 與那座叢集的 admin token，<a href="#sandbox">kubectl 沙盒</a>替你依序執行，你在旁邊看</td>
+<td>部署了 kubectl 沙盒</td>
+</tr>
+<tr>
+<td>Interactive</td>
+<td>同上，但終端機交給你，每一步自己輸入</td>
+<td>部署了 kubectl 沙盒</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>bundle 裡有這座叢集的 VF API key</strong>，當密碼看待：不要貼到工單、聊天或任何會留存的地方。</li>
+<li><strong>產生 bundle 不會產生或輪換 key</strong>，它嵌入你貼上的那一把，並先對照 VF 存的雜湊值驗證。所以重新產生 bundle 不會讓正在跑的 TI pod watcher 失效；反過來說，別處用同一把 key 跑著的 TI pod watcher 也會繼續回報，健康狀態的綠燈可能來自它。</li>
+<li>沒有部署 kubectl 沙盒時只能用 Manual。</li>
+</ul>
+<h3 id="onboard-steps">步驟<a class="headerlink" href="#onboard-steps" title="Permanent link">&para;</a></h3>
+<p>三種方式跑的是同一份步驟。Manual 的指令會插入 <code>--context &lt;Cluster ID&gt;</code>，換成你 kubeconfig 裡那座叢集的 context；沙盒裡已經連好那座叢集，不需要。</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifest.yaml
+<span class="c1"># （重新登錄且有殘留物件時）依名稱刪除殘留物件</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span class="w"> </span>ID&gt;-ti-pod-watcher<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deployment/vegaflow-ti-pod-watcher
+kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span class="w"> </span>ID&gt;-ti-pod-watcher<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/vegaflow-ti-pod-watcher<span class="w"> </span>--timeout<span class="o">=</span>120s
+kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span class="w"> </span>ID&gt;-surrogate<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>secret/vegaflow-k8s-api-token<span class="w"> </span>--for<span class="o">=</span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.token}'</span><span class="w"> </span>--timeout<span class="o">=</span>60s
+kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span class="w"> </span>ID&gt;-surrogate<span class="w"> </span>get<span class="w"> </span>secret/vegaflow-k8s-api-token<span class="w"> </span>-o<span class="w"> </span><span class="s1">'go-template={{.data.token|base64decode}}'</span>
+</code></pre></div>
+<ul>
+<li><strong>重啟 TI pod watcher 不能省</strong>：它只在啟動時讀 API key，key 換了而 Deployment 本身沒變時，<code>apply</code> 不會重啟它。第一次登錄時重啟無害。</li>
+<li><strong><code>rollout status</code> 是唯一能告訴你 TI pod watcher 真的起來的一步。</strong> 前兩步在映像拉不到時也會成功。這一步失敗，幾乎都是 TI pod watcher 的映像或它的 pull secret 有問題。</li>
+<li>等待 token 那一步：Kubernetes 在 Secret 建立後才非同步寫入 token，第一次登錄時馬上讀可能讀到空的。</li>
+<li>最後一行印出的就是派工用的 token。</li>
+</ul>
+<h3 id="onboard-checks">套用前的檢查<a class="headerlink" href="#onboard-checks" title="Permanent link">&para;</a></h3>
+<p>Automatic 與 Interactive 在套用之前，沙盒先檢查，不改變任何東西：</p>
+<table>
+<thead>
+<tr>
+<th>檢查</th>
+<th>不通過時</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沙盒裡的 kubectl 連得上那座叢集，版本差距在一個次版本之內</td>
+<td>拒絕</td>
+</tr>
+<tr>
+<td>admin token 有權限做後面每一個步驟</td>
+<td>拒絕，列出缺的權限</td>
+</tr>
+<tr>
+<td><code>vegaflow-&lt;VF ID&gt;-ti-pod-watcher</code> 已經存在時，它屬於這一筆叢集紀錄</td>
+<td>拒絕：同一套 VF 不能用第二筆紀錄登錄同一座叢集</td>
+</tr>
+<tr>
+<td>那裡的 TI pod watcher 回報到這套 VF 的位址</td>
+<td>拒絕：多半是另一套用這個資料庫複本建起來的 VF，套用會搶走它的 TI pod watcher</td>
+</tr>
+<tr>
+<td>監看的 namespace 裡有沒有其他 VF 的 RoleBinding</td>
+<td>只提示，見<a href="#several-vfs">一座叢集給好幾套 VF</a></td>
+</tr>
+<tr>
+<td>重新登錄要刪掉的殘留物件；其中每個 PV 都必須是 <code>Retain</code></td>
+<td>不是 <code>Retain</code> 時，Automatic 問過你之後先改成 <code>Retain</code>；Interactive 列出修正指令</td>
+</tr>
+</tbody>
+</table>
+<p>Manual 不會替你跑這些檢查。</p>
+<h3 id="store-token">存回派工用的 token<a class="headerlink" href="#store-token" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Automatic</strong>：沙盒讀出的 token 自動存回 K8S API 分頁。</li>
+<li><strong>Manual、Interactive</strong>：把最後一步印出的值貼到 ONBOARD 頁的「Store the K8s API token」，或 K8S API 分頁。</li>
+<li><strong>token 一定要來自 bundle 建立的那個長效 Secret</strong>，不能用 Pod 掛載的 ServiceAccount token：那種 token 大約每小時更換，存進來一小時後就會失效，症狀和 token 貼錯一樣。</li>
+</ul>
+<p>存了 token，叢集就是已登錄；叢集是停用的話，畫面會問 <code>Enable dispatch?</code>。接著 VF 自動檢查一次叢集上的物件（見<a href="#drift">物件和預期不一致時</a>）。最後到 HEALTH CHECKS 跑 <code>Verify FISS</code>（見<a href="#verify-fiss">共享儲存檢查</a>）。</p>
+<h2 id="sandbox">kubectl 沙盒<a class="headerlink" href="#sandbox" title="Permanent link">&para;</a></h2>
+<p>Automatic 與 Interactive 由選配的 kubectl 沙盒執行（見<a href="../../overview/architecture/#components">元件</a>）。</p>
+<ul>
+<li><strong>admin token 不經過 VF。</strong> 瀏覽器直接把它送給沙盒，VF 的資料庫、log 都不會有它。</li>
+<li><strong>沙盒本身不持有任何憑證。</strong> 它憑 VF 發的一次性票券向 VF 取得這次要用的 bundle 與步驟；票券 60 秒內有效、只能用一次。</li>
+<li>每次開 session 都記下誰、在何時、對哪座叢集、做登錄還是卸除，這些紀錄不會被清除；manager 的 log 也會有一行。</li>
+<li>開 session 不要求「剛登入」。</li>
+</ul>
+<p><strong>為什麼沙盒不持有憑證</strong>：Interactive 的終端機能用 <code>kubectl create secret --from-file</code> 把沙盒讀得到的任何東西帶進叢集，所以沙盒裡不能有任何值得偷的東西。</p>
+<p><strong>admin token 從哪裡來</strong>（畫面上的說明有完整版）：</p>
+<table>
+<thead>
+<tr>
+<th>叢集</th>
+<th>取得方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenShift</td>
+<td>你的帳號（須綁 cluster-admin）在 web console 的 <code>Copy login command</code> → <code>Display Token</code>，或 <code>oc whoami -t</code></td>
+</tr>
+<tr>
+<td>Kubernetes 搭配 OIDC</td>
+<td>kubeconfig 的登入外掛（例如 kubelogin）取得的 token</td>
+</tr>
+<tr>
+<td>沒有身分提供者</td>
+<td>建一個綁 cluster-admin 的 ServiceAccount，用 <code>kubectl create token --duration=30m</code> 發短效 token，用完刪掉</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不接受 client certificate</strong>（kubeconfig 裡的 <code>client-certificate-data</code>）：憑證在到期前無法撤銷。只有這種憑證的叢集，用 Manual。</p>
+<p>沙盒不是 shell，每一行只能是一個 <code>kubectl</code> 指令：</p>
+<ul>
+<li>允許的子指令：<code>annotate</code>、<code>api-resources</code>、<code>api-versions</code>、<code>apply</code>、<code>auth</code>、<code>cluster-info</code>、<code>create</code>、<code>delete</code>、<code>describe</code>、<code>events</code>、<code>explain</code>、<code>get</code>、<code>label</code>、<code>logs</code>、<code>patch</code>、<code>replace</code>、<code>rollout</code>、<code>scale</code>、<code>version</code>、<code>wait</code>。</li>
+<li>改變連線對象、身分或信任的旗標一律拒絕，例如 <code>--server</code>、<code>--context</code>、<code>--kubeconfig</code>、<code>--token</code>、<code>--certificate-authority</code>、<code>--insecure-skip-tls-verify</code>；<code>--kustomize</code> 也拒絕。</li>
+<li>一行最多 4096 個字元。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>限制</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同時開的 session</td>
+<td>一個</td>
+</tr>
+<tr>
+<td>單一指令的執行時間</td>
+<td>15 分鐘</td>
+</tr>
+<tr>
+<td>單一指令的輸出</td>
+<td>4 MiB</td>
+</tr>
+<tr>
+<td>閒置多久關閉</td>
+<td>15 分鐘</td>
+</tr>
+<tr>
+<td>一個 session 最長</td>
+<td>60 分鐘</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cluster-key">叢集的 VF API key<a class="headerlink" href="#cluster-key" title="Permanent link">&para;</a></h2>
+<p>每座叢集一把，TI pod watcher 用它回報；為什麼不能共用見<a href="../../overview/architecture/#credentials">兩個方向、兩種憑證</a>。叢集取得 key 的方式<strong>只有兩種</strong>，都在 VF API 分頁：</p>
+<ul>
+<li><code>ROTATE KEY</code>（還沒有 key 時叫 <code>MINT A KEY</code>）：產生新的一把。</li>
+<li><code>USE A KEY I ALREADY HAVE</code> → <code>ATTACH THIS KEY</code>：改用一把既有的 key。</li>
+</ul>
+<p>key 是 <code>vfk_</code> 開頭、共 44 個字元。VF 只存雜湊值，畫面只在產生時顯示一次。</p>
+<h3 id="rotate-key">輪換<a class="headerlink" href="#rotate-key" title="Permanent link">&para;</a></h3>
+<p>輪換時，VF 產生新 key、讓叢集指向它，<strong>舊 key 立刻失效</strong>。之後要做兩件事，第二件最常被忘記：</p>
+<ol>
+<li>用新 key 產生 bundle 並套用。最簡單的做法是到 RE-ONBOARD 頁，它的步驟已經包含下一步。</li>
+<li><strong>重啟 TI pod watcher</strong>：<code>kubectl -n vegaflow-&lt;VF ID&gt;-ti-pod-watcher rollout restart deployment/vegaflow-ti-pod-watcher</code>。只 <code>apply</code> 不會生效，TI pod watcher 只在啟動時讀 key。</li>
+</ol>
+<p>在這之前，那座叢集的 TI pod watcher 每次回報都被拒絕，TI 停著不前進，叢集頁顯示它停止回報。</p>
+<ul>
+<li>輪換沿用設定裡存的 key 名稱與角色，不會改名。</li>
+<li>在 VegaFlow API Access Control 頁停用或刪除某座叢集的 key，也會讓那座叢集停止回報；那裡會警告，但不會阻止（見<a href="../roles-groups-keys/">角色、群組與 key</a>）。</li>
+</ul>
+<h3 id="claim-key">改用既有的 key<a class="headerlink" href="#claim-key" title="Permanent link">&para;</a></h3>
+<p>把一把既有 key 的完整值貼給這座叢集，例如在 VegaFlow API Access Control 頁建立的機器 key，或之前某份 bundle 裡的 key。</p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沒有這把 key、已停用或已過期</td>
+<td>拒絕</td>
+</tr>
+<tr>
+<td>是發給締結的 VF 的 key，或角色是 <code>peer-vf</code></td>
+<td>拒絕（只有網頁介面檢查，見<a href="#limitations">已知限制</a>）</td>
+</tr>
+<tr>
+<td>已經屬於另一座叢集</td>
+<td>拒絕，並說出是哪一座</td>
+</tr>
+<tr>
+<td>角色缺少 TI pod watcher 需要的能力</td>
+<td>接受，但警告</td>
+</tr>
+<tr>
+<td>已經是這座叢集的 key</td>
+<td>接受，不改變任何東西</td>
+</tr>
+<tr>
+<td>成功換掉原本的 key</td>
+<td>原本那把被撤銷，還在用它的 TI pod watcher 從此被拒絕</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reonboard">修改設定與重新登錄<a class="headerlink" href="#reonboard" title="Permanent link">&para;</a></h2>
+<p>改了前六頁中會寫進 bundle 的設定（例如 Monitoring Namespaces、映像、FISS 範本），存檔後到 RE-ONBOARD 頁重新套用。<strong>一律在原來的叢集上修改，不要刪掉重建</strong>：新的叢集會有新的 Cluster ID，歷史 TI 就對不上；還有 Task 指向的叢集也刪不掉。</p>
+<ul>
+<li><strong><code>kubectl apply</code> 不會刪除任何東西。</strong> 從 Monitoring Namespaces 拿掉一個 namespace 時，RE-ONBOARD 會先列出上次的 bundle 裝了、這次不再安裝的物件，在套用之後、重啟 TI pod watcher 之前<strong>依名稱刪除</strong>；監看的 namespace 本身永遠不刪。</li>
+<li>不要改用 <code>kubectl apply --prune</code>：它在帶 label 篩選時，會刪掉 PV 而不看 reclaim policy，卻留下該刪的 RoleBinding。</li>
+<li>要被移除的 namespace 裡還有執行中的 TI 時，重新登錄會被拒絕：那些 TI 正靠著要被移除的 RoleBinding 與 claim 在跑。等它們結束，或把 namespace 加回去。</li>
+<li>殘留的 PV 不是 <code>Retain</code> 時，刪除前會先改成 <code>Retain</code>，儲存裡的資料不受影響。</li>
+<li>列不出殘留物件時（例如派工用的 token 讀不到），這次重新登錄只套用 bundle，不刪任何東西，畫面會說明。</li>
+</ul>
+<p>要在叢集那邊盤點 VF 裝過的東西，可以用 VF 原始碼的 <code>k8s/tools/vegaflow-objects.sh</code>：它依 label 讀叢集，叢集紀錄刪掉之後也能用。<code>cleanup</code> 只印出指令，加 <code>--yes</code> 才執行。執行的是：刪 VF 登錄時建立的兩個 namespace；刪其他每個監看 namespace 裡帶這套 VF 標記的 RoleBinding 與 LimitRange（namespace 本身不刪）；刪所有帶這套 VF 標記的 ClusterRole 與 ClusterRoleBinding，不分是哪座叢集的登錄留下的。PriorityClass、claim 與 PV 只印成註解，不會執行。</p>
+<div class="highlight"><pre><span></span><code>k8s/tools/vegaflow-objects.sh<span class="w"> </span>--context<span class="w"> </span>&lt;context&gt;<span class="w"> </span>--vf-id<span class="w"> </span>&lt;VF<span class="w"> </span>ID&gt;
+k8s/tools/vegaflow-objects.sh<span class="w"> </span>--context<span class="w"> </span>&lt;context&gt;<span class="w"> </span>--vf-id<span class="w"> </span>&lt;VF<span class="w"> </span>ID&gt;<span class="w"> </span>cleanup
+</code></pre></div>
+<h2 id="health-checks">健康檢查<a class="headerlink" href="#health-checks" title="Permanent link">&para;</a></h2>
+<p>已登錄的叢集才有 HEALTH CHECKS 分頁。上方的 <code>Namespaces to check</code> 預先填入這座叢集的 Monitoring Namespaces。</p>
+<h3 id="preflight">連線與權限檢查<a class="headerlink" href="#preflight" title="Permanent link">&para;</a></h3>
+<p><code>Test connection</code> 立刻回答：</p>
+<table>
+<thead>
+<tr>
+<th>檢查</th>
+<th>範圍</th>
+<th>看什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api_reachable</code></td>
+<td>整座叢集</td>
+<td>用存下的 token 連得上 API server。TLS 錯誤會說明是哪一種。連不上就不做其他檢查</td>
+</tr>
+<tr>
+<td><code>can_create_jobs</code></td>
+<td>每個 namespace</td>
+<td>派工身分在這裡有建立 Job 的權限</td>
+</tr>
+<tr>
+<td><code>fiss_pvc_exists</code></td>
+<td>每個 namespace</td>
+<td>有共享儲存那個名稱的 claim。只證明名稱存在，不證明掛到同一份儲存</td>
+</tr>
+<tr>
+<td><code>priority_class_exists</code></td>
+<td>每個有對照的優先層級</td>
+<td>對照到的 PriorityClass 存在。不存在時，Job 建得出來，但 Pod 在准入時被拒絕</td>
+</tr>
+</tbody>
+</table>
+<h3 id="verify-fiss">共享儲存檢查<a class="headerlink" href="#verify-fiss" title="Permanent link">&para;</a></h3>
+<p><code>Verify FISS</code> 是<strong>唯一</strong>能證明「這座叢集的 claim 和 VF 掛的是同一份儲存」的檢查：名稱對、但綁到另一個 volume 的 claim，能通過其他所有檢查，問題要等到 Task 的輸出讀不回來（<code>FAILED_TO_REAP</code>）才出現。</p>
+<ol>
+<li>VF 在自己掛載的共享儲存寫一個檔案。</li>
+<li>在第一個 namespace 建一個短暫的 Job（用 VegaFlow utility image），讀那個檔案、寫回一個確認檔。</li>
+<li>VF 讀回確認檔。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>結果</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pass</td>
+<td>同一份儲存</td>
+</tr>
+<tr>
+<td>fail</td>
+<td>不是同一份儲存，派到這裡的 Task 寫出的輸出，VF 讀不到</td>
+</tr>
+<tr>
+<td>inconclusive</td>
+<td>時間內沒有得到答案，不代表儲存有問題。常見於新叢集第一次拉映像。再跑一次</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>畫面最多等 40 秒左右：要趕在瀏覽器與 manager 之間的逾時之前回答。</li>
+<li><strong>結果不會存下來</strong>，儲存有任何變動之後要重跑。</li>
+<li><code>Check VegaFlow's own mount</code> 先確認 VF 自己的掛載點真的寫得進去。這一端壞了，<code>Verify FISS</code> 的失敗和那座叢集無關，畫面會停用它。</li>
+</ul>
+<p><strong>為什麼要雙向、三種結果、不存結果</strong>：只有單向的檢查，在讀到舊副本時也會通過；逾時不等於儲存壞了；三個星期前的綠勾，比沒有結果更容易誤導人。</p>
+<h3 id="watcher-health">TI pod watcher 是否在回報<a class="headerlink" href="#watcher-health" title="Permanent link">&para;</a></h3>
+<p>叢集清單與編輯對話框顯示每座叢集的 TI pod watcher 狀態，依據是它最近一次用 key 呼叫 VF 的時間（最多每 5 分鐘更新一次）：</p>
+<table>
+<thead>
+<tr>
+<th>畫面</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not onboarded</td>
+<td>還沒有 key</td>
+</tr>
+<tr>
+<td>Never reported</td>
+<td>有 key，但從沒用過：bundle 沒套用，或 TI pod watcher 沒起來</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>在 Report Stale After 之內呼叫過</td>
+</tr>
+<tr>
+<td>Not reporting</td>
+<td>超過 Report Stale After 沒有呼叫</td>
+</tr>
+<tr>
+<td>Offboarded</td>
+<td>已卸除，之後也沒有人再用這把 key</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>這個狀態<strong>只顯示，不擋派工</strong>。TI pod watcher 停擺時，Task 照樣派出去，只是沒人回報，見<a href="../../overview/architecture/#ti-pod-watcher">TI pod watcher</a>。</li>
+<li>畫面另外列出持有這把 key 的 TI pod watcher 自己報的 <strong>namespace</strong> 與<strong>版本</strong>。不在預期 namespace 的會標出來，它的呼叫照常被接受，但不算回報，不會讓狀態變成 Reporting；它在另一座叢集裡，要到那裡手動刪掉。版本和這座叢集設定的映像不同時也會標出來。</li>
+<li>卸除後畫面會顯示 Offboarded；之後若又有人用這把 key 呼叫，會改回 Reporting 或 Not reporting：那表示還有 TI pod watcher 在跑。</li>
+</ul>
+<h2 id="drift">物件和預期不一致時<a class="headerlink" href="#drift" title="Permanent link">&para;</a></h2>
+<p>VF 讀取叢集上的實際物件，和「依目前設定產生的 bundle」比對（原理見<a href="../../overview/architecture/#drift">叢集上的物件和預期一致嗎</a>），只記下結論，顯示成一個標記：</p>
+<table>
+<thead>
+<tr>
+<th>標記</th>
+<th>意思</th>
+<th>怎麼辦</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VERIFIED</td>
+<td>每個物件都在、沒有被改，也沒有殘留</td>
+<td>不用做什麼。這只說明叢集和 bundle 一致，不代表一切正常</td>
+</tr>
+<tr>
+<td>UNVERIFIED</td>
+<td>從沒檢查過，或上次「一致」的結論已經超過兩倍檢查間隔</td>
+<td>跑一次檢查</td>
+</tr>
+<tr>
+<td>NEEDS RE-ONBOARD</td>
+<td>有物件不同、缺少或殘留；或物件都在，但是由舊版 bundle 安裝、缺少登錄用的 label</td>
+<td>RE-ONBOARD</td>
+</tr>
+<tr>
+<td>CAN'T CONFIRM</td>
+<td>連不上叢集、檢查本身失敗，或有些物件用派工用的 token 讀不到</td>
+<td>先跑<a href="#preflight">連線與權限檢查</a>；讀不到不等於缺少</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>登錄中的叢集不顯示標記。點標記會說明它的意思，並有到 RE-ONBOARD 或 HEALTH CHECKS 的按鈕。</li>
+<li>NEEDS RE-ONBOARD 不會因為時間久了變成 UNVERIFIED：該做的事仍然是重新登錄。</li>
+<li><strong>什麼時候檢查</strong>：存回派工用的 token、登錄完成、已登錄叢集存檔之後，畫面自動檢查一次；HEALTH CHECKS 的 <code>CHECK CLUSTER OBJECTS DRIFT</code> 手動檢查，並列出每個物件的結果；定期工作每 5 分鐘找出到期的叢集檢查。</li>
+<li><strong>定期檢查</strong>在 HEALTH CHECKS 設定：<code>Check periodically</code> 預設開啟，<code>Every (minutes)</code> 預設 60，最少 10。</li>
+<li>檢查不會改變叢集上任何東西，也不影響派工。</li>
+<li>監看的 namespace 裡有其他 VF 的 RoleBinding 時，結果裡會提到，但不算不一致。</li>
+</ul>
+<h2 id="shared-storage">共享儲存範本<a class="headerlink" href="#shared-storage" title="Permanent link">&para;</a></h2>
+<p>Admin Center &gt; Shared Storage 存一份平台的 PV 與 claim 範本。它是各叢集 FISS 分頁 <code>LOAD FROM VF TEMPLATE</code> 的<strong>來源</strong>，不是備用值：bundle 只用叢集自己存的那一份。</p>
+<ul>
+<li><code>Load the shipped default</code> 載入 VF 隨附的範本，會蓋掉編輯器裡的內容。隨附範本的 <code>server</code> 是佔位值，一定要改。</li>
+<li>VF 只替換範本裡的 <code>{{ namespace }}</code>、<code>{{ claim_name }}</code>、<code>{{ cluster_slug }}</code>、<code>{{ vf_id }}</code>，其他內容原樣複製；VF 不解讀儲存後端的設定，所以 NFS、EFS、Azure Files、CephFS 等都能用。</li>
+<li>用指令列產生 bundle、而叢集沒有自己的範本時，VF 把平台範本複製給那座叢集，並印出 NOTE。</li>
+</ul>
+<p>存檔時會檢查，不符合就拒絕：</p>
+<ul>
+<li>只能產生一個 PersistentVolume 與一個 PersistentVolumeClaim。</li>
+<li>兩者都是 <code>ReadWriteMany</code>，<code>storageClassName</code> 明寫成空字串。</li>
+<li>PV 的 <code>persistentVolumeReclaimPolicy</code> 是 <code>Retain</code>。</li>
+<li>PV 的名稱要隨 <code>{{ namespace }}</code> 與 <code>{{ vf_id }}</code> 變化。隨附範本的名稱是 <code>vegaflow-{{ vf_id }}-fiss-{{ namespace }}</code>。</li>
+</ul>
+<p>另外三種情況只警告：<code>csi.volumeHandle</code> 隨 namespace 變、卻沒有隨 VF ID 變；claim 沒有用 <code>spec.volumeName</code> 指名 PV；PV 的 <code>claimRef.namespace</code> 和 claim 的 namespace 不同。</p>
+<p><strong>為什麼平台範本不當備用值</strong>：如果叢集沒有範本時默默改用平台範本，某座叢集改過的連線位址，會在重新產生 bundle 時悄悄變回平台的值。</p>
+<ul>
+<li><strong>已經建立的 PV 不能改連線位址</strong>：Kubernetes 不允許修改既有 PV 的儲存來源。改了範本的 <code>server</code> 再 RE-ONBOARD，套用會失敗，只能刪掉那些 PV（先確認是 <code>Retain</code>）再重新套用。</li>
+</ul>
+<h3 id="rename-claim">改共享儲存的 claim 名稱<a class="headerlink" href="#rename-claim" title="Permanent link">&para;</a></h3>
+<p><strong>改 FISS PVC Name 是危險操作，重新套用 bundle 也救不回來。</strong></p>
+<ul>
+<li>存檔那一刻起，派工就改掛新名稱的 claim，而叢集上還沒有它，新的 Pod 排不上去。</li>
+<li>套用新的 bundle 後，Kubernetes 會把 PV 綁回舊的 claim，新的 claim 一直 Pending；舊的 claim 照常可用，看起來沒壞。</li>
+<li>只刪舊的 claim 也不夠：<code>Retain</code> 的 PV 會停在 Released，不會自己釋出。</li>
+</ul>
+<p>FISS 分頁偵測到你改了已套用的 claim 名稱時，會用紅字警告並列出每個 namespace 的救援指令。在那個 namespace 沒有執行中的 Task 時：</p>
+<div class="highlight"><pre><span></span><code><span class="nv">PV</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>&lt;舊<span class="w"> </span>claim&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.volumeName}'</span><span class="k">)</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>delete<span class="w"> </span>pvc<span class="w"> </span>&lt;舊<span class="w"> </span>claim&gt;
+kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> </span><span class="s2">"</span><span class="nv">$PV</span><span class="s2">"</span><span class="w"> </span>--type<span class="w"> </span>json<span class="w"> </span>-p<span class="w"> </span><span class="s1">'[{"op":"remove","path":"/spec/claimRef"}]'</span>
+</code></pre></div>
+<p>然後重新套用 bundle。</p>
+<h2 id="priority">優先層級<a class="headerlink" href="#priority" title="Permanent link">&para;</a></h2>
+<p>模型見<a href="../../overview/objects/#priority-tier">優先層級</a>：層級是 VF 自己的名稱與順序，每座叢集各自對應到自己的 PriorityClass。</p>
+<h3 id="priority-tiers">Priority Tiers 頁<a class="headerlink" href="#priority-tiers" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>最多 64 個字元，不分大小寫不能重複</td>
+</tr>
+<tr>
+<td>Rank</td>
+<td>整數，越大越急，不能重複</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>說明</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>剛裝好時有 LOW（10）、NORMAL（20）、HIGH（30）、CRITICAL（40）四個層級。它們只在層級表是空的時候建立，所以改名之後重新部署不會再冒出來。</li>
+<li><strong>改名不影響任何叢集</strong>：名稱是 VF 自己的，不會送到 Kubernetes。</li>
+<li><strong>新增的層級在每座叢集都還沒有對照</strong>，所以沒有人選得到它，要到各叢集設定對照。</li>
+<li>有 Flow 或 Task 用到的層級不能刪除，先把它們改到別的層級。</li>
+<li>刪除層級不會刪掉叢集上的 PriorityClass，不再用就自己刪。</li>
+</ul>
+<h3 id="priority-mapping">每座叢集的對照<a class="headerlink" href="#priority-mapping" title="Permanent link">&para;</a></h3>
+<p>已登錄叢集的 TI POD 分頁有「VF / K8S TI Pod Priorities Mapping」：每個層級選一個這座叢集上的 PriorityClass。選項是當下從叢集讀到的實際清單；讀不到時（例如叢集暫時連不上）仍可以手動輸入名稱。</p>
+<ul>
+<li><strong>留空是一個決定，不是漏填。</strong> 沒有對照的層級，派到這座叢集的工作都選不到；已經用這個層級的 Flow，派到這裡時不指定 PriorityClass，Pod 的優先順序是 0，<strong>低於這座叢集上所有的 PriorityClass</strong>，不是「普通」。</li>
+<li>一個層級要在 Flow 的 Task 用到的<strong>每一座</strong>叢集都有對照，Flow 才選得到它。</li>
+<li>對照到叢集上不存在的 PriorityClass 時，Job 建得出來，但 Pod 在准入時被拒絕。<a href="#preflight">連線與權限檢查</a>會檢查這一點。</li>
+</ul>
+<p><strong>這座叢集要建立哪些 PriorityClass</strong>，在同一頁的 Priority Classes Manifest 決定：</p>
+<ul>
+<li><code>LOAD SUGGESTED MANIFEST</code> 依目前的層級產生建議：名稱是 <code>vegaflow-&lt;VF ID&gt;-&lt;層級名稱的小寫&gt;</code>，<code>value</code> 是 10 的（rank ÷ 10 + 1）次方（四個預設層級分別是 100、1000、10000、100000），<code>preemptionPolicy: Never</code>，不是叢集預設值。</li>
+<li>這些數值決定 VF 的工作排在這座叢集其他工作的哪裡，由叢集管理者決定。</li>
+<li><strong>既有 PriorityClass 的 <code>value</code> 與 <code>preemptionPolicy</code> 不能修改</strong>，要改只能刪掉重建。</li>
+<li>產生 bundle 時，還沒有對照的層級，若 bundle 正好建立了建議名稱的 PriorityClass，VF 會自動把層級對照過去。已有的對照不會被改動。</li>
+</ul>
+<h3 id="new-tier">新增層級<a class="headerlink" href="#new-tier" title="Permanent link">&para;</a></h3>
+<ol>
+<li>在 Priority Tiers 頁新增層級。</li>
+<li>在每座叢集：</li>
+<li>叢集已有你要用的 PriorityClass：直接在對照裡選它。</li>
+<li>要 VF 建立：在 Priority Classes Manifest 按 <code>LOAD SUGGESTED MANIFEST</code>（或自己加一份），存檔後 RE-ONBOARD。產生 bundle 時會自動把新層級對照到它的建議名稱。</li>
+<li>不想重新登錄：呼叫 <code>GET /api/manager/admin/clusters/&lt;Cluster ID&gt;/priority_class_bundle/?suggested=1</code>，回應的 <code>yaml</code> 是依目前所有層級建議的 PriorityClass，不含任何憑證，交給叢集管理者 <code>kubectl apply</code>，再設定對照。這個 API 在畫面上沒有按鈕。不加 <code>?suggested=1</code> 時，只認 VF 隨附的四個層級的 PriorityClass 名稱：這座叢集的對照全部是這四個名稱時才回傳它們，只要有一個對照不是（例如剛對照好的新層級），回傳就是空的。</li>
+<li>叢集上已有的 VF PriorityClass 若用過不同於建議的數值，重新套用建議會因為 <code>value</code> 不能修改而失敗；這時只加新層級那一份。</li>
+</ol>
+<h2 id="disable-offboard-delete">停用、卸除與刪除<a class="headerlink" href="#disable-offboard-delete" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>動作</th>
+<th>叢集上的東西</th>
+<th>VF 裡的紀錄</th>
+<th>什麼時候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>停用</td>
+<td>不動</td>
+<td>保留</td>
+<td>暫停派新的工作</td>
+</tr>
+<tr>
+<td>卸除（offboard）</td>
+<td>移除 VF 裝的東西</td>
+<td>保留，回到登錄中</td>
+<td>不再用這座叢集，或要撤出</td>
+</tr>
+<tr>
+<td>刪除</td>
+<td>不動</td>
+<td>刪除</td>
+<td>卸除之後清掉紀錄</td>
+</tr>
+</tbody>
+</table>
+<h3 id="disable">停用<a class="headerlink" href="#disable" title="Permanent link">&para;</a></h3>
+<p>在 BASIC 取消勾選 <code>Enable To Receive Task Job</code>（或指令列 <code>disable</code>）。</p>
+<ul>
+<li>只停止<strong>新的</strong>派工。已經在跑的 TI 不受影響，TI pod watcher 會照常回報它們。</li>
+<li>派到停用叢集的 TI 記為 <code>FAILED_TO_ISSUE</code>，原因寫明叢集已停用。</li>
+<li>停用時畫面會說有幾個 Task 指向這座叢集。</li>
+</ul>
+<h3 id="offboard">卸除<a class="headerlink" href="#offboard" title="Permanent link">&para;</a></h3>
+<p>OFFBOARD 分頁移除 VF 在叢集上裝的東西，<strong>保留叢集紀錄</strong>。</p>
+<ul>
+<li><strong>有執行中的 TI 時不能卸除</strong>：卸除後就沒有東西能回報它們的結束。等它們結束，或先停用叢集，讓新的不再開始。</li>
+<li><strong>有 Task 指向它不會擋住卸除</strong>。之後那些 Task 派工時會被拒絕，因為已經沒有派工用的 token。</li>
+<li>監看的 namespace 本身永遠不會被刪除。</li>
+<li>PV 一定先確認是 <code>Retain</code> 才刪除，儲存裡的資料不受影響。</li>
+</ul>
+<p>三種方式：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manual，勾選 <code>Let VegaFlow remove what it can, with its dispatch token</code></td>
+<td>VF 用派工用的 token 刪除 bundle 授權它刪的物件，列出剩下要你執行的指令，按 <code>Remove and offboard</code></td>
+</tr>
+<tr>
+<td>Manual，不勾選</td>
+<td>畫面列出所有物件的刪除指令，你自己執行，再按 <code>Mark offboarded</code>。VF 看不到你執行了什麼，只記下是誰說完成了、何時</td>
+</tr>
+<tr>
+<td>Automatic</td>
+<td>沙盒用你貼的 admin token 依 label 刪除。先列出要刪的東西、檢查每個 PV 都是 <code>Retain</code>，再請你確認。全部成功才記為已卸除</td>
+</tr>
+<tr>
+<td>Interactive</td>
+<td>你在沙盒的終端機自己執行列出的步驟，再按 <code>I have run the steps — mark offboarded</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Manual 由 VF 刪除時</strong>的順序與規則：</p>
+<ol>
+<li>先刪 TI pod watcher 的 namespace：停止回報，連同 TI pod watcher、它的 key 與 claim 一起移除。</li>
+<li>每個監看 namespace 裡的兩個 RoleBinding 與共享儲存的 claim，最後刪同一個 namespace 裡卸除用的 RoleBinding。</li>
+<li>PV。</li>
+<li>ClusterRoleBinding、ClusterRole。</li>
+<li>這次登錄建立的 PriorityClass。</li>
+<li>
+<p>最後刪代理 namespace：前面每一個呼叫用的 token 都在它裡面，前面有任何失敗就不刪，方便重試。</p>
+</li>
+<li>
+<p>只刪帶有這座叢集 label 的物件；沒有 label 的（例如舊版 bundle 裝的）留給你，並給出指令。</p>
+</li>
+<li>被拒絕（403）的刪除不算失敗，會變成給你的指令。</li>
+<li><code>vegaflow-&lt;VF ID&gt;-offboarder</code> 這組權限一定會留下，由你最後手動刪除：它要撐到其他東西都刪完。</li>
+<li>有任何一步失敗，或 TI pod watcher 的 namespace 沒有刪掉，<strong>叢集仍是已登錄</strong>，可以重試；已經刪掉的就是刪掉了。</li>
+<li>派工用的 token 沒有權限刪 TI pod watcher 的 namespace 時，勾選框會反灰，改用其他方式。</li>
+<li>畫面先讀叢集預覽要刪什麼。叢集連不上也是正常的答案（要下線的叢集常常已經不在），不會擋住你記錄卸除或刪除紀錄。</li>
+</ol>
+<p><strong>Automatic 與 Interactive 的步驟</strong>：先依名稱刪 TI pod watcher 的 Deployment（連沒有 label 的舊版也一起停掉），再依 label <code>vegaflow.io/cluster=&lt;Cluster ID&gt;,vegaflow.io/vf-id=&lt;VF ID&gt;</code> 依序刪除：各 namespace 的 RoleBinding 與 claim → PV → ClusterRoleBinding、ClusterRole → PriorityClass（勾了「已存在」的那些沒有 label，不會被刪）→ VF 的兩個 namespace（只有這兩個 namespace 帶這個 label）。</p>
+<p><strong>為什麼這樣設計</strong>：admin token 這條路依 label 刪除，因為派工用的 token 失效時，正是最需要它的時候。PV 必須是 <code>Retain</code>，因為在 <code>Delete</code> 政策下，儲存驅動會刪掉所有叢集共用的後端目錄。不被 Task 擋住，因為緊急撤出不能等所有 Task 改指別處。</p>
+<p><strong>卸除之後</strong>：</p>
+<ul>
+<li>派工用的 token 清除、叢集停用、記下卸除的時間與人、清除物件比對的結論。叢集回到登錄中。</li>
+<li><strong>VF API key 保留</strong>，重新登錄不必產生新的；但你要有它的值，沒有就輪換。</li>
+<li>TI pod watcher 的 namespace 已刪除，重新登錄前要重建它的 pull secret。</li>
+<li>卸除前剛用過 key 的 TI pod watcher，不會讓狀態顯示為 Reporting；卸除<strong>之後</strong>還有人用這把 key 呼叫，才會顯示，表示叢集上還有 TI pod watcher 在跑。它仍會被接受，因為 key 保留著。</li>
+</ul>
+<h3 id="delete">刪除叢集紀錄<a class="headerlink" href="#delete" title="Permanent link">&para;</a></h3>
+<p>在叢集清單按刪除。</p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>還有 Task 指向它</td>
+<td>拒絕，並說出有幾個；在 Task 清單依叢集篩選找出它們，改指別的叢集</td>
+</tr>
+<tr>
+<td>還有執行中的 TI</td>
+<td>拒絕</td>
+</tr>
+<tr>
+<td>還是已登錄</td>
+<td>對話框警告，並列出叢集上還有的物件；要勾選確認才能刪除</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>刪除紀錄不會移除叢集上的任何東西</strong>，應該先卸除。已登錄就刪除時，TI pod watcher 會拿著已撤銷的 key 一直嘗試回報，所有權限也還在。</li>
+<li>刪除時一併撤銷這座叢集的 VF API key。</li>
+<li>派到這座叢集的歷史 TI 仍記著它的 Cluster ID，刪除後還是能在 TI 清單依這個值篩選。</li>
+</ul>
+<h2 id="several-vfs">一座叢集給好幾套 VF<a class="headerlink" href="#several-vfs" title="Permanent link">&para;</a></h2>
+<p>一座叢集可以同時登錄給好幾套 VF，例如兩個單位共用一座叢集，或同一單位的正式與測試環境。各套 VF 在叢集上的物件名稱與 label 都帶自己的 <a href="../../overview/objects/#vf-id">VF ID</a>，所以不會撞名，各自的 TI pod watcher 只看自己的 Pod，各自卸除也只刪自己的東西。</p>
+<ul>
+<li><strong>同一套 VF 只能登錄同一座叢集一次。</strong> Automatic 與 Interactive 在套用前檢查（見<a href="#onboard-checks">套用前的檢查</a>）；Manual 不檢查，要自己確認。</li>
+<li><strong>共用監看的 namespace 是允許的，但等於共用信任範圍</strong>：Kubernetes 依 namespace 授權、不看 label，兩套 VF 的身分都能刪對方的 Job、讀對方 Pod 的 log，兩邊的 Task 作者都能掛對方的共享儲存 claim。套用前與物件比對時會列出，但不會拒絕。</li>
+<li><strong>共享儲存範本的 PV 名稱一定要含 <code>{{ vf_id }}</code></strong>，否則兩套 VF 為同一個 namespace 建的 PV 是同一個物件；不含就不能存檔。</li>
+<li>兩套 VF 的優先順序由各自的 PriorityClass <code>value</code> 決定；要讓測試環境的工作排在正式環境之後，把它的值設低一些。</li>
+</ul>
+<h2 id="reveal-token">查看已存的派工用 token<a class="headerlink" href="#reveal-token" title="Permanent link">&para;</a></h2>
+<p>K8S API 分頁的 <code>Show</code> 會顯示存下的派工用 token：</p>
+<ul>
+<li>只在<strong>登入後 3 分鐘內</strong>能看，顯示 30 秒後自動隱藏；超過時間要登出再登入。</li>
+<li>每次查看都會在 manager 的 log 記一行。</li>
+<li>機器 key 一律不能看，改用 kubectl 從叢集讀。</li>
+</ul>
+<p><strong>為什麼要「剛登入」</strong>：只有在 VF 保管的秘密要離開 VF 時才要求，因為讀出去之後就收不回來，也沒有紀錄它被拿去做什麼。目前只有查看派工用的 token 這一件。刪除、停用、輪換、卸除都可以復原或有紀錄，不要求；kubectl 沙盒也不要求，它的能力來自你自己貼的 admin token。這只防「離開座位時畫面被別人用」，能讀資料庫或進 manager Pod 的人本來就拿得到 token。</p>
+<h2 id="cli">指令列：run_cluster_manager<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h2>
+<p><strong>一部分</strong>叢集操作也能在 manager 的 Pod 裡用指令完成，例如畫面暫時不能用的時候：</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/vegaflow-manager<span class="w"> </span>-c<span class="w"> </span>manager<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>run_cluster_manager<span class="w"> </span>&lt;動作&gt;<span class="w"> </span><span class="o">[</span>選項<span class="o">]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>動作</th>
+<th>做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list</code></td>
+<td>列出所有叢集，以及有沒有存憑證（不顯示值）</td>
+</tr>
+<tr>
+<td><code>add</code></td>
+<td>新增叢集：<code>--slug</code>、<code>--name</code>，可加 <code>--api-base-url</code>、<code>--ca-bundle-file</code></td>
+</tr>
+<tr>
+<td><code>self-register</code></td>
+<td>登錄 manager 所在的叢集：從 Pod 自己的檔案讀出 API server 位址與 CA（不讀 Pod 的 token），Cluster ID 預設 <code>local</code>。結果和 <code>add</code> 一樣，之後一樣要產生 bundle、套用、存回 token</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>改名稱、API server 位址、CA，以及四項覆寫設定：<code>--k8s-service-account</code>、<code>--k8s-fiss-pvc</code>、<code>--k8s-utility-image</code>、<code>--k8s-utility-image-pull-secret</code></td>
+</tr>
+<tr>
+<td><code>set-token</code></td>
+<td>存回派工用的 token：<code>--token</code> 或 <code>--token-file</code></td>
+</tr>
+<tr>
+<td><code>rotate-api-key</code></td>
+<td>輪換 key，印出新的 key；舊 key 立刻失效</td>
+</tr>
+<tr>
+<td><code>claim-api-key</code></td>
+<td>改用既有的 key：<code>--api-key</code> 或 <code>--api-key-file</code></td>
+</tr>
+<tr>
+<td><code>enable</code>、<code>disable</code></td>
+<td>啟用、停用</td>
+</tr>
+<tr>
+<td><code>preflight</code></td>
+<td>連線與權限檢查；給了 <code>--namespace</code> 時也跑共享儲存檢查（<code>--skip-storage-probe</code> 可略過）</td>
+</tr>
+<tr>
+<td><code>bundle</code></td>
+<td>產生 bundle。<strong>必須</strong>給 <code>--api-key</code> 或 <code>--api-key-file</code>，先驗證再嵌入；不產生、不輪換 key。這個動作同時寫入 bundle 用的設定：<code>--namespace</code>（Monitoring Namespaces，可重複）、<code>--ti-pod-watcher-image</code>、<code>--ti-pod-watcher-image-pull-secret</code>、<code>--manager-url</code>（VF API Base URL）與 <code>--manager-ca-bundle-file</code>。這些選項只能設值，不能清空；叢集沒有自己的 FISS 範本時，複製平台範本給它</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>秘密用 <code>--token-file</code>、<code>--api-key-file</code> 從檔案讀，避免留在 shell 歷史與 <code>ps</code> 裡。</li>
+<li>只有 <code>rotate-api-key</code> 會印出 key。</li>
+<li><code>--namespace</code> 可重複，對應 Monitoring Namespaces；<code>preflight</code> 也用它決定檢查哪些 namespace。</li>
+</ul>
+<p><strong>指令列做不到的</strong>，只能在畫面上（或呼叫畫面用的 API）做：</p>
+<ul>
+<li>設定 VF ID（見<a href="../../installation/install/#vf-id">設定 VF ID</a>）。沒有 VF ID，<code>add</code> 與 <code>self-register</code> 仍能建立叢集紀錄，但 <code>bundle</code> 會被拒絕，所以只靠指令列登錄不了第一座叢集。</li>
+<li>改 FISS 範本、優先層級的對照、PriorityClass。</li>
+<li>清空上面那些只能設值的欄位。</li>
+<li>卸除與刪除叢集。</li>
+</ul>
+<h2 id="limitations">已知限制<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>TI POD 頁 VegaFlow utility image 與 Utility image pull secret 的說明文字是舊的：仍說這個映像也給延遲重跑的等待容器用、需要 <code>sleep</code>、每個監看的 namespace 都要拉得到，pull secret 會跟著 Task 的 Pod。實際上延遲重跑已不在 Pod 裡等待，這個映像與 pull secret 只用在共享儲存檢查，見 <a href="#ti-pod-page">TI POD</a>。</li>
+<li>「不能把發給締結的 VF 的 key 改成叢集的 key」只有網頁介面檢查；指令列的 <code>claim-api-key</code> 不檢查這一點，會接受締結用的 key。用指令列改用既有的 key 時，自己確認那不是締結用的 key。</li>
+<li><strong>API server 的 CA Bundle 留空的叢集不能用 Automatic 與 Interactive</strong>：開沙盒時要求 K8S API 分頁同時有位址與 CA。這種叢集用 Manual。</li>
+<li>驗證 key 失敗的訊息說 key 是 40 個字元，實際是 44 個。</li>
+<li>派到還沒登錄完成的叢集時，錯誤訊息說缺少 API server 位址、CA 或 token；實際上 CA 不是必要的，缺的是位址或 token。</li>
+<li>畫面不會建議、但也不會阻止把 VF 自己的兩個 namespace（<code>vegaflow-&lt;VF ID&gt;-ti-pod-watcher</code>、<code>vegaflow-&lt;VF ID&gt;-surrogate</code>）填進 Monitoring Namespaces。填了，bundle 就會在放憑證的 namespace 授予建立 Job 的權限。不要這樣做。</li>
+<li>bundle 一定包含讀取節點的權限，畫面與指令列都沒有關掉的選項。</li>
+<li>HEALTH CHECKS 的說明文字提到檢查 pull secret、共五項檢查；實際上沒有 pull secret 這一項。</li>
+<li>直接開 Shared Storage 頁的網址時，畫面不會先檢查能力：沒有 <code>platform.manage_clusters</code> 的人看得到頁面，但讀取與存檔都會被拒絕。</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
