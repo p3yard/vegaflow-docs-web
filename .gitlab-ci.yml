@@ -1,0 +1,19 @@
+# GitLab Pages for the gitlab.com mirror of the VegaFlow manual site.
+#
+# manual-publisher.sh puts this file at the root of the gh-pages branch of the
+# docs-site repository. The branch already holds the built site (every
+# version, made by mike), so the job only copies it into public/. GitHub
+# Pages ignores this file.
+pages:
+  stage: deploy
+  image: alpine:3.20
+  script:
+    - mkdir .public
+    - cp -r ./* .public
+    - rm -rf public
+    - mv .public public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "gh-pages"
