@@ -1797,6 +1797,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -2164,7 +2279,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>peer-vf</code> 不能手動指派給帳號或 key，只由締結時 VF 發出的 key 持有，選單裡也不會出現。</p>
+<p><code>peer-vf</code> 與 <code>ti-pod-watcher</code> 不能手動指派給帳號或 key，選單裡也不會出現：<code>peer-vf</code> 只由締結時 VF 發出的 key 持有，<code>ti-pod-watcher</code> 只由叢集的 key 持有（新增叢集時產生或接上）。自建角色也不能包含只有 VF 自己的元件持有的能力，見<a href="../../overview/access/#platform-roles">平台角色與能力</a>。</p>
 <h2 id="user-groups">使用者群組<a class="headerlink" href="#user-groups" title="Permanent link">&para;</a></h2>
 <p>群組的模型（只授予 Flow 角色、不巢狀、群組 Manager）見<a href="../../overview/access/#user-groups">權限模型</a>。</p>
 <p>Admin Center &gt; User Groups（<code>/admin_center/user_groups</code>）列出<strong>所有</strong>群組，可以篩選 <code>All</code> 或 <code>No enabled Manager</code>（沒有啟用中 Manager 的群組）。</p>

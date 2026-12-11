@@ -1725,6 +1725,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -2080,9 +2195,9 @@
 <td>看</td>
 </tr>
 <tr>
-<td>範本裡可以用的值</td>
-<td><code>flow.id</code>、<code>flow.name</code>、<code>flow_instance.id</code></td>
-<td>左邊的，加上 <code>task.id</code>、<code>task.name</code>、<code>task_instance.id</code>、<code>task_instance.status</code>、<code>task_instance.exit_code</code></td>
+<td>範本裡可以用的名稱</td>
+<td><code>flow</code>、<code>flow_instance</code>、<code>webhook</code>、<code>event</code>、<code>secrets</code> 的欄位</td>
+<td>左邊的，加上 <code>task</code>、<code>task_instance</code> 的欄位</td>
 </tr>
 <tr>
 <td>沒設 <code>timeout</code> 時等多久</td>
@@ -2110,7 +2225,11 @@
 </tr>
 <tr>
 <td><code>Request Template</code></td>
-<td>JSON 編輯器。<code>POST</code>、<code>GET</code> 按鈕寫入 <code>url</code>、<code>method</code>、<code>json</code> 三個鍵；<code>header</code>、<code>timeout</code>、<code>proxies</code>、<code>auth</code> 開關加入或移除各自的鍵</td>
+<td>JSON 編輯器。<code>POST</code>、<code>GET</code> 按鈕寫入 <code>url</code>、<code>method</code>、<code>json</code> 三個鍵；<code>header</code>、<code>timeout</code>、<code>proxies</code> 開關加入或移除各自的鍵。旁邊列出範本可以用的名稱</td>
+</tr>
+<tr>
+<td><code>Secrets</code></td>
+<td>這個 webhook 的秘密：新增名稱與值、換值、刪除。值存檔之後讀不回來</td>
 </tr>
 <tr>
 <td><code>Trigger Condition</code></td>
@@ -2124,9 +2243,14 @@
 <p>按 <code>submit</code> 存檔。</p>
 <h3 id="webhook-pitfalls">要注意的地方<a class="headerlink" href="#webhook-pitfalls" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>webhook 的設定裡不要放任何秘密</strong>（密碼、權杖、金鑰）。</li>
-<li><strong>不要用 <code>auth</code>。</strong> 它寫入的帳號密碼不會被用來送出請求。</li>
-<li><strong><code>url</code> 要自己填完整的網址。</strong> <code>POST</code>、<code>GET</code> 按鈕只寫入空字串。存檔時不檢查 <code>request_template</code>，沒填或不是完整網址也存得進去；觸發時不會送出，只在送出紀錄裡記下原因。畫面上看不到送出紀錄（見<a href="#known-limits">已知限制</a>），要用 API 查：<code>GET /api/ui/task_webhook_instance_list_data/?task_webhook_id=&lt;id&gt;</code> 或 <code>GET /api/ui/flow_webhook_instance_list_data/?flow_webhook_id=&lt;id&gt;</code>。</li>
+<li><strong>權杖、密碼放在 <code>Secrets</code>，不要直接寫在範本裡。</strong> 範本用 <code>{{ secrets.&lt;名稱&gt; }}</code> 引用，例如 <code>"header": {"Authorization": "Bearer {{ secrets.token }}"}</code>。送出時才代入真的值；送出紀錄裡一律是 <code>[secret: &lt;名稱&gt;]</code>。值存檔之後讀不回來，只能換值或刪除。Basic 認證要自己把 <code>帳號:密碼</code> 轉成 base64 存成秘密，寫法見 <a href="../../reference/task/#task-webhook-secrets">Task 設定規格的秘密</a>。</li>
+<li><strong>秘密盡量放在 header，不要放在 <code>url</code>。</strong> 網址可能留在 proxy 與對方伺服器的 access log。</li>
+<li><strong>沒有 <code>auth</code> 了。</strong> 帳密改用秘密加 header；<code>request_template</code> 有 <code>auth</code> 會拒絕存檔。</li>
+<li><strong>範本只能用 <code>{{ 名稱 }}</code> 與 <code>{{ 名稱|過濾器 }}</code>，不能用 <code>{% %}</code> 標籤。</strong> 能用的名稱是 Flow、Task、FI、TI、webhook 的欄位（不含外鍵與秘密），完整的表在 <a href="../../reference/task/#task-webhook-template">Task 設定規格的範本</a>。用到表外的名稱、不存在的秘密或標籤，存檔時拒絕（400），訊息會列出可用的名稱。</li>
+<li><strong>值原樣放入。</strong> 引號、換行、<code>&amp;</code>、<code>&lt;</code> 都不會被轉換，也不會弄壞 JSON。JSON 欄位（例如 <code>task_instance.input_payload</code>）要 JSON 文字時，寫 <code>{{ task_instance.input_payload|to_json }}</code>。</li>
+<li><strong><code>task_instance.log</code> 可能很大</strong>。一個請求展開後超過 1,048,576 字元就不送；只送一部分時用 <code>{{ task_instance.log|truncatechars:10000 }}</code>。也要確認對方服務能接受的大小與 <code>timeout</code>。</li>
+<li><strong>能改 webhook 的人就能決定秘密送到哪裡。</strong> 秘密讀不回來，防的是只能看的 Viewer；Editor 把網址改成自己的伺服器，下一次送出就拿到秘密。</li>
+<li><strong><code>url</code> 要自己填完整的網址。</strong> <code>POST</code>、<code>GET</code> 按鈕只寫入空字串。網址要代入秘密的值展開後才知道完不完整，所以存檔時不檢查；不完整時觸發不會送出，只在送出紀錄裡記下原因。畫面上看不到送出紀錄（見<a href="#known-limits">已知限制</a>），要用 API 查：<code>GET /api/ui/task_webhook_instance_list_data/?task_webhook_id=&lt;id&gt;</code> 或 <code>GET /api/ui/flow_webhook_instance_list_data/?flow_webhook_id=&lt;id&gt;</code>。</li>
 <li><strong>沒有挑狀態就不會送。</strong> 按了 <code>status in</code> 卻沒有挑狀態，清單是空的，這個條件永遠不成立。所有條件都沒設，webhook 永遠不送。</li>
 <li><strong>只看建立之後的狀態變化。</strong> 建立 webhook 之前已經發生的狀態變化不會補送。</li>
 <li><strong>預設一小時最多送一次。</strong> 沒設 <code>cool_down_time</code> 時冷卻時間是 3600 秒；要每次都送，設成 0。冷卻期間被壓下的狀態變化不留紀錄。</li>
@@ -2134,7 +2258,8 @@
 <li><strong>依狀態變化當時的狀態判斷。</strong> TI 之後被重跑，webhook 照樣以當時的狀態與結束碼判斷、代入範本。</li>
 <li><strong>Task 或 Flow 在等待刪除時不送。</strong></li>
 <li>Flow webhook 會收到中間狀態：FI 只剩被同時執行上限扣住的 TI 時，會先變成 <code>DONE_WITH_ERROR</code> 或 <code>STOP_WITH_ERROR</code>，之後又回到 <code>RUNNING</code>。見 <a href="../../overview/lifecycle/#fi-status">FI 的狀態</a>。</li>
-<li>範本以 Django 範本展開。代入的值會被轉成 HTML 跳脫字元，例如 <code>&amp;</code> 變成 <code>&amp;amp;</code>、<code>&lt;</code> 變成 <code>&amp;lt;</code>。要原樣放入（例如含 <code>&amp;</code> 的網址），寫 <code>{{ 變數|escapejs }}</code>。filter 的參數用單引號，例如 <code>{{ x|default:'none' }}</code>；用雙引號會展開失敗。細節見 <a href="../../reference/task/#task-webhook">Task 設定規格的 Webhook</a>。</li>
+<li><strong>不跟隨轉址，也不存對方的回應內容。</strong> 送出紀錄只有狀態碼、錯誤與耗時；對方回 3xx 就記那個狀態碼。</li>
+<li><strong>升級前的送出紀錄照舊保留</strong>，可能有當時直接寫在設定裡的權杖，或對方的回應內容。有疑慮時自行處理。</li>
 </ul>
 <h2 id="known-limits">已知限制<a class="headerlink" href="#known-limits" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2142,7 +2267,6 @@
 <li>webhook 清單只列出最新的 50 個，更早建立的在畫面上看不到。</li>
 <li>Flow webhook 的對話框也有 <code>exit code equal</code>、<code>exit code not equal</code> 按鈕，但 Flow webhook 不看結束碼，加了沒有作用。</li>
 <li>webhook 細節裡的 <code>hooked task</code> 按鈕，以及 <code>Hook Instances</code> 裡的 <code>HOOKED TASK INSTANCE</code> 按鈕，按了沒有作用。</li>
-<li>代入範本的值會被轉成 HTML 跳脫字元，見<a href="#webhook-pitfalls">要注意的地方</a>。</li>
 </ul>
 
 

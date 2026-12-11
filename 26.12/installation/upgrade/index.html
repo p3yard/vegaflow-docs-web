@@ -1658,6 +1658,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -1794,12 +1909,8 @@
 
 
 <h1 id="upgrade">升級與回滾<a class="headerlink" href="#upgrade" title="Permanent link">&para;</a></h1>
-<p>這一頁是每次升級都適用的通則。每一版要做的具體步驟，寫在那一版 VF 原始碼的 <code>k8s/README.md</code>：</p>
-<ul>
-<li><strong>「Upgrading to &lt;版本&gt;（from &lt;起點&gt;）」</strong>：升到這一版的完整步驟，從括號裡的起點開始，把這一版所有的變更排成一個順序，含備份與回滾。<strong>照這一節做就好</strong>，它已經包含了下面各節的步驟。</li>
-<li><strong>「Upgrading past …」</strong>：一項變更一節，寫跨過這項變更要做什麼。只有在升到兩個正式版之間的候選版本時，才需要單獨照它做。</li>
-</ul>
-<p><code>k8s/README.md</code> 只寫從前一版升上來的路徑。從更舊的版本升級，沒有寫好、驗證過的步驟：<strong>一版一版升</strong>，每一版都照它的「Upgrading to」一節做完，再升下一版。</p>
+<p>這一頁是每次升級都適用的通則。每一版要做的事，寫在<a href="../../releases/">版本說明</a>裡那一版的「升級注意」：從前一版升上來的順序、要先檢查的事、備份與回滾，以及回滾會失去什麼。</p>
+<p>版本說明只寫從前一版升上來的路徑。從更舊的版本升級，沒有寫好、驗證過的步驟：<strong>一版一版升</strong>，每一版都照它的「升級注意」做完，再升下一版。</p>
 <h2 id="order">升級的順序<a class="headerlink" href="#order" title="Permanent link">&para;</a></h2>
 <p><strong>先用新版映像跑資料庫遷移，再套用新版的部署</strong>：</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># 新版新增了必填的設定時，先把新的鍵加進叢集上的 ConfigMap 或 Secret（見下）</span>
@@ -1812,14 +1923,15 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-k<span class="w"> <
 <ul>
 <li><strong>一定要先刪舊的 migrate Job</strong>：映像相同時，套用會說「沒有變更」，等待也會因為舊的 Job 早已完成而直接通過，遷移就被無聲地跳過；映像不同時，Kubernetes 不允許改 Job 的內容，套用會失敗。</li>
 <li>沒有新的遷移時，log 會印出 <code>No migrations to apply.</code>。</li>
-<li><strong>migrate Job 讀的是叢集上現有的 ConfigMap 與 Secret</strong>，新版的設定要到最後一步才套用。新版新增了<a href="../configuration/#required">一定要設的值</a>時，舊的設定裡沒有它，migrate 會拒絕啟動、log 列出缺的鍵。所以這種版本要先把新的鍵加進叢集上的 ConfigMap 或 Secret（同時寫進你的 overlay 與秘密的來源，否則下次套用會被蓋掉），再跑 migrate。哪一版有新的必填鍵，以該版的 <code>k8s/README.md</code> 為準。</li>
+<li><strong>有些遷移會改資料，而且回滾也還原不了</strong>，它們會在 log 裡印出改了什麼。這時 migrate Job 的 log 是唯一的紀錄，<code>tail -2</code> 不夠：跑完立刻把整份 log 存成檔案（<code>kubectl -n vegaflow logs job/vegaflow-migrate &gt; &lt;檔名&gt;</code>），之後重跑 migrate Job 時舊的 log 就不見了。哪一版有這種遷移，寫在那一版版本說明的「升級注意」。</li>
+<li><strong>migrate Job 讀的是叢集上現有的 ConfigMap 與 Secret</strong>，新版的設定要到最後一步才套用。新版新增了<a href="../configuration/#required">一定要設的值</a>時，舊的設定裡沒有它，migrate 會拒絕啟動、log 列出缺的鍵。所以這種版本要先把新的鍵加進叢集上的 ConfigMap 或 Secret（同時寫進你的 overlay 與秘密的來源，否則下次套用會被蓋掉），再跑 migrate。哪一版有新的必填鍵，寫在那一版版本說明的「升級注意」。</li>
 <li><strong>為什麼要先遷移</strong>：只有 manager 等少數元件啟動前會檢查資料庫結構、等它更新；定期工作與部分常駐程式沒有這道檢查，新程式遇到舊的資料庫結構會出錯。定期工作通常下一次就恢復，常駐程式則會一直失敗到遷移完成。</li>
 <li><strong>為什麼用 Job 遷移、不用每個 Pod 啟動前遷移</strong>：多個副本會同時遷移，而有些遷移無法在失敗時整筆復原。</li>
 </ul>
 <h2 id="notes">升級時要知道的事<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>前後端一起換</strong>：網頁介面與後端用同一個版本號，很多版本同時改了兩邊的約定。只換一邊，畫面可能顯示錯誤；例如有一版只換後端時，舊的網頁介面把後端新加的狀態誤顯示成「此環境未啟用」。</li>
-<li><strong>套用不會刪東西</strong>：VF 的 namespace 不要用 <code>--prune</code> 或依標籤刪除。新版改名或移除的物件，照該版 <code>k8s/README.md</code> 的指示依名稱刪除。</li>
+<li><strong>套用不會刪東西</strong>：VF 的 namespace 不要用 <code>--prune</code> 或依標籤刪除。新版改名或移除的物件，照那一版版本說明「升級注意」的指示依名稱刪除。</li>
 <li><strong>套用會把手動縮成 0 的副本數改回設定值</strong>，但不會解除手動暫停的 CronJob（設定檔裡沒有寫暫停）。</li>
 <li>
 <p><strong>TI pod watcher 不會自己換映像</strong>：每座叢集上的 watcher 跑的是那座叢集設定的映像；叢集的 TI Pod Watcher Image 欄位空白時（一般情況），用的是部署設定 <code>VEGAFLOW_TI_POD_WATCHER_IMAGE</code>。升級後要這樣換：</p>
@@ -1835,8 +1947,8 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-k<span class="w"> <
 <h2 id="rollback">回滾<a class="headerlink" href="#rollback" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>反向的遷移只存在新版映像裡</strong>：要回到舊版，先在新版的 manager 裡（<code>kubectl exec</code>）把資料庫遷移回去，再換回舊版映像。舊版映像不知道新版做了什麼。</li>
-<li><strong>新版的 manager 一直起不來時</strong>（例如卡在 <code>Init:Error</code>），就沒有可以執行反向遷移的地方：migrate Job 只會往前遷移。<code>k8s/README.md</code> 沒有寫這種情況的做法，這時用升級前的備份還原（見<a href="#backup">備份與還原</a>）。</li>
-<li><strong>有些遷移無法反向</strong>，或反向時會遺失資料；有些版本甚至只能靠還原升級前的資料庫備份來回滾，這時備份之後寫入的一切都會遺失，所以只能在同一個維護時段內回滾。該版 <code>k8s/README.md</code> 的「Rolling back」一節會寫明。</li>
+<li><strong>新版的 manager 一直起不來時</strong>（例如卡在 <code>Init:Error</code>），就沒有可以執行反向遷移的地方：migrate Job 只會往前遷移。這種情況沒有寫好的做法，這時用升級前的備份還原（見<a href="#backup">備份與還原</a>）。</li>
+<li><strong>有些遷移無法反向</strong>，或反向時會遺失資料；有些版本甚至只能靠還原升級前的資料庫備份來回滾，這時備份之後寫入的一切都會遺失，所以只能在同一個維護時段內回滾。那一版版本說明的「升級注意」會寫明怎麼回滾、會失去什麼。</li>
 <li>回滾到舊版時，新版新增的元件不會被自動移除，照該版的回滾步驟依名稱刪除。</li>
 </ul>
 <h2 id="backup">備份與還原<a class="headerlink" href="#backup" title="Permanent link">&para;</a></h2>

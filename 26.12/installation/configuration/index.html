@@ -1680,6 +1680,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -1957,12 +2072,12 @@
 <tr>
 <td><code>VEGAFLOW_K8S_UTILITY_IMAGE</code></td>
 <td><code>busybox:1.36</code></td>
-<td>登錄叢集時檢查共享儲存用的映像，需要有 shell。私有 registry 環境要改</td>
+<td>登錄叢集時檢查共享儲存用的映像，需要有 shell。私有 registry 環境要改；要登入才能拉時，在叢集設定打開它的 pull secret 開關（見<a href="../../administration/clusters/#ti-pod-page">叢集的 TI POD 頁</a>）</td>
 </tr>
 <tr>
 <td><code>VEGAFLOW_K8S_SERVICE_ACCOUNT</code></td>
 <td>空</td>
-<td>Task 的 Pod 預設用的 ServiceAccount；設了，每個執行 Task 的 namespace 都要有同名的 ServiceAccount，否則 Job 建不出 Pod</td>
+<td>Task 的 Pod 預設用的 ServiceAccount。空白時用 VF 在每個監看的 namespace 建立的專用 ServiceAccount <code>vegaflow-&lt;VF ID&gt;-task</code>。設了，每個執行 Task 的 namespace 都要有同名的 ServiceAccount，否則 Job 建不出 Pod。OpenShift 叢集不採用，一律用專用的</td>
 </tr>
 <tr>
 <td><code>VEGAFLOW_FISS_BROWSE_DOWNLOAD_LIMIT_MB</code>、<code>…_UPLOAD_LIMIT_MB</code></td>
@@ -1986,6 +2101,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>已退役的設定</strong>：<code>VEGAFLOW_TI_POD_WATCHER_IMAGE_PULL_SECRET</code>、<code>VEGAFLOW_K8S_UTILITY_IMAGE_PULL_SECRET</code>。拉這兩個映像的帳密改成每座叢集一個開關，在登錄時填，見<a href="../../administration/clusters/#pull-secrets">叢集</a>。部署設定還留著它們時，manager 啟動時記一則 <code>vegaflow.W1085</code> 警告，值不被採用；從 ConfigMap 刪掉即可。</p>
 <p><strong>時區</strong>：VF 的時區固定是 <code>Asia/Taipei</code>，部署設定不能改。帳號的到期日、稽核紀錄的日期篩選（沒寫時區的日期）、週期觸發的 cron 都以它計算。</p>
 <h2 id="secrets">秘密<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h2>
 <p>Secret <code>vegaflow-secrets</code> 的每個鍵：</p>

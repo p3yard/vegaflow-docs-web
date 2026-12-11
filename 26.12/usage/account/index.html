@@ -1244,6 +1244,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#agent-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#key-and-account" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1880,6 +1891,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -2165,6 +2291,17 @@
     <span class="md-ellipsis">
       
         列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent client
       
     </span>
   </a>
@@ -2478,6 +2615,16 @@
 </tbody>
 </table>
 <p><strong>按下刪除就立即刪除，沒有確認</strong>。刪除後，拿這把 key 的請求立刻被拒絕，不能復原。</p>
+<h3 id="agent-client">Agent client<a class="headerlink" href="#agent-client" title="Permanent link">&para;</a></h3>
+<p>API Keys 頁的 key 列表下面有一張 <code>Agent client</code> 卡片，讓 AI agent 用你的 key 操作這套 VF（client 是什麼、支援哪些 harness，見 <a href="../agent-client/">Agent client</a>）。<code>/account_center/api_keys#agent-client</code> 直接開到這張卡片。</p>
+<ul>
+<li><strong>API address</strong>：這套 VF 的 API 網址，旁邊有複製鈕。client 的 login 與 harness 設定用這個網址，不是畫面的網址。</li>
+<li><strong>版本</strong>：client 的版本、支援的 VF 系列，以及它需要的 VF 版本。</li>
+<li><strong>檔案表</strong>：安裝說明（<code>Installation guide — read first</code>）、client、skill，各有檔名、大小、sha256（可複製）與 <code>Download</code> 鈕。下載失敗時，原因顯示在那一列下面。</li>
+<li><strong>核對指令</strong>：用實際檔名組好的 <code>sha256sum ...</code>，在存檔的資料夾執行，每個檔的結果要和表上一致。</li>
+<li><strong>搭配 API key 的三步</strong>：在上面建立 key、照安裝說明安裝、執行 <code>vegaflow-agent-client login</code> 貼上 key。key 存在你自己的電腦，agent 看不到。</li>
+</ul>
+<p>卡片不讀也不顯示任何 key。這套 VF 建置時沒有附上 client 的，卡片照樣出現，說明沒有可以下載的檔案，請向管理者詢問；API 網址照樣顯示。</p>
 <h3 id="key-and-account">停用與帳號的關係<a class="headerlink" href="#key-and-account" title="Permanent link">&para;</a></h3>
 <ul>
 <li>你的帳號被停用時，所有個人 key 立即失效；帳號重新啟用後，key 自動恢復。</li>

@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../reference/task/">
+        <link rel="prev" href="../releases/26.12/">
       
       
         <link rel="next" href="../writing/">
@@ -1563,6 +1563,121 @@
       
   
   
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -1797,7 +1912,7 @@
 <tr>
 <td>重跑</td>
 <td>rerun</td>
-<td>再執行一次同一個 TI：沿用原來的輸入資料（可再合併這次請求帶的值），依 Task 現在的設定重新組出 Job</td>
+<td>再執行一次同一個 TI：沿用原來的輸入資料（或改用這次請求帶的、整個取代），依 Task 現在的設定重新組出 Job</td>
 </tr>
 <tr>
 <td>執行歷史</td>
@@ -1910,6 +2025,11 @@
 <td>VF 發給締結對象的 key，只能呼叫締結專用的 API</td>
 </tr>
 <tr>
+<td>API 規格</td>
+<td>API schema（OpenAPI）</td>
+<td>後端在 <code>/api/openapi/</code> 提供的端點與格式說明：每個端點的路徑、參數、本文與回應格式，見 <a href="../usage/api/#openapi">API 規格</a>。和「Task 設定規格」「工作負載規格」是不同的東西</td>
+</tr>
+<tr>
 <td>系統憑證</td>
 <td>system token</td>
 <td>部署時設定、VF 自己的元件互相呼叫用的憑證，持有所有平台能力</td>
@@ -1938,6 +2058,16 @@
 <td>代理 namespace</td>
 <td>surrogate namespace</td>
 <td>bundle 在叢集上建立、放 VF 派工用 ServiceAccount 與 token 的 namespace；裡面不跑任何東西</td>
+</tr>
+<tr>
+<td>版本說明</td>
+<td>release notes</td>
+<td>每一版改了什麼、升級要注意什麼，見<a href="../releases/">版本說明</a>。程式 repo 的 <code>CHANGELOG.md</code> 只放連到這裡的連結</td>
+</tr>
+<tr>
+<td>候選版、候選版本</td>
+<td>release candidate（tag 寫成 <code>YY.MM.N-rc.N</code>）</td>
+<td>出版前給驗收用的版本；驗收通過才打正式版的 tag。見<a href="../installation/version/#numbering">版本號</a></td>
 </tr>
 </tbody>
 </table>

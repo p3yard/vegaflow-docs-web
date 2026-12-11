@@ -1730,6 +1730,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -2162,7 +2277,7 @@
 <tbody>
 <tr>
 <td><code>platform-admin</code></td>
-<td>所有平台能力</td>
+<td>所有平台能力，除了只有 VF 自己的元件持有的那 7 項（見下）</td>
 </tr>
 <tr>
 <td><code>member</code></td>
@@ -2170,7 +2285,7 @@
 </tr>
 <tr>
 <td><code>ti-pod-watcher</code></td>
-<td>回報 TI 狀態、取得觀察清單</td>
+<td>回報 TI 狀態、取得觀察清單。只有叢集的 key 持有，不能手動指派</td>
 </tr>
 <tr>
 <td><code>peer-vf</code></td>
@@ -2178,6 +2293,7 @@
 </tr>
 </tbody>
 </table>
+<p>回報 TI 狀態、取得觀察清單、推進 DAG、執行週期觸發、執行延遲 rerun、送 webhook、觸發 peer 子 task，這 7 項只由 VF 自己的元件持有（叢集的 TI pod watcher、各 daemon），任何人、任何管理者建的 key、任何自建角色都不能有，<code>platform-admin</code> 也沒有。</p>
 <p>持有 <code>platform.manage_api_keys</code> 的管理者可以另外建立平台角色，挑選需要的能力。給人的管理類能力：</p>
 <table>
 <thead>

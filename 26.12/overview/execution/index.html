@@ -1713,6 +1713,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -1933,7 +2048,7 @@
 <li>檢查同時執行上限。已達上限時，TI 記為 <code>PENDING_TO_ISSUE</code>，不送出。</li>
 <li>寫入 FI 與 TI，建立共享儲存的資料夾，把 Job 送給叢集。</li>
 </ol>
-<p>執行請求可以帶入這次專用的值，暫時覆蓋 Task 的部分設定，見 <a href="../../reference/task/#run-overrides">Task 設定規格的執行時覆寫</a>。</p>
+<p>執行請求只帶輸入資料與備註；Task 的設定一律用存檔的值，見 <a href="../../reference/task/#run-fields">RUN／RERUN 收哪些欄位</a>。</p>
 <p>哪一步失敗，決定會不會留下 TI：</p>
 <table>
 <thead>
@@ -1961,7 +2076,7 @@
 </tr>
 </tbody>
 </table>
-<p>經 API 執行時，後三種情況 TI 都已經建立，回應的 HTTP 碼卻可能是 500。判斷結果要看回應裡 TI 的狀態，不要只看 HTTP 碼就重送，否則會多建出 TI。</p>
+<p>經 API 執行時，後三種情況 TI 都已經建立：RUN 回 202（同時執行數已滿）或 409，回應裡帶著那個 TI，不要重送，否則會多建出 TI。見<a href="../../reference/task/#run-api">執行與重跑的 API</a>。</p>
 <h2 id="job">VF 怎麼組出 Job<a class="headerlink" href="#job" title="Permanent link">&para;</a></h2>
 <p>Task 的工作負載規格只要寫 Pod 的內容（可以加上 <code>metadata.namespace</code>），其他的由 VF 補上或決定：</p>
 <ul>
@@ -2017,11 +2132,11 @@
 <p>四種都走同一個入口，所以下面的規則一致：</p>
 <ul>
 <li>仍在執行的 TI 不能重跑；已經排了延遲重跑在等的，也不能再手動重跑。</li>
-<li>重跑沿用原來的 TI、原來的 FI 和共享儲存資料夾，輸入資料是原來的輸入資料再合併這次請求帶的值。</li>
+<li>重跑沿用原來的 TI、原來的 FI 和共享儲存資料夾。輸入資料：請求帶了 <code>input_payload</code> 就整個用它，沒帶就沿用原來的；再疊上 Task 重跑當下的<a href="../../reference/task/#operation_scenario">情境</a>，情境優先。延遲重跑用的是排定它的那次請求帶的值，情境取到期執行那時的。</li>
 <li><strong>Job 依 Task 現在的設定重新組出</strong>：重跑前改過工作負載規格、叢集或優先層級，重跑就用新的。</li>
 <li>每次重跑前，上一輪的內容存進 TI 的執行歷史。重跑次數以執行歷史的筆數計算，<strong>手動重跑也算在內</strong>。</li>
 </ul>
-<p><strong>上游重跑後，讓下游拿新的輸出再跑</strong>：已經有 TI 的下游不會自動再跑，而重跑下游時它的輸入資料仍是當初合併好的那份。做法有兩種：重跑下游時，在請求裡帶入上游的新輸出資料（同名的鍵會蓋過舊值）；或從上游重新執行，建立新的 FI，讓整段重新來過。</p>
+<p><strong>上游重跑後，讓下游拿新的輸出再跑</strong>：已經有 TI 的下游不會自動再跑，而重跑下游時它的輸入資料仍是當初合併好的那份。做法有兩種：重跑下游時，在請求的 <code>input_payload</code> 裡放進上游的新輸出資料（要給完整的輸入資料，它會取代原來的）；或從上游重新執行，建立新的 FI，讓整段重新來過。</p>
 <p><strong>預設的重跑規則</strong>只處理 <code>PENDING_TO_ISSUE</code>：被同時執行上限擋下的 TI，90 秒後再試一次。還是滿的，TI 就停在 <code>PENDING_TO_ISSUE</code>，30 分鐘後記為 <code>FAILED_TO_ISSUE</code>。</p>
 <p>其他狀態要自動重跑，由 Task 在重跑規則裡自己列出。注意 Task 自訂的狀態清單會<strong>取代</strong>預設清單，不是加上去：只寫 <code>["JOB_MISSING"]</code>，就會失去同時執行上限時的自動重試，要保留就一起列 <code>PENDING_TO_ISSUE</code>。自動重跑只處理失敗的狀態，執行中與成功的狀態（例如 <code>DONE</code>、<code>NORMAL_STOP</code>）列了也不會觸發；平台也可以整個關閉自動重跑。</p>
 <p><strong>為什麼這樣設計</strong>：預設不重跑其他失敗，是因為多半重跑也一樣會失敗：被 admission 拒絕的再送一次還是被拒；映像拉不到的再試還是拉不到；<code>JOB_MISSING</code> 結果未知，重跑可能把已經完成的工作再做一次。所有重跑走同一個入口、記同一本帳，次數上限才算得準。</p>
@@ -2040,7 +2155,9 @@
 <li>只比對 webhook <strong>建立之後</strong>發生的狀態變化。</li>
 <li>依狀態變化當時的狀態與結束代碼判斷是否送出；結束代碼只對 Task webhook 有意義。</li>
 <li>有冷卻時間，<strong>預設 3600 秒</strong>：沒改的話，同一個 webhook 一小時內最多送一次。冷卻期間被壓下的狀態變化不會留下送出紀錄。要每次都通知，把冷卻時間設成 0。</li>
-<li><strong>最多送一次，失敗不重試。</strong> 每一次送出與對方的回應都有紀錄。</li>
+<li><strong>最多送一次，失敗不重試。</strong> 每一次送出都有紀錄：送了什麼、對方回的狀態碼、錯誤與耗時。不跟隨轉址，也不存對方的回應內容。</li>
+<li>請求的內容由範本產生：範本只拿得到 Flow、Task、FI、TI 與 webhook 本身的欄位（不含外鍵與秘密），而且只展開字串的值，代入的值不會改變請求的 JSON 結構。</li>
+<li>權杖、密碼存成 webhook 的<strong>秘密</strong>：加密存放、讀不回來，送出時才代入；紀錄裡只看得到 <code>[secret: &lt;名稱&gt;]</code>。</li>
 <li>請求由 VF 專門送 webhook 的元件發出，不是 manager。叢集有對外連線限制時，要放行的是這個元件。</li>
 </ul>
 <p>設定方式見 <a href="../../reference/task/#task-webhook">Task 設定規格的 webhook</a>。</p>

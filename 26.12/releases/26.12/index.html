@@ -1,0 +1,2582 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../glossary/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>26.12 - VegaFlow 文件</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#series-26-12" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../.." title="VegaFlow 文件" class="md-header__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VegaFlow 文件
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              26.12
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換為深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換為淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="VegaFlow 文件" class="md-nav__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VegaFlow 文件
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概觀
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物件與關係
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生命週期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一次執行怎麼走
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架構與元件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    權限模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安裝
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    先決條件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝步驟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/openshift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    升級與回滾
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/version/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/flows-and-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 與 Task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/run-and-rerun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執行與重跑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    看執行結果
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/periodic-and-webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    週期執行與 webhook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/members/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 的成員
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自己的帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用 API 做畫面上的事
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/agent-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    讓 AI agent 操作 VF（agent client）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常見問題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    管理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    叢集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/security-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安全設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/sign-in-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    登入方式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/roles-groups-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    角色、群組與 key
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    稽核紀錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/platform-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平台服務
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    寄信
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/peers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    締結
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常維運
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    參考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/task/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task 設定規格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#v26-12-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.12.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.12.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        變更
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        安全
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        移除
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-known-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已知問題
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        升級注意
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="升級注意">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        回滾
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v26-12-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.12.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.12.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-1-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-1-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        升級注意
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v26-12-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.12.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.12.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-0-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-0-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        變更
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-0-fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-0-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        升級注意
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用詞表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    撰寫規則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#v26-12-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.12.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.12.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        變更
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        安全
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        移除
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-known-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已知問題
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        升級注意
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="升級注意">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-2-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        回滾
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v26-12-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.12.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.12.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-1-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-1-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        升級注意
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v26-12-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26.12.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26.12.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-0-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-0-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        變更
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-0-fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修正
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v26-12-0-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        升級注意
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="series-26-12">26.12<a class="headerlink" href="#series-26-12" title="Permanent link">&para;</a></h1>
+<p>26.12 系列的各版，新的在上面。怎麼讀見<a href="../">版本說明</a>。</p>
+<h2 id="v26-12-2">26.12.2<a class="headerlink" href="#v26-12-2" title="Permanent link">&para;</a></h2>
+<p>發布：<span data-vf-release="26.12.2">2026-12-11</span></p>
+<p>從 26.12.1 升上來，或從 26.12.2-rc.1 升上來（驗收時用過 rc.1 的部署）。這一版<strong>有資料庫遷移</strong>，其中兩個改的是資料、回滾也還原不了；<strong>核心、kubectl 沙盒、網頁介面三個映像要在同一步換</strong>，網頁介面先。升級前請先看<a href="#v26-12-2-upgrade">升級注意</a>，還有<a href="#v26-12-2-known-issues">已知問題</a>。</p>
+<h3 id="v26-12-2-added">新增<a class="headerlink" href="#v26-12-2-added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>叢集的平台</strong>：每座叢集都記錄平台是 Kubernetes 或 OpenShift，新增叢集時必選。登錄前的檢查會核對叢集真的是這個平台。見<a href="../../administration/clusters/#basic">叢集：BASIC</a>。</li>
+<li><strong>OpenShift 叢集的 bundle 帶齊所需的物件</strong>：平台是 OpenShift 時，bundle 會帶 VF 專用的 SCC（固定共享儲存的群組），以及把它綁給 VF 所用 ServiceAccount 的物件。卸除與物件比對也涵蓋這些物件。見<a href="../../installation/openshift/#bundle-scc">bundle 帶的 SCC</a>。</li>
+<li><strong>Task 專用的 ServiceAccount</strong>：bundle 在每個監看的 namespace 建立一個沒有任何權限的 ServiceAccount，TI Pod 和共享儲存檢查的探測 Pod 都用它執行。見 <a href="../../administration/clusters/#ti-pod-page">TI POD</a>。</li>
+<li><strong>拉映像的帳密在登錄時輸入</strong>：TI pod watcher 的映像與 utility 映像各有一個開關。開著時，登錄頁會要你輸入 registry 的帳密，bundle 依它在叢集上建立 pull Secret；VF 不保存這組帳密。見<a href="../../administration/clusters/#pull-secrets">拉映像的帳密</a>。</li>
+<li><strong>Webhook 的秘密</strong>：每個 webhook 可以存只寫不讀的秘密，加密存放，在範本裡用 <code>{{ secrets.&lt;名稱&gt; }}</code> 引用；送出紀錄只顯示 <code>[secret: &lt;名稱&gt;]</code>。見<a href="../../reference/task/#task-webhook-secrets">秘密</a>。</li>
+<li><strong>在 Account Center 下載 agent client</strong>：API Keys 頁的 <code>Agent client</code> 卡片，提供這套 VF 那一版的 client、skill 與安裝說明。見 <a href="../../usage/account/#agent-client">Agent client 卡片</a>。</li>
+<li><strong>agent client 讀得到 API 規格，也能送沒有專用 tool 的操作</strong>：<code>get_api_spec</code> 讀這套 VF 的 API 規格；<code>call_api_read</code> 與 <code>call_api</code> 依規格組出請求，用你的 key 送出，只送 VF 在規格裡標為 agent 可用的操作。見 <a href="../../usage/agent-client/#what-it-can-do">agent 能做的事</a>。</li>
+</ul>
+<h3 id="v26-12-2-changed">變更<a class="headerlink" href="#v26-12-2-changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Webhook 範本只看得到純資料</strong>：可用的是 Flow、Task、FI、TI 與 webhook 本身的欄位，不含外鍵與秘密。只能寫 <code>{{ 名稱 }}</code> 與 <code>{{ 名稱|filter }}</code>，任何 <code>{% %}</code> 標籤都會被拒絕；值不再做 HTML 轉義。範本字串最多 64 KiB，展開後的字串最多 1 MiB。見<a href="../../reference/task/#task-webhook-template">範本</a>。</li>
+<li><strong>Webhook 不再跟隨轉址，也不再讀取對方的回應</strong>：送出紀錄只留狀態碼和耗時；失敗時，只留例外的類型和一句固定的說明。</li>
+<li><strong>Webhook 的 <code>auth</code> 不再接受</strong>：存檔時回 400。它其實從來沒有被送出過。升級時會從既有的 webhook 移除；帳密改放在秘密裡，用 header 送出。</li>
+<li><strong>Task 的 Pod 改用 Task 專用的 ServiceAccount 執行</strong>：叢集的 Task ServiceAccount 沒填時，以前用 namespace 的 <code>default</code>，現在用 <code>vegaflow-&lt;VF ID&gt;-task</code>。在 <code>default</code> 上掛了 <code>imagePullSecrets</code> 的，要在 Task 的工作負載規格裡寫明；或在 Kubernetes 叢集上，把叢集的 Task ServiceAccount 填回原本的名稱。見<a href="../../administration/clusters/#ti-pod-page">叢集的 Task ServiceAccount</a>。</li>
+<li><strong>RUN、RERUN 只收這一次執行的輸入</strong>：RUN 收 <code>task_id</code>、<code>input_payload</code>、<code>note</code>；RERUN 收 <code>task_instance_id</code>、<code>input_payload</code>、<code>ignore_rerun_policy</code>、<code>note</code>。一起送來的 Task 設定（<code>active</code>、<code>k8s_workload_spec_template</code>、<code>max_running_time</code>、<code>rerun_policy</code> 等）不再套用到這一次，會被列出來：成功時在回應的 <code>warnings</code>，沒成功時接在 <code>message</code> 後面。<strong><code>active: true</code> 不再能讓停用的 Task 執行</strong>。見<a href="../../usage/run-and-rerun/#unused-fields">沒採用的欄位</a>、<a href="../../reference/task/#run-fields">RUN／RERUN 收哪些欄位</a>。</li>
+<li><strong>RERUN 的 <code>input_payload</code> 改為整個取代</strong> TI 原本的輸入，不再合併進去；沒帶時，照舊用 TI 的輸入。</li>
+<li><strong>RERUN 套用 Task 目前的情境</strong>：和 RUN 一樣，把 Task 現在的情境疊在輸入上，情境優先。自動重跑與延遲重跑也一樣，所以 TI 執行之後才改過 <code>operation_scenario</code> 或 <code>scenario_payloads</code> 的 Task，重跑時用的是新情境的值。RERUN 送的鍵被情境蓋成不同的值時，也會列出來。</li>
+<li><strong><code>input_payload</code> 必須是 JSON 物件</strong>：RUN、RERUN 送陣列、字串、數字或 <code>null</code> 時回 400（<code>input_payload must be a JSON object.</code>），什麼都不建立、不排程。以前會先收下，到組 Job 時才失敗。</li>
+<li><strong>RERUN 可以帶 <code>note</code></strong>，是這一次的備註：沒帶或空白時，TI 的備註會被清空，上一次的備註留在執行歷史裡。</li>
+<li><strong>被重跑規則延後的 RERUN，會記下 <code>input_payload</code> 與 <code>note</code></strong>，時間到時照用；記下的值在 TI 側欄的 Delayed Reruns 分頁看得到。見<a href="../../usage/run-and-rerun/#delayed-rerun">延遲重跑</a>。</li>
+<li><strong>RUN 與 RERUN 的對話框各是一個 JSON 編輯器</strong>：進階模式、它的參數範本清單，以及 JSON 以外的 Note 欄位都拿掉了。見<a href="../../usage/run-and-rerun/#run">執行與重跑</a>。</li>
+<li><strong>RUN 已經建立 TI 時，不再回 500</strong>：碰到同時執行上限（<code>PENDING_TO_ISSUE</code>）回 202，是成功；TI 建立了、但因為其他原因沒有送出時回 409。兩種都在 <code>return_data.task_instance_details</code> 帶那個 TI，訊息說不要再送一次這個 RUN。以前回 500，呼叫者重送就會多建一個 TI；現在看 <code>task_instance_details</code>。RERUN 不變。見 <a href="../../usage/api/#run-responses">RUN 與 RERUN 的回應</a>。</li>
+<li><strong>API 規格改成 OpenAPI 3，換了位置</strong>：<code>GET /api/openapi/</code> 回 JSON（加 <code>?format=yaml</code> 回 YAML），瀏覽用的 Swagger UI 在 <code>/api/openapi/swagger-ui/</code>，靜態檔來自後端映像，不連外網。要登入，任何 API key 都可以；規格的內容不再讀資料庫。見 <a href="../../usage/api/#openapi">API 規格</a>。</li>
+</ul>
+<h3 id="v26-12-2-fixed">修正<a class="headerlink" href="#v26-12-2-fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>共享儲存檢查（Verify FISS）的探測 Pod 不再寫死使用者 ID 1000，改用 Task 專用的 ServiceAccount 執行；在 OpenShift 上，由 VF 的 SCC 決定可用的設定。</li>
+<li>TI pod watcher 第一次登錄時所需的東西，改由 bundle 準備：開關開著時，bundle 建立 pull Secret；在 OpenShift 上，共享儲存的群組由 VF 的 SCC 提供。以前這兩樣要在 bundle 之外手動補上。</li>
+<li><strong>換了叢集派工用的 token 之後，不再間歇地回 401</strong>：以前只有接到更換的那個 manager 程序改用新的 token，其他程序仍用舊的，對那座叢集的呼叫時好時壞。現在每次呼叫都用存著的 token。連帶的差別：部署設定 <code>VEGAFLOW_CREDENTIAL_KEY</code> 錯了時，對所有叢集的每一次呼叫都會立刻失敗，不像以前只有部分程序出錯；看到這種錯誤，先查這個設定。</li>
+</ul>
+<h3 id="v26-12-2-security">安全<a class="headerlink" href="#v26-12-2-security" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Webhook</strong>：修正了兩個問題。一是範本可以讀到不該讀的資料，包括叢集派工用的 token；二是可以把內部服務的回應讀回來。如果 26.12.1 以前有人設定過 webhook，請檢查各 webhook 的範本與送出紀錄；有疑慮時，更換相關叢集的派工 token（見<a href="../../administration/clusters/#reveal-token">查看已存的派工用 token</a>）。</li>
+<li><strong>延遲重跑的鎖不能再跳過</strong>：TI 已經排了延遲重跑時，RERUN 不能讓它立刻再跑一次，避免同一件工作跑兩次。以前經 API 送出的 RERUN 有辦法跳過這個鎖；現在沒有任何欄位或權限可以跳過，平台管理者也一樣，只能等延遲重跑到期。見<a href="../../usage/run-and-rerun/#delayed-rerun">延遲重跑</a>。</li>
+<li><strong>只有 VF 自己的元件能呼叫它們用的端點</strong>：回報 Task 狀態、推進 DAG、執行週期觸發與延遲重跑、送 webhook 等 7 個能力，從這一版起只有叢集的 key（<code>ti-pod-watcher</code>）與 VF 的常駐程式持有。<code>platform-admin</code> 從 23 個能力變成 16 個；自建的角色會失去這幾個能力，也不能再加回去；個人 key、管理者建的機器 key 或瀏覽器呼叫這些端點，都會得到 403。叢集的 key 只帶 <code>ti-pod-watcher</code>。管理者要做的事，見升級注意第 8 步。見<a href="../../overview/access/#platform-roles">平台角色與能力</a>。</li>
+<li><strong>舊的 API 規格頁會列出資料</strong>：任何登入的人或任何 key，都能從它讀到所有 Flow 與 Task 的名稱，以及叢集、優先層級等各表的 id。新的 API 規格只描述端點與格式，不含任何資料。升級後就沒有這個問題，管理者不用另外做什麼。</li>
+</ul>
+<h3 id="v26-12-2-removed">移除<a class="headerlink" href="#v26-12-2-removed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>兩個部署設定退役：<code>VEGAFLOW_TI_POD_WATCHER_IMAGE_PULL_SECRET</code>、<code>VEGAFLOW_K8S_UTILITY_IMAGE_PULL_SECRET</code>，由每座叢集的兩個開關取代。留著也不會出錯，但系統檢查 <code>vegaflow.W1085</code> 會提醒你拿掉。拿掉的時機見升級注意第 4 步。</li>
+<li>Webhook 的 <code>auth</code>（見<a href="#v26-12-2-changed">變更</a>）。</li>
+<li>舊的 API 規格網址：<code>/swagger/</code>、<code>/redoc/</code>、<code>/swagger.json</code>、<code>/swagger.yaml</code> 都回 404，不轉址；也不再有 ReDoc 頁面。書籤與讀它們的程式改用 <code>/api/openapi/</code>。</li>
+<li>RERUN 的 <code>ignore_rerun_schedule_status</code>：送了只會得到警告。</li>
+</ul>
+<h3 id="v26-12-2-known-issues">已知問題<a class="headerlink" href="#v26-12-2-known-issues" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>在 OpenShift 上，共享儲存檢查（Verify FISS）判斷不出結果</strong>：<ul>
+<li>畫面最多等 40 秒左右，有些 OpenShift 叢集從建立 Job 到產生 Pod 就要一分多鐘，在這種叢集上結果一定是 inconclusive。這時畫面說的原因（admission 拒絕，看 Job 的事件）不一定對，VF 也已經把 Job 刪了。</li>
+<li>指令列 <code>run_cluster_manager preflight</code>（見<a href="../../administration/clusters/#cli">指令列</a>）等得比較久，但探測 Pod 可能在 OpenShift 上失敗，而 VF 讀不到它的 log。這時結論說「不是因為看不到檔案」，其實 VF 並不知道原因。</li>
+<li>實際的 Task 經共享儲存傳遞資料不受影響。在 OpenShift 上要確認共享儲存，以實際執行一個寫輸出檔、有下游讀它的 Task 為準。見<a href="../../administration/clusters/#verify-fiss">共享儲存檢查</a>。</li>
+</ul>
+</li>
+<li><strong>VF 自己建的 Pod 沒有都寫 limits</strong>：<ul>
+<li>共享儲存檢查的探測 Pod 只寫 requests。namespace 的 quota 管 <code>limits.cpu</code>／<code>limits.memory</code>、又沒有 LimitRange 時，這個 Pod 建立時就被拒絕，檢查一定失敗或判斷不出。要在這種 namespace 跑檢查，先在那個 namespace 加一個只設預設值的 LimitRange。</li>
+<li>Task 存檔時檢查每個 container 都寫了 requests 與 limits，但不檢查 initContainers。initContainer 沒寫 limits 也存得進去，要到派工時才被 quota 拒絕，變成 <code>FAILED_TO_ISSUE</code>。工作負載規格裡的 initContainers 請自己寫上 limits。</li>
+</ul>
+</li>
+<li><strong>VF 回報的版本號是 <code>26.12.2-rc.2</code></strong>：這一版的映像是為 26.12.2-rc.2 建置的；rc.3 沒有重新建置映像，而照出版規則，正式版沿用最後一個候選版本的映像、不重新建置。所以 <code>GET /api/version/</code>、API 規格的 <code>info.version</code>、畫面上的版本都顯示 <code>26.12.2-rc.2</code>，agent client 的版本是 <code>26.12.2rc2</code>。它就是 26.12.2。見<a href="../../installation/version/#reported-version">VF 回報的版本號代表什麼</a>。</li>
+</ul>
+<h3 id="v26-12-2-upgrade">升級注意<a class="headerlink" href="#v26-12-2-upgrade" title="Permanent link">&para;</a></h3>
+<p>這裡只寫從 26.12.1 與從 26.12.2-rc.1 升上來的路徑；更舊的版本，請先升到 26.12.1。通則見<a href="../../installation/upgrade/">升級與回滾</a>。每一步完整的指令在 <code>k8s/README.md</code> 的「Upgrading to 26.12.2 (from 26.12.1, or from 26.12.2-rc.1)」，步驟編號和這裡相同。</p>
+<p><strong>兩個起點</strong>：從 26.12.1，每一步都要做。從 26.12.2-rc.1，標著「只從 26.12.1」的步驟與項目都已經做過，跳過。</p>
+<p><strong>這次的遷移</strong>：從 26.12.1 是五個，從 rc.1 是三個，都在同一個 migrate Job 裡，都很快。</p>
+<table>
+<thead>
+<tr>
+<th>遷移</th>
+<th>從哪個起點</th>
+<th>回滾時</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manager 0109</code>（叢集的平台與兩個開關）、<code>manager 0110</code>（webhook 的秘密）</td>
+<td>只從 26.12.1</td>
+<td>可以遷移回去</td>
+</tr>
+<tr>
+<td><code>manager 0111</code>（延遲重跑記下的輸入）</td>
+<td>兩個起點</td>
+<td>可以遷移回去，記下的值會遺失</td>
+</tr>
+<tr>
+<td><code>authz 0026</code>（拿掉 7 個能力）、<code>manager 0112</code>（叢集的 key 改帶 <code>ti-pod-watcher</code>）</td>
+<td>兩個起點</td>
+<td><strong>改掉的資料不會還原</strong>：唯一的紀錄是 migrate Job 的 log，所以第 2 步要存下整份 log</td>
+</tr>
+</tbody>
+</table>
+<p><strong>維護時段之前</strong>：</p>
+<ul>
+<li><strong>告訴使用者會變的事</strong>：RUN 與 RERUN 收什麼、API 規格換了位置、RUN 的 202 與 409、個人 key 不再有的能力（見上面的<a href="#v26-12-2-changed">變更</a>與<a href="#v26-12-2-security">安全</a>）；只從 26.12.1，再加上 Task 的 Pod 改用 Task 專用的 ServiceAccount，以及 webhook 的改變。</li>
+<li><strong>備份資料庫</strong>，見<a href="../../installation/upgrade/#backup">備份與還原</a>。</li>
+<li>把三個映像複製到你的 registry。</li>
+</ul>
+<p><strong>全程在同一個新的空目錄、對同一個 namespace 做</strong>：前面的步驟會在這個目錄留下檔案，後面的步驟和回滾都會讀；第 2 步以後的指令會先核對第 1 步記下的 namespace，不一樣就什麼都不做。</p>
+<ol>
+<li><strong>在現在的版本上，先記下狀態</strong>（只讀）：manager 的映像，以及 <code>authz</code>、<code>manager</code> 各自最後一個遷移，存成檔案。回滾後用它核對遷移回到原處；它也分得出現在是 26.12.1 還是 rc.1。</li>
+<li><strong>用 26.12.2 的映像跑 migrate Job，跑完立刻把整份 log 存成檔案</strong>：<ul>
+<li>只從 26.12.1：這時兩個退役的設定<strong>還要留在 ConfigMap 裡</strong>。遷移會讀這兩個設定，決定每座叢集的兩個開關；如果先拿掉，原本靠部署設定拉映像的叢集，開關會被關掉，下次登錄時 TI pod watcher 會拉不到映像。</li>
+<li>存檔：<code>kubectl -n &lt;VF 的 namespace&gt; logs job/vegaflow-migrate &gt; migrate-26122-&lt;時間&gt;.log</code>。之後的清單都從這個檔案取。</li>
+<li>核對：log 列出的 <code>Applying</code> 只有上面那幾個；能力的四份清單的標題都在：
+  <code>grep -n -E 'roles that lost|people carrying|cluster keys moved|that belong to no cluster' &lt;log 檔&gt;</code></li>
+<li>只從 26.12.1：既有的叢集一律記成 Kubernetes，是 OpenShift 的叢集，要先卸除、把平台改成 OpenShift，再重新登錄。受影響的 webhook 清單，第 8 步要用：
+  <code>grep -E 'webhook [0-9]+ "|auth removed:' &lt;log 檔&gt;</code></li>
+<li>migrate Job 失敗時：每個遷移各是一個交易，失敗的那個沒有改任何東西，之前的保持套用，現在的版本照常運作。照 log 修好後重跑這一步，會從失敗的那個接著做，並存一個新的 log 檔。</li>
+<li>只從 26.12.1：<strong>從這一步到第 4 步做完之前</strong>，不要新增叢集、不要改叢集的 pull secret 名稱、不要編輯 webhook。這段期間仍是舊版在執行，做了的變更會和遷移的結果對不上。</li>
+</ul>
+</li>
+<li><strong>停掉延遲重跑的常駐程式</strong> <code>vegaflow-delayed-rerun</code>，副本數設為 0，先把原本的副本數存成檔案。舊版的常駐程式執行新 manager 記下的延遲重跑時，不會帶上記下的 <code>input_payload</code> 與 <code>note</code>，而且沒有任何提示。停著的期間到期的延遲重跑只會晚跑，第 4 步之後由新的常駐程式執行。</li>
+<li><strong>在同一步換三個映像，網頁介面先</strong>：先套用網頁介面 26.12.2 的設定，緊接著套用核心與 kubectl 沙盒的。部署設定 <code>VEGAFLOW_TI_POD_WATCHER_IMAGE</code> 要指向 26.12.2 的核心映像，tag 寫 VF 回報的版本號（見<a href="#v26-12-2-known-issues">已知問題</a>）。只從 26.12.1：同時拿掉兩個退役的設定。<ul>
+<li><strong>網頁介面先</strong>：舊的網頁介面把 RUN 的 202 當成功，綠色的訊息一秒就關掉、頁面重新整理，使用者來不及看到其實還沒開始執行。新的網頁介面接舊的核心時，顯示的和以前一樣。</li>
+<li><strong>但不要隔太久</strong>，也不要讓舊的 kubectl 沙盒留在新的核心旁邊：新的網頁介面沒有和舊的 API 一起測試過；舊的 kubectl 沙盒會讓 Kubernetes 的平台檢查形同虛設，也會拒收 registry 的帳密。</li>
+<li>這次套用會用新的映像重新啟動延遲重跑的常駐程式。</li>
+</ul>
+</li>
+<li><strong>確認</strong>，等所有 manager 的 Pod 都跑 26.12.2 之後：<ul>
+<li>延遲重跑的常駐程式回來了、跑新的映像，副本數和第 3 步存的一樣。你的設定沒有寫副本數時，它會停在 0，要手動調回。</li>
+<li><code>GET /api/openapi/</code> 的 <code>openapi</code> 是 <code>3.0.3</code>，<code>info.version</code> 是新的版本號（見<a href="#v26-12-2-known-issues">已知問題</a>）；舊的 <code>/swagger.json</code> 回 404。</li>
+<li>只從 26.12.1：系統檢查 <code>vegaflow.W1085</code> 不再出現（它出現在 migrate Job 的 log，以及 manager Pod 的 <code>migrate-check</code> init container；還出現表示兩個設定沒拿乾淨）。另外查第 2 步到第 4 步之間，有沒有人用舊版存了帶 <code>auth</code> 的 webhook，有的話告訴它的負責人。</li>
+<li>Platform Services Dashboard 每一列都正常。</li>
+</ul>
+</li>
+<li><strong>只從 26.12.1：換好映像就接著把所有叢集一起重新登錄</strong>，見<a href="../../administration/clusters/#reonboard">修改設定與重新登錄</a>：新的 bundle 會帶上 Task 專用的 ServiceAccount。重新登錄之前，送到那座叢集的 Task 都建不出 Pod，因為還沒有這個 ServiceAccount。開關開著的叢集，這次登錄時要輸入 registry 的帳密。叢集自己填了 TI pod watcher 映像、而且是舊版的，先把它改成 26.12.2 的。</li>
+<li><strong>只從 26.12.2-rc.1：每座叢集的 TI pod watcher 換到 26.12.2 的映像</strong>，見<a href="../../installation/upgrade/#notes">升級時要知道的事</a>的「TI pod watcher 不會自己換映像」。watcher 的行為和 rc.1 相同；換映像是因為物件比對會核對 bundle 寫的映像和實際跑的映像，兩者一致之前，叢集會被標成和預期不一致。</li>
+<li><strong>之後，有空時處理</strong>：<ul>
+<li><strong>能力的清單</strong>（第 2 步存的 log 檔裡，四個標題底下各一份）：<ul>
+<li>帶 <code>ti-pod-watcher</code> 的人：改給別的角色（Admin Center &gt; Users）。這個角色是叢集的 key 專用的，帶著它的人什麼也做不了。</li>
+<li>帶 <code>ti-pod-watcher</code>、不屬於任何叢集的 key：從這一版起什麼都做不了，到 Admin Center &gt; VegaFlow API Access Control 刪掉。</li>
+<li>失去能力的角色：告訴使用這些角色的人（清單上有人數）。失去的能力不能再給。</li>
+<li>改帶 <code>ti-pod-watcher</code> 的叢集 key：不用處理，是同一把 key、同一個值，TI pod watcher 不用重啟。</li>
+</ul>
+</li>
+<li>只從 26.12.1：<strong>把第 2 步的 webhook 清單交給各 webhook 的負責人</strong>：用了 <code>auth</code> 的，帳密要改放在秘密裡；標明要修改才會送出的，要改範本。</li>
+<li>只從 26.12.1：<strong>可以清掉的東西</strong>（VF 不會動它們）：<ul>
+<li>以前為了兩個退役設定，在 TI pod watcher 的 namespace 與監看的 namespace 建的 pull Secret；</li>
+<li>在 OpenShift 上，以前為了共享儲存的群組，對監看的 namespace 或 TI pod watcher 的 namespace 改過的 <code>openshift.io/sa.scc.supplemental-groups</code>。VF 自己的 namespace 保留它的設定，見<a href="../../installation/openshift/#fsgroup">共享儲存的群組</a>。</li>
+</ul>
+</li>
+<li>保留這個目錄，當作這次升級的紀錄。</li>
+</ul>
+</li>
+</ol>
+<h4 id="v26-12-2-rollback">回滾<a class="headerlink" href="#v26-12-2-rollback" title="Permanent link">&para;</a></h4>
+<p>回到 26.12.1，或回到 26.12.2-rc.1（升級是從 rc.1 開始的話）。反向的遷移只存在 26.12.2 的映像裡，所以先在 26.12.2 上遷移回去，最後才換回映像；不用備份還原。完整的指令在 <code>k8s/README.md</code> 的「Rolling back from 26.12.2」，步驟編號 R0～R9 和這裡相同。在升級的那個目錄、對同一個 namespace 做。</p>
+<p><strong>先知道回滾會失去什麼</strong>：</p>
+<ul>
+<li><strong>能力不會還原</strong>：自建角色被拿掉的能力不會加回去，叢集的 key 也不會改回原本的角色；第 2 步存的 log 是唯一的紀錄，需要時在舊版上手動加回。<code>platform-admin</code> 的說明文字會留著 26.12.2 的寫法，要等再升級才一致；只影響畫面上的文字，它能做的事是舊版的。</li>
+<li><strong>延遲重跑記下的 <code>input_payload</code> 與 <code>note</code> 會遺失</strong>：還在等的延遲重跑，時間到時用 TI 當時的輸入執行。R2 會先把它們列成檔案，需要時事後手動重跑。</li>
+<li>只回到 26.12.1 時：<ul>
+<li>所有 webhook 的秘密都會被刪掉，26.12.1 會把 <code>{{ secrets.&lt;名稱&gt; }}</code> 展開成空字串；「安全」那一條 webhook 的修正，也會一起退回。</li>
+<li>每座叢集的平台會遺失：26.12.1 沒有地方存它。</li>
+</ul>
+</li>
+<li><strong>回滾的過程中</strong>，從 R2 到 R5a 做完，所有 RERUN 都回 500（手動、自動、延遲都是），TI 卡片也是；RUN、FI 與 Flow 的頁面不受影響。這段期間出現的自動重跑會遺失、不會重試，所以 R0 先停掉會派工的程式。</li>
+</ul>
+<p>步驟：</p>
+<ul>
+<li><strong>R0. 先停掉會派工的三個程式</strong>，回到 rc.1 也要做，而且在任何遷移回去之前：先記下每座叢集的平台和兩個開關、三個程式原本的副本數（存在這個目錄），再把週期觸發、延遲重跑、自動重跑（<code>vegaflow-periodic-task-trigger</code>、<code>vegaflow-delayed-rerun</code>、<code>vegaflow-auto-rerun</code>）的副本數設為 0。停著的期間，週期觸發與延遲重跑只會晚跑；自動重跑的事件留在 Kafka，等 R5b 之後由舊版處理。</li>
+<li><strong>R1. 遷移回 <code>manager 0111</code> 與 <code>authz 0025</code></strong>（退掉拿掉能力的兩個遷移）。</li>
+<li><strong>R2. 列出會失去記錄的延遲重跑，記下資料庫現在的時間，再遷移回 <code>manager 0110</code></strong>。這個時間給 R7 用。要在 R3 之前做：直接遷移到 <code>0109</code> 會連 <code>0111</code> 一起退掉，卻沒有留下清單。<strong>回到 rc.1：接著做 R5。</strong></li>
+<li><strong>R3. 只回到 26.12.1：遷移回 <code>manager 0109</code></strong>。到 R5a 做完之前，webhook 的頁面會出錯；webhook 會重試，事件不會遺失。</li>
+<li><strong>R4. 只回到 26.12.1：遷移回 <code>manager 0108</code></strong>，在 R3 之後：直接遷移到 <code>0108</code> 會連 <code>0110</code> 一起退掉，略過它的檢查。</li>
+<li><strong>R5. 換回映像，manager 先</strong>，分兩次套用目標版本的核心設定（回到 26.12.1 時，它會把兩個設定帶回來）：<ul>
+<li><strong>R5a</strong>：套用時排除三個派工的程式，其他全部換回目標版本，包括 manager 與它的 ConfigMap。確認 manager 已經跑目標版本，三個程式仍是 0。</li>
+<li><strong>R5b</strong>：同樣的設定再套用一次、不排除：三個程式這時才啟動，送出的東西由已經換回的 manager 接收。緊接著換回網頁介面：manager 之後，舊的網頁介面才不會接到 26.12.2 的核心。</li>
+<li><strong>為什麼分兩次</strong>：一次套用的話，三個程式幾秒內就會啟動，而 rolling update 期間仍是 26.12.2 的 manager 在服務，它們這時送出的東西會遺失。</li>
+</ul>
+</li>
+<li><strong>R6.</strong><ul>
+<li>只回到 26.12.1：有叢集沒有在 26.12.2 上重新登錄過時，照 <code>k8s/README.md</code> 的 R6 處理那座叢集。</li>
+<li>兩種目標：你的設定沒有寫三個程式的副本數、R5b 沒有讓它們啟動時，照 R0 記下的數字調回。</li>
+</ul>
+</li>
+<li><strong>R7. 查回滾期間遺失的自動重跑</strong>：從 R2 記下的時間起，列出回 500 而遺失的自動重跑，手動重跑它們。照 R0 與 R5 的順序做，應該一個都沒有。</li>
+<li><strong>R8. 再跑一次目標版本的 migrate Job</strong>，它會印出 <code>No migrations to apply.</code>，<code>platform-admin</code> 由此回到 23 個能力；遷移回去本身不會（26.12.2 的映像在遷移後又把它寫成 16 個）。接著核對：<code>authz</code>、<code>manager</code> 最後一個遷移，和第 1 步記下的相同。</li>
+<li><strong>R9. 每座叢集的 TI pod watcher 換回目標版本的映像</strong>。回到 26.12.1 時，在 26.12.1 上重新登錄每座叢集也會換回，並把物件比對會提到的兩個 ClusterRole 放回去。</li>
+</ul>
+<p><strong>之後再升級</strong>：照上面的升級注意從第 1 步重做，在一個新的空目錄。<code>authz 0026</code> 與 <code>manager 0112</code> 會再跑一次、再印一次清單，包括回滾期間手動加回的能力：那份 log 也要存。從 26.12.1 再升級時，用過秘密的 webhook，負責人要重新輸入秘密；R0 記下的平台要寫回去。</p>
+<h2 id="v26-12-1">26.12.1<a class="headerlink" href="#v26-12-1" title="Permanent link">&para;</a></h2>
+<p>發布：<span data-vf-release="26.12.1">2026-12-03</span></p>
+<p>從 26.12.0 升上來。這一版<strong>沒有資料庫遷移</strong>，只有核心映像有改動；網頁介面的 26.12.1 和 26.12.0 內容相同。</p>
+<h3 id="v26-12-1-added">新增<a class="headerlink" href="#v26-12-1-added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>查詢版本的 API</strong>：<code>GET /api/version/</code> 回報實際在跑的版本號，也就是核心映像建置時的 tag。任何登入的人或 API key 都可以呼叫，不需要特別的權限。回報的值代表什麼，見<a href="../../installation/version/#reported-version">VF 回報的版本號代表什麼</a>。</li>
+<li><strong>讓 AI agent 操作 VF 的 agent client</strong>：核心映像帶著和它一起建置的 MCP server、命令列工具與給 AI agent harness 的 skill，登入的人可以從 VF 下載。見<a href="../../usage/agent-client/">讓 AI agent 操作 VF</a>。它靠上一項的 API 決定怎麼和 VF 溝通，所以只能用在 26.12.1 以後的 VF。</li>
+<li><strong>這套文件</strong>：第一版隨 26.12.1 出版。</li>
+</ul>
+<h3 id="v26-12-1-upgrade">升級注意<a class="headerlink" href="#v26-12-1-upgrade" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>把核心映像換成 26.12.1</strong>，照<a href="../../installation/upgrade/#order">升級的順序</a>。沒有新的遷移，migrate Job 的 log 會是 <code>No migrations to apply.</code>；沒有新的物件，也沒有新的設定。</li>
+<li>網頁介面可以一起換成 26.12.1，讓兩邊的版本號一致；內容和 26.12.0 相同。</li>
+</ol>
+<p><strong>回滾到 26.12.0</strong>：沒有遷移要退，把核心映像換回 26.12.0 即可。查詢版本與下載 agent client 的 API 隨之消失（回 404），沒有留下任何資料。已經裝好的 agent client 會說這套 VF 沒有查詢版本的 API，不做任何事。</p>
+<h2 id="v26-12-0">26.12.0<a class="headerlink" href="#v26-12-0" title="Permanent link">&para;</a></h2>
+<p>發布：<span data-vf-release="26.12.0">2026-12-02</span></p>
+<p>從 26.11.1 升上來。這一版<strong>有資料庫遷移</strong>、<strong>新增了元件</strong>（Valkey、寄信程式、兩個定期工作），<strong>部署的秘密要多一個鍵</strong>，網頁介面要一起換。<strong>回滾只能還原升級前的備份</strong>。升級前請先看<a href="#v26-12-0-upgrade">升級注意</a>。</p>
+<h3 id="v26-12-0-added">新增<a class="headerlink" href="#v26-12-0-added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>本機帳號的密碼規則與鎖定</strong>：密碼規則、密碼效期與歷史、連續登入失敗鎖定、管理者重設與強制變更密碼，在 Admin Center 的 Security 頁設定。見<a href="../../administration/security-settings/">安全設定</a>、<a href="../../administration/accounts/#local-passwords">本機密碼</a>。</li>
+<li><strong>寄信</strong>：VF 可以透過你指定的 SMTP relay，寄出重設密碼的連結、啟用連結、驗證碼與安全通知。在 Admin Center 的 SMTP Relay 頁設定；設定之前不寄任何信。見<a href="../../administration/mail/">寄信</a>。</li>
+<li><strong>email 驗證與自己重設密碼</strong>：忘記密碼時，可以用驗證過的 email 自己重設。見<a href="../../usage/account/#forgot-password">忘記密碼</a>。</li>
+<li><strong>兩步驟登入</strong>：本機與 AD/LDAP 帳號在密碼之後，再輸入手機驗證器 app 的驗證碼；單一登入的帳號用身分提供者自己的。見<a href="../../usage/account/#two-step">兩步驟登入</a>與它的<a href="../../administration/security-settings/#two-step">政策</a>。</li>
+<li><strong>帳號的生命週期</strong>：瀏覽器閒置太久會被登出，帳號太久沒用會被停用，帳號可以設結束日期。見<a href="../../administration/accounts/#lifecycle">帳號的停用、閒置停用與到期</a>。</li>
+<li><strong>使用者群組</strong>：一次把 Flow 角色授予一群人。見<a href="../../administration/roles-groups-keys/#user-groups">使用者群組</a>與<a href="../../usage/members/#group-roles">群組角色</a>。</li>
+<li><strong>API 限流</strong>：每個人、每把 API key 的呼叫頻率有上限，超過時回 429，並告知要等幾秒。見<a href="../../administration/security-settings/#rate-limits">限流</a>。</li>
+<li><strong>稽核紀錄</strong>：管理動作與登入事件的紀錄。見<a href="../../administration/audit-log/">稽核紀錄</a>。</li>
+<li><strong>Account Center 改成圖示入口</strong>：Profile、Security、Role、API Keys、User Groups、Flow Permissions 各自一頁，各有自己的網址；Admin Center 裡使用者頁的每個分頁也有自己的網址。見 <a href="../../usage/account/#account-center">Account Center</a>。</li>
+</ul>
+<h3 id="v26-12-0-changed">變更<a class="headerlink" href="#v26-12-0-changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Flow 角色取最高的那一個</strong>：一個人在某個 Flow 的角色，是 Flow 的預設角色、本人的角色、所屬使用者群組的角色之中最高的。以前本人的角色會取代預設角色、可以比預設低；這種設定現在不再限制任何事，升級時會刪除。每個 Flow 至少要保留一位個人的 Manager。見<a href="../../usage/members/#personal-manager">至少一位個人 Manager</a>。</li>
+<li><strong>密碼規則在升級後生效</strong>：內建的規則是至少 12 個字元，含大寫字母、小寫字母、數字與符號，不能是常見的密碼，也不能和帳號名稱相似。不符合的密碼，持有人下次登入時要改。所有密碼都當作在升級時設定，第一次到期在 90 天後，第 76 天起畫面會提醒。</li>
+<li><strong>連續 5 次登入失敗，本機帳號鎖定 15 分鐘</strong>。</li>
+<li><strong>閒置登出與閒置停用在升級後就開著</strong>：30 分鐘沒有任何請求就登出；90 天沒有登入、也沒有用過個人 API key，帳號就停用。90 天從帳號停用程式第一次執行時起算，升級當下不會停用任何人。</li>
+<li><strong>兩步驟登入在升級後是選用</strong>：只有自己設定了的人才會被要求輸入驗證碼。</li>
+<li><strong>限流在升級後就開著</strong>：瀏覽器每人每分鐘 600 次（同一人的所有工作階段合計），個人 API key 每人每分鐘 300 次（同一人的所有 key 合計），每把機器 key 每分鐘 600 次。叢集的 TI pod watcher、系統憑證、締結對象的 key，以及沒有登入的請求，都不計。</li>
+<li><strong>跨 Flow 與遠端上游的比對規則照寫的讀</strong>：觸發條件沒寫 <code>compare_keys</code> 或 <code>compare_time_range</code> 時，以前一處補成 <code>[]</code> 與 3600 秒，另一處直接出錯；現在不補，只算叫醒它的那個 TI，其他的不找、算成沒完成。比對規則的格式不對時，存檔回 400。見<a href="../../reference/task/#dependancy-compare">跨 Flow 與遠端上游的比對</a>。</li>
+<li><strong>站內連結改在原分頁開</strong>，以前一律開新分頁。</li>
+<li><strong>0 不是字面意思的設定，畫面寫出它的意思</strong>，例如密碼效期的「0 (never expires)」。見<a href="../../administration/security-settings/#zero-values">0 不是字面意思的設定</a>。</li>
+</ul>
+<h3 id="v26-12-0-fixed">修正<a class="headerlink" href="#v26-12-0-fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Flow 權限對話框：成員名稱含括號時，邀請不再默默失敗、畫面卻顯示成功。</li>
+<li>輸入錯誤不再回 500，改回 400：JSON 本文最外層不是物件、我的最愛（favorites）的本文格式不對、匯入的格式錯誤。</li>
+<li>新增使用者時，Platform Role 預設是 Member、Status 預設是 Active。以前沒選就會建出停用、沒有平台角色的帳號。</li>
+<li>密碼被別人換掉（例如管理者救援）之後，本人開著的畫面會把人帶到登入頁，不再只跳出錯誤。</li>
+<li>登入、改密碼或兩步驟登入之後回到原頁時，網址的 query 不再被丟掉。</li>
+<li>被限流時，列表不再顯示「No Data Available」，等待的提示會倒數，額度回補後自動重抓。</li>
+<li>網頁介面只載入一版 Material Design Icons 字型。</li>
+<li>Admin Center：Security 頁的開關顯示 On 或 Off；Security、Audit Log、SMTP Relay、Shared Storage 都可以回到 Admin Center。</li>
+</ul>
+<h3 id="v26-12-0-upgrade">升級注意<a class="headerlink" href="#v26-12-0-upgrade" title="Permanent link">&para;</a></h3>
+<p>這裡只寫從 26.11.1 升上來的路徑。通則見<a href="../../installation/upgrade/">升級與回滾</a>。</p>
+<p><strong>維護時段之前</strong>：</p>
+<ul>
+<li>把上面「變更」裡的密碼規則、鎖定、閒置登出與停用、限流，先公告給使用者。</li>
+<li>至少保留兩位平台管理者：連續登入失敗會鎖住本機帳號 15 分鐘。沒有人能解鎖時，見<a href="../../administration/accounts/#rescue">救援</a>。</li>
+<li>備齊四個映像：核心、網頁介面、kubectl 沙盒、Valkey。</li>
+<li>
+<p>manager Pod 的時鐘要和真實時間相差 30 秒以內：兩步驟登入的驗證碼依時間計算。</p>
+</li>
+<li>
+<p><strong>在 26.11.1 上先檢查</strong>（只讀）：</p>
+<ul>
+<li><strong>兩個以上的帳號用同一個 email</strong>（大小寫與前後空白不計）時，遷移會停下、什麼都不套用。先在 Admin Center 的 Users 頁讓每個帳號各用自己的 email，或清空。</li>
+<li><strong>有跨 Flow 或遠端上游、卻沒寫可用比對規則的 Task</strong>，升級後可能不再被觸發（見<a href="#v26-12-0-changed">變更</a>）。先找出來，逐一決定要不要補上規則。只有一個跨 Flow 上游、而且就是叫醒它的那一個、又在 Flow 開頭的 Task，不補也照舊執行。</li>
+<li><strong>記下升級時會被刪除的個人 Flow 角色</strong>（低於 Flow 預設角色的，以及 <code>None</code>），以及沒有啟用中個人 Manager 的 Flow。回滾不會把這些角色寫回去。</li>
+</ul>
+</li>
+<li><strong>備份整個資料庫</strong>，見<a href="../../installation/upgrade/#backup">備份與還原</a>。這一版只能靠這份備份回滾。</li>
+<li><strong>在部署的秘密裡加上 <code>VEGAFLOW_VALKEY_PASSWORD</code></strong>，並在 overlay 指定 Valkey 的映像。沒有這個鍵不會出錯，只是不會限流。</li>
+<li><strong>跑 migrate Job</strong>。這次的遷移都在幾秒內完成，只有一個會在獨占鎖下掃過 <code>task_parent_mapping_snapshot</code>。失敗時，失敗的那一個遷移什麼都沒改，它之前的保持套用，26.11.1 照常運作；照 log 修正後再跑一次，會從失敗的那一個接著做。</li>
+<li><strong>套用新版部署，網頁介面一起換成 26.12.0</strong>。這會建立 <code>vegaflow-valkey</code>、<code>vegaflow-mail-sender</code>，以及兩個定期工作：<code>vegaflow-password-expiry-notifier</code>（每天）與 <code>vegaflow-account-disabler</code>（每小時）。namespace 有限制網路流量時，要讓 manager 連得到 <code>vegaflow-valkey:6379</code>，<code>vegaflow-mail-sender</code> 連得到 SMTP relay。</li>
+<li><strong>手動執行一次帳號停用程式</strong>（見<a href="../../administration/operations/#run-now">手動執行定期工作</a>）：第一次執行開始計算閒置天數，不會停用任何人。</li>
+<li><strong>每座叢集的 TI pod watcher 換成 26.12.0 的映像</strong>，見<a href="../../installation/upgrade/#notes">升級時要知道的事</a>。</li>
+<li><strong>使用者回來之後</strong>：<ul>
+<li>在 Admin Center 的 SMTP Relay 頁設定，並寄一封測試信；在這之前 VF 不寄任何信。</li>
+<li>不論閒置多久都要保留的帳號，在第 6 步之後 90 天內設成不因閒置停用，見<a href="../../administration/accounts/#idle-disable">閒置停用</a>。</li>
+<li>依你的防護等級，決定要不要把兩步驟登入改成必要。</li>
+<li>替第 1 步記下、沒有個人 Manager 的 Flow 指定一位。</li>
+</ul>
+</li>
+</ul>
+<p><strong>回滾到 26.11.1</strong>：只能還原第 2 步的備份，再把映像換回 26.11.1，並依名稱刪除這一版新增的元件。<strong>備份之後寫入的一切都會遺失</strong>，包括新版自己的資料，所以只能在同一個維護時段內、使用者開始用新版之前回滾。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

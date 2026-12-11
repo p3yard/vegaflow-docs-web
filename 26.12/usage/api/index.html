@@ -1066,6 +1066,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#openapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API 規格（OpenAPI）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#common-rules" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1808,6 +1819,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -1887,6 +2013,17 @@
     <span class="md-ellipsis">
       
         開始之前
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API 規格（OpenAPI）
       
     </span>
   </a>
@@ -2100,12 +2237,25 @@
 <li><strong>用你的個人 API key</strong>。在 Account Center 建立，見<a href="../account/#api-keys">個人 API key</a>。它能做的就是你在畫面上能做的：你的平台角色，加上你在各 Flow 的角色。</li>
 <li>以標頭 <code>Authorization: Bearer &lt;key&gt;</code> 帶入。同時帶了瀏覽器的 cookie 時以 key 為準；key 錯誤、過期、已撤銷、被停用，或擁有者的帳號被停用，一律回 401 <code>Invalid or expired API key.</code>，不分是哪一種，也不會改用 cookie。</li>
 <li>送 JSON：<code>Content-Type: application/json</code>。</li>
-<li><strong>API 和網頁介面是兩個不同的網址</strong>（見<a href="../../overview/access/#browser">瀏覽器與 Cookie</a>）。以下的路徑都接在 API 的網址後面，例如 <code>https://vf.example.org/api/manager/task/</code>。不知道 API 的網址時，問你的管理者；或打開 <code>https://&lt;網頁介面的網址&gt;/static/config/config.js</code>，裡面的 <code>window.api_url</code> 就是。畫面上沒有顯示它的地方。</li>
+<li><strong>API 和網頁介面是兩個不同的網址</strong>（見<a href="../../overview/access/#browser">瀏覽器與 Cookie</a>）。以下的路徑都接在 API 的網址後面，例如 <code>https://vf.example.org/api/manager/task/</code>。不知道 API 的網址時，看 Account Center 的 API Keys 頁，<a href="../account/#agent-client">Agent client 卡片</a>上有；或問你的管理者；或打開 <code>https://&lt;網頁介面的網址&gt;/static/config/config.js</code>，裡面的 <code>window.api_url</code> 就是。</li>
 <li>你所有個人 key 的請求合計一個上限，預設每分鐘 300 次，管理者可以調整（見 <a href="../../administration/security-settings/#rate-limits">API 限流</a>）。超過時回 429，<code>Retry-After</code> 標頭告訴你要等幾秒。</li>
 <li>不屬於任何人的機器 key 沒有 Flow 角色，見<a href="../../administration/roles-groups-keys/#machine-key-all-flows">帶「管理所有 Flow」的機器 key</a>。這一頁只談個人 key。</li>
 </ul>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>https://vf.example.org/api/manager/flow/<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$VF_KEY</span><span class="s2">"</span>
 </code></pre></div>
+<h2 id="openapi">API 規格（OpenAPI）<a class="headerlink" href="#openapi" title="Permanent link">&para;</a></h2>
+<p>每個端點收什麼、回什麼，寫在後端提供的 OpenAPI 3 規格裡：</p>
+<ul>
+<li><strong>規格本身</strong>：<code>GET /api/openapi/</code>，回 JSON；加 <code>?format=yaml</code> 回 YAML。</li>
+<li><strong>瀏覽用的頁面</strong>：<code>/api/openapi/swagger-ui/</code>（Swagger UI，靜態檔來自後端映像，不連外網）。</li>
+<li><strong>要登入</strong>：瀏覽器的工作階段或任何 API key（<code>Authorization: Bearer &lt;key&gt;</code>）都可以，締結用 key 除外（它只能呼叫締結專用的 API）；不需要特別的權限。沒登入（沒有瀏覽器的工作階段，也沒帶 key）回 403；key 不對回 401，見<a href="#before-you-start">開始之前</a>。</li>
+<li>舊的 <code>/swagger/</code>、<code>/redoc/</code>、<code>/swagger.json</code>、<code>/swagger.yaml</code> 已經拿掉，回 404。</li>
+</ul>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>https://vf.example.org/api/openapi/<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$VF_KEY</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>vegaflow-openapi.json
+</code></pre></div>
+<p><strong>規格和這本手冊的分工</strong>：規格寫每個端點的路徑、參數、本文、各狀態碼的回應格式，和後端同一個版本：<code>info.version</code> 是後端回報的版本號，和 <code>GET /api/version/</code> 相同，見 <a href="../../installation/version/#reported-version">VF 回報的版本號代表什麼</a>。手冊寫行為與規則，例如誰看得到什麼、什麼時候用哪個 API。兩邊不一致時，以實際的回應為準。</p>
+<p><strong>任何端點都可能回、規格不逐一寫出的兩種</strong>：406（<code>Accept</code> 標頭要求的格式，那個端點不提供）、500（伺服器內部發生預期外的錯誤）。</p>
+<p>收 JSON 本文的端點，規格的 400 也包含本文不是 JSON 物件時的回應，見<a href="#envelopes">回應的外殼</a>。</p>
 <h2 id="common-rules">共通規則<a class="headerlink" href="#common-rules" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>只看得到你有角色的 Flow</strong>：列表只回你在 Flow 上是 Viewer 以上（個人角色、群組角色或 Flow 的預設角色）的資料。</li>
@@ -2184,7 +2334,7 @@
 </tbody>
 </table>
 <ul>
-<li><strong>在處理請求之前就被擋下的</strong>，回的是 <code>{"detail": "…"}</code>，沒有上面的外殼：401（key 不對）、沒有登入、在看不到或不存在的 Flow 底下新建、<code>/api/ui/</code> 與 RUN、RERUN 的 403，以及 <code>/api/manager/flow/</code> 的 403、404。</li>
+<li><strong>在處理請求之前就被擋下的</strong>，回的是 <code>{"detail": "…"}</code>，沒有上面的外殼：401（key 不對）、沒有登入、本文不是合法的 JSON 或不是 JSON 物件（陣列、字串、數字、布林值、<code>null</code>）時的 400、在看不到或不存在的 Flow 底下新建、<code>/api/ui/</code> 與 RUN、RERUN 的 403，以及 <code>/api/manager/flow/</code> 的 403、404。</li>
 <li><strong>處理到單筆資料才被擋下的</strong>，包在外殼裡，原因在 <code>handling_result.message</code>：FI、TI、執行歷史、webhook、週期觸發與它們的紀錄、tag 的單筆 403、404（例如 <code>Object updating operation is failed</code>），以及 Flow 成員的 403 <code>Manager role required.</code>。</li>
 <li><strong><code>/api/manager/task/</code> 全部包在外殼裡</strong>，連 401、403 也是：訊息在 <code>handling_result.error</code>，<code>return_data</code> 是空字串（見 <a href="../../reference/task/#response">Task 的回應格式</a>）。</li>
 <li>帳號被要求先改密碼或先設定兩步驟登入、閒置被登出、工作階段被撤銷時，回 403，有外殼，頂層另有 <code>code</code>：<code>password_change_required</code>、<code>mfa_setup_required</code>、<code>idle_signed_out</code>、<code>session_revoked</code>。</li>
@@ -2262,18 +2412,18 @@
 <tbody>
 <tr>
 <td>RUN</td>
-<td><code>POST /api/dispatcher/task_instantiation_request/</code>，本文 <code>task_id</code>，選填 <code>input_payload</code>、<code>note</code></td>
+<td><code>POST /api/dispatcher/task_instantiation_request/</code>，本文 <code>task_id</code>，選填 <code>input_payload</code>（JSON 物件）、<code>note</code></td>
 <td>Executor</td>
 </tr>
 <tr>
 <td>RERUN</td>
-<td><code>POST /api/dispatcher/task_instance_rerun_request/</code>，本文 <code>task_instance_id</code>，選填 <code>input_payload</code></td>
+<td><code>POST /api/dispatcher/task_instance_rerun_request/</code>，本文 <code>task_instance_id</code>，選填 <code>input_payload</code>（JSON 物件，整個取代原本的）、<code>note</code></td>
 <td>Executor</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>這一次暫時改用的 Task 設定（<code>k8s_workload_spec_template</code>、<code>max_running_time</code> 等）見<a href="../../reference/task/#run-overrides">執行時暫時改設定</a>；一次 RUN 的完整例子見<a href="../../reference/task/#example-run">執行上游</a>。</li>
+<li>RUN／RERUN 只收這一次的輸入資料與備註，Task 的設定不能只為一次執行改，其他欄位成功時（包括 RUN 的 202）列在回應的 <code>warnings</code>、沒成功時接在 <code>message</code> 後面，見 <a href="../../reference/task/#run-fields">RUN／RERUN 收哪些欄位</a>；一次 RUN 的完整例子見<a href="../../reference/task/#example-run">執行上游</a>。</li>
 <li><strong>經 API 的 RERUN 照 Task 的重跑規則檢查，和畫面不同</strong>：畫面的 RERUN 一律帶 <code>"ignore_rerun_policy": true</code>；API 不帶時，TI 的狀態不在規則的清單裡就被拒絕，規則設了延遲就排成延遲重跑。要和畫面一樣立即重跑，本文帶 <code>"ignore_rerun_policy": true</code>。見<a href="../../overview/execution/#rerun">重跑</a>。</li>
 <li><strong>為什麼這樣設計</strong>：重跑規則是給自動重跑用的；人按下 RERUN 就是要它跑。手動重跑仍計入重跑次數。</li>
 </ul>
@@ -2636,9 +2786,7 @@
 <li><code>GET /api/manager/task_instance/{id}/</code> 一律回 404，即使那個 TI 存在。讀一個 TI 用 <code>GET /api/ui/task_instance_card_data/{id}/</code>。</li>
 <li>新建或修改執行紀錄（TI、FI、執行歷史）的 API 不要使用：它們會直接改掉紀錄，不經過 VF 自己的檢查。</li>
 <li>刪除 FI 的 API 可以用（見<a href="../../overview/lifecycle/#retention">紀錄保留多久</a>），但它會連同 FI 的 TI、執行歷史與共享儲存資料夾一起刪掉，而且<strong>不會停止</strong>叢集上還在跑的 Job：先確認這個 FI 已經結束。</li>
-<li>以表單格式（<code>application/x-www-form-urlencoded</code>）送 RUN 或 RERUN 而沒有帶 <code>active</code> 時，會被當成 <code>active: false</code>，回 409「deactivated」。一律送 JSON。</li>
-<li>RERUN 請不要自己帶 <code>ignore_rerun_schedule_status</code>：它是給 VF 自己執行延遲重跑的程式用的，不是給使用者的設定。</li>
-<li>RERUN 不接受 <code>note</code>，帶了會被靜默忽略。</li>
+<li><code>ignore_rerun_schedule_status</code> 已經拿掉，送了只回 warning。TI 有延遲重跑在等時，任何人都不能強制立刻重跑，只能等它到期。</li>
 <li><code>PATCH /api/authz/account/api_keys/{id}/</code> 只認 <code>name</code> 與 <code>is_active</code>；帶 <code>expires_at</code> 會被靜默忽略。到期日在建立之後沒有任何方法修改。</li>
 <li>回應的外殼不一致：<code>/api/manager/flow/</code> 沒有外殼，其他各組的 <code>message</code> 寫法也不同。</li>
 </ul>

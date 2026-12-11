@@ -1708,6 +1708,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -2046,12 +2161,12 @@
 <tr>
 <td>代理身分</td>
 <td>整座叢集</td>
-<td>唯讀檢查：讀取 namespace、PV、PVC、ClusterRole 與各種 binding，以及兩個指名的 Secret。用來比對叢集上的物件和預期是否一致</td>
+<td>唯讀檢查：讀取 namespace、PV、PVC、ServiceAccount、ClusterRole 與各種 binding（OpenShift 再加 SCC），以及兩個指名的 Secret。用來比對叢集上的物件和預期是否一致</td>
 </tr>
 <tr>
 <td>代理身分</td>
 <td>整座叢集，逐一指名</td>
-<td>卸除叢集時刪除 bundle 建立的 namespace、PV、PVC、ClusterRole、RoleBinding、PriorityClass；每一項都寫明物件名稱</td>
+<td>卸除叢集時刪除 bundle 建立的 namespace、PV、PVC、ServiceAccount、ClusterRole、RoleBinding、PriorityClass（OpenShift 再加 SCC）；每一項都寫明物件名稱</td>
 </tr>
 <tr>
 <td>代理身分（選配）</td>
@@ -2060,7 +2175,13 @@
 </tr>
 </tbody>
 </table>
-<p>每個 namespace 的那兩組綁定，就是 VF 能用哪些 namespace 的白名單。bundle 另外還有每個 namespace 的<a href="../objects/#fiss">共享儲存</a>設定，以及選配的 PriorityClass。</p>
+<p>每個 namespace 的那兩組綁定，就是 VF 能用哪些 namespace 的白名單。bundle 另外還有：</p>
+<ul>
+<li>每個 namespace 的<a href="../objects/#fiss">共享儲存</a>設定，以及選配的 PriorityClass；</li>
+<li>每個 namespace 一個<strong>沒有任何權限</strong>的 ServiceAccount <code>vegaflow-&lt;VF ID&gt;-task</code>，Task 的 Pod 與共享儲存檢查的 Pod 預設用它；</li>
+<li>叢集是 OpenShift 時，VF 自己的 SCC 與它的授權（見<a href="../../installation/openshift/#bundle-scc">安裝的 OpenShift 頁</a>）；</li>
+<li>叢集設定要求時，拉 TI pod watcher 映像與 utility 映像用的 pull Secret，由登錄時填的帳密產生。<strong>VF 不存這些帳密，VF 的任何身分也都沒有讀這兩種 Secret 的權限</strong>：Kubernetes 的讀取權限一定連內容一起給，所以 VF 不檢查它們，刪除也交給叢集管理者的權限。</li>
+</ul>
 <p><strong>為什麼這樣設計</strong>：派工用的 token 和 TI pod watcher 分在兩個 namespace，是因為同一個 namespace 裡的 Pod 不經權限檢查就能掛載任何 Secret；token 若和跑程式的 Pod 放在一起，就多了一條外洩的路。兩個身分也各自只有自己用得到的權限。</p>
 <h3 id="credentials">兩個方向、兩種憑證<a class="headerlink" href="#credentials" title="Permanent link">&para;</a></h3>
 <table>

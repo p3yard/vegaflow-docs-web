@@ -728,6 +728,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#bundle-scc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bundle 帶的 SCC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fiss-folder-cleaner" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -779,6 +790,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="共享儲存的群組">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arbitrary-uid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        映像要能用任意的使用者 ID 執行
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1714,6 +1742,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -1801,6 +1944,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#bundle-scc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bundle 帶的 SCC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fiss-folder-cleaner" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1852,6 +2006,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="共享儲存的群組">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arbitrary-uid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        映像要能用任意的使用者 ID 執行
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1909,7 +2080,42 @@
 <p>VF 的設定檔同時用於一般 Kubernetes 與 OpenShift。這一頁列出在 OpenShift 上要額外注意的地方。</p>
 <h2 id="scc">SCC<a class="headerlink" href="#scc" title="Permanent link">&para;</a></h2>
 <p>OpenShift 用 SCC 決定 Pod 能以什麼身分執行。VF 的元件都符合預設的 <code>restricted-v2</code>：不以 root 執行、不指定固定的使用者 ID、移除所有 capabilities、使用預設的 seccomp。隨附的 TimescaleDB 映像也能在 <code>restricted-v2</code> 下執行。</p>
-<p>唯一的例外是清理共享儲存資料夾的定期工作。</p>
+<p>例外有兩個：清理共享儲存資料夾的定期工作，以及登錄叢集時 bundle 自己帶的 SCC。</p>
+<h3 id="bundle-scc">bundle 帶的 SCC<a class="headerlink" href="#bundle-scc" title="Permanent link">&para;</a></h3>
+<p>叢集頁的平台選 OpenShift 時，登錄用的 bundle 多帶下列物件，讓 VF 的 Pod 都用同一個群組寫共享儲存（原因見<a href="#fsgroup">共享儲存的群組</a>）：</p>
+<table>
+<thead>
+<tr>
+<th>物件</th>
+<th>名稱</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SCC</td>
+<td><code>vegaflow-&lt;VF ID&gt;-fiss-fsgroup</code></td>
+<td><code>restricted-v2</code> 逐欄複製，只把 <code>fsGroup</code> 改成 <code>MustRunAs</code>，範圍只有 <code>VEGAFLOW_FISS_FS_GROUP</code> 這一個值</td>
+</tr>
+<tr>
+<td>ClusterRole</td>
+<td><code>vegaflow-&lt;VF ID&gt;-fiss-fsgroup-scc-user</code></td>
+<td>只能 <code>use</code> 上面那個 SCC</td>
+</tr>
+<tr>
+<td>RoleBinding</td>
+<td>同上</td>
+<td>每個監看的 namespace 一份，只綁 VF 的 Task 專用 ServiceAccount <code>vegaflow-&lt;VF ID&gt;-task</code>；TI pod watcher 的 namespace 一份，綁 TI pod watcher 的 ServiceAccount</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>VF 的三種 Pod（Task 的 Pod、TI pod watcher、共享儲存檢查的 Pod）都以 <code>openshift.io/required-scc</code> 指定這個 SCC，由 SCC 指派使用者 ID。</li>
+<li><strong>不設 <code>priority</code>，名稱排在 <code>restricted-v2</code> 之後</strong>：OpenShift 在優先順序相同時依名稱挑 SCC。排在前面或設了優先順序，所有能用它的 Pod 都會被它選中，包括沒有要求它的。</li>
+<li><code>users</code>、<code>groups</code> 都是空的，只透過 RBAC 授權給上面兩個 ServiceAccount，不給 namespace 的 <code>default</code>：租戶自己的 Pod 用 <code>default</code>，不受影響。</li>
+<li><strong>OpenShift 的登錄要由 cluster-admin 執行</strong>：授權別人 <code>use</code> 一個 SCC 時，Kubernetes 要求建立 RoleBinding 的人自己就有這個權限。</li>
+<li>部署設定沒有 <code>VEGAFLOW_FISS_FS_GROUP</code> 時，OpenShift 叢集的 bundle 拒絕產生。</li>
+</ul>
 <h3 id="fiss-folder-cleaner">清理共享儲存資料夾的程式<a class="headerlink" href="#fiss-folder-cleaner" title="Permanent link">&para;</a></h3>
 <p>這個定期工作要以每個資料夾的擁有者身分刪檔，所以需要以 root 啟動、並保有切換使用者的能力。它需要一個<strong>自訂的 SCC</strong>：</p>
 <ul>
@@ -1933,11 +2139,18 @@
 <p>稽核紀錄要記下使用者真正的 IP 時，router 直接接在 manager 前面的話，設 <code>VEGAFLOW_CLIENT_IP_HEADER=X-Forwarded-For</code>、<code>VEGAFLOW_TRUSTED_PROXY_COUNT=1</code>（見<a href="../configuration/#common">其他常用的部署設定</a>）。</p>
 <h2 id="fsgroup">共享儲存的群組<a class="headerlink" href="#fsgroup" title="Permanent link">&para;</a></h2>
 <p><code>VEGAFLOW_FISS_FS_GROUP</code> <strong>一定要設</strong>。<code>restricted-v2</code> 會依每個 namespace 各自的範圍給 Pod 不同的群組；同一個共享儲存被不同群組的 Pod 掛載時，Kubernetes 會互相改檔案的群組，Task 會突然沒有權限。</p>
-<p>做法：選一個群組 ID 設給 <code>VEGAFLOW_FISS_FS_GROUP</code>，並讓每一個會掛共享儲存的 namespace（VF 自己的、TI pod watcher 的、每個執行 Task 的）的 <code>openshift.io/sa.scc.supplemental-groups</code> 範圍都包含它。</p>
+<p>選一個群組 ID 設給 <code>VEGAFLOW_FISS_FS_GROUP</code>，然後分兩種 namespace 處理：</p>
 <ul>
-<li>OpenShift 在建立 namespace 時自動指派這個範圍；要改它需要 cluster-admin。</li>
-<li><strong>TI pod watcher 的 namespace</strong>（<code>vegaflow-&lt;VF ID&gt;-ti-pod-watcher</code>）是套用 bundle 時才建立的，bundle 不會替它設定這個範圍。所以每座叢集登錄時，套用 bundle 之後，由 cluster-admin 改這個 namespace 的範圍，再重啟 TI pod watcher：Pod 的群組在建立時決定，改了範圍，已經在跑的 Pod 不會變。</li>
-<li>範圍不包含這個群組時，TI pod watcher 的 Pod 會被 SCC 拒絕建立，叢集頁面顯示它沒有在回報。</li>
+<li><strong>VF 自己的 namespace</strong>（manager 等元件所在）：由 cluster-admin 改它的 <code>openshift.io/sa.scc.supplemental-groups</code>，讓<strong>第一段範圍的起點</strong>等於這個群組 ID。<code>restricted-v2</code> 給 Pod 的群組就是這個起點。OpenShift 在建立 namespace 時自動指派範圍，改它需要 cluster-admin。</li>
+<li><strong>每個監看的 namespace 與 TI pod watcher 的 namespace</strong>：<strong>不改</strong> annotation。登錄時 bundle 帶的 SCC（見<a href="#bundle-scc">bundle 帶的 SCC</a>）把 VF 的 Pod 的群組固定成這個值，租戶自己的 Pod 照舊。</li>
+</ul>
+<p>升級到 26.12.2 之前曾為了這件事手動改過監看的 namespace 或 TI pod watcher 的 namespace 的範圍，升級並重新登錄之後可以改回來，見 <a href="../../releases/26.12/#v26-12-2-upgrade">26.12.2 的升級注意</a>。</p>
+<h3 id="arbitrary-uid">映像要能用任意的使用者 ID 執行<a class="headerlink" href="#arbitrary-uid" title="Permanent link">&para;</a></h3>
+<p>OpenShift 上，VF 的 Pod 由 SCC 從 namespace 的範圍指派使用者 ID，屬於群組 0。所以：</p>
+<ul>
+<li>Task 的工作負載規格<strong>不要寫 <code>runAsUser</code>，也不要寫 <code>serviceAccountName</code></strong>，VF 派工時會拒絕（見<a href="../../reference/task/#openshift">Task 的參考</a>）。</li>
+<li>映像要寫的路徑要讓群組 0 可寫，或寫在共享儲存與 <code>emptyDir</code>。以固定使用者（包括 root）為前提的映像，在 OpenShift 上跑不起來。</li>
+<li>共享儲存檢查的 Pod 在 OpenShift 上也不指定使用者；在一般 Kubernetes 上仍以 1000 執行，因為它的映像預設是 root。</li>
 </ul>
 <h2 id="strimzi">Strimzi<a class="headerlink" href="#strimzi" title="Permanent link">&para;</a></h2>
 <ul>

@@ -1332,6 +1332,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#pull-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拉映像的帳密
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#onboard-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2063,6 +2074,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -2242,6 +2368,17 @@
   
     <nav class="md-nav" aria-label="登錄">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pull-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拉映像的帳密
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#onboard-modes" class="md-nav__link">
@@ -2703,6 +2840,10 @@
 <td>必填。給人看的名稱，隨時可以改</td>
 </tr>
 <tr>
+<td>Platform</td>
+<td>必選，Kubernetes 或 OpenShift，沒有預設，沒選不能往下。決定 bundle 裝什麼：OpenShift 多一個 VF 自己的 SCC 與它的授權（見<a href="../../installation/openshift/#bundle-scc">安裝的 OpenShift 頁</a>），VF 的 Pod 也不指定使用者。TEST CONNECTION 不偵測平台，登錄時的檢查才會核對（見<a href="#onboard-checks">套用前的檢查</a>）。<strong>已登錄的叢集不能改</strong>，要先<a href="#offboard">卸除</a></td>
+</tr>
+<tr>
 <td>Cluster Slug (Cluster ID)</td>
 <td>輸入名稱後由 VF 產生，格式是「名稱前綴-六個隨機字元」，例如 <code>sweep-a3f9c1</code>；前綴最多 12 個字元，依字詞截斷。<strong>不能修改</strong>；不能和現有的叢集重複（只比對現有的叢集紀錄，刪掉的叢集的 Cluster ID 不在比對之內）</td>
 </tr>
@@ -2760,7 +2901,7 @@
 </tr>
 <tr>
 <td>TI Pod Watcher Image Pull Secret</td>
-<td>那座叢集拉 TI pod watcher 映像用的 Secret 名稱，放在 TI pod watcher 的 namespace 裡。VF 不建立它；公開映像留空。這不是 Task 的 Pod 用的，Task 的 Pod 用什麼拉映像由工作負載規格決定</td>
+<td>必選，需要或不需要，沒有預設。需要時，bundle 在 TI pod watcher 的 namespace 建立 <code>vegaflow-ti-pod-watcher-image-pull-secret</code>，帳密在登錄時填（見<a href="#pull-secrets">拉映像的帳密</a>）；公開映像選不需要。這不是 Task 的 Pod 用的，Task 的 Pod 用什麼拉映像由工作負載規格決定</td>
 </tr>
 <tr>
 <td>TI Pod Watcher Running Namespace</td>
@@ -2780,7 +2921,7 @@
 <ul>
 <li>留空不代表「不變」，代表「一個都沒有」。</li>
 <li>列進來的 namespace，它的擁有者能讀寫整個共享儲存，見<a href="../#three-kinds">三種管理者</a>。</li>
-<li>Pull Secret：卸除叢集會刪掉 TI pod watcher 的 namespace，連同裡面的這個 Secret；重新登錄前要再建一次。</li>
+<li>Pull Secret：卸除叢集會刪掉 TI pod watcher 的 namespace，連同裡面的這個 Secret；之後重新登錄要再填一次帳密。</li>
 </ul>
 <p><strong>為什麼 Report Stale After 有下限</strong>：TI pod watcher 的「最近一次回報」最多每 5 分鐘才記一次，門檻太接近 5 分鐘，正常的 TI pod watcher 也會被顯示為停擺。</p>
 <h3 id="fiss-page">FISS<a class="headerlink" href="#fiss-page" title="Permanent link">&para;</a></h3>
@@ -2824,15 +2965,15 @@
 <tbody>
 <tr>
 <td>Task ServiceAccount</td>
-<td>預設勾選 <code>Use the namespace's default ServiceAccount</code>。取消勾選並填名稱時，這個 ServiceAccount 必須存在於<strong>每一個</strong>監看的 namespace，否則 Job 建不出 Pod，停在 0/1、沒有任何 Pod 可查。Task 的工作負載規格自己寫了 ServiceAccount 時，以 Task 的為準</td>
+<td><strong>Kubernetes</strong>：預設不填，用 VF 在每個監看的 namespace 建立的專用 ServiceAccount <code>vegaflow-&lt;VF ID&gt;-task</code>（沒有任何權限；以前是 namespace 的 <code>default</code>）。填名稱時，這個 ServiceAccount 必須存在於<strong>每一個</strong>監看的 namespace，否則 Job 建不出 Pod，停在 0/1、沒有任何 Pod 可查。Task 的工作負載規格自己寫了 ServiceAccount 時，以 Task 的為準。<strong>OpenShift</strong>：不能改，一律是專用的那一個，因為只有它能用 VF 的 SCC；部署設定有值也不採用。Task 的規格自己寫了別的 ServiceAccount 或 <code>runAsUser</code>，派工時會被拒絕（見<a href="../../reference/task/#openshift">Task 的參考</a>）</td>
 </tr>
 <tr>
 <td>VegaFlow utility image</td>
 <td>只給<a href="#verify-fiss">共享儲存檢查</a>的 Job 用，VF 不在 Task 的 Pod 裡注入任何容器。只需要 shell，預設 <code>busybox:1.36</code>；要在做共享儲存檢查的 namespace 拉得到，不必每個監看的 namespace 都拉得到</td>
 </tr>
 <tr>
-<td>Utility image pull secret</td>
-<td>只給上面那個映像用，只加在共享儲存檢查的 Pod 上，不加到 Task 的 Pod。填了就必須存在於做共享儲存檢查的 namespace</td>
+<td>Utility Image Pull Secret</td>
+<td>必選，需要或不需要，沒有預設。需要時，bundle 在每個監看的 namespace 建立 <code>vegaflow-&lt;VF ID&gt;-utility-image-pull-secret</code>，帳密在登錄時填（見<a href="#pull-secrets">拉映像的帳密</a>）。只加在共享儲存檢查的 Pod 上，不加到 Task 的 Pod。<strong>租戶看得到它</strong>：它放在租戶的 namespace 裡，有權讀 Secret 的人讀得到帳密，派到那裡的 Task 也能掛載它。所以帳號<strong>一定要是只能拉這個映像的唯讀 robot 帳號</strong>。連這樣也不能接受時，把 utility 映像放在公開的位置，選不需要</td>
 </tr>
 <tr>
 <td>Priority Classes Manifest</td>
@@ -2873,22 +3014,55 @@
 </tr>
 <tr>
 <td>VF Platform Role of Key</td>
-<td>產生新 key 時的平台角色，預設 <code>ti-pod-watcher</code></td>
+<td>固定是 <code>ti-pod-watcher</code>，只顯示、不能選。叢集的 key 只能是這個角色，VF 也不把它給別的 key 或帳號</td>
 </tr>
 <tr>
 <td>Paste the key</td>
-<td>貼上既有 key 時，離開欄位就會驗證；驗證不過不能存檔</td>
+<td>貼上這座叢集之前的 bundle 帶的 key。離開欄位就會驗證；驗證不過不能存檔。角色不是 <code>ti-pod-watcher</code> 的 key 會被拒絕，所以在 API Access Control 建的 key 不能用</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><code>CHECK CERTIFICATE</code>：只在 <code>https</code> 且貼了 CA 時能按。VF 只信任貼上的 CA 連一次自己的位址，證明憑證鏈與主機名正確，<strong>不證明那座叢集連得到這個位址</strong>。</li>
-<li>角色缺少回報 TI 狀態或取得觀察清單的能力時，畫面只警告、不擋：TI pod watcher 認證會過，但每次回報都被拒絕，TI 停在 <code>RUNNING</code>。</li>
-<li>角色的能力比 TI pod watcher 需要的多時也只警告：這把 key 放在別人管的叢集的 Secret 裡，多出來的能力等於交給那座叢集的管理者。</li>
-<li><code>peer-vf</code> 角色不能給叢集的 key，會被拒絕。</li>
+<li>叢集的 key 只有 TI pod watcher 需要的能力，沒有別的：這把 key 放在別人管的叢集的 Secret 裡，多出來的能力等於交給那座叢集的管理者。</li>
 </ul>
 <h2 id="onboard">登錄<a class="headerlink" href="#onboard" title="Permanent link">&para;</a></h2>
-<p>ONBOARD 頁（已登錄的叫 RE-ONBOARD）依這座叢集存下的設定產生 bundle 並套用。這一頁沒有設定；要改 bundle 的內容，改前六頁再存檔。</p>
+<p>ONBOARD 頁（已登錄的叫 RE-ONBOARD）依這座叢集存下的設定產生 bundle 並套用。這一頁沒有設定；要改 bundle 的內容，改前六頁再存檔。只有兩樣東西在這一頁填，而且 VF 都不存：這座叢集的 VF API key，與拉映像的帳密。</p>
+<ul>
+<li><strong>OpenShift 的登錄要由 cluster-admin 執行</strong>：bundle 要授權 VF 的 ServiceAccount 使用 VF 的 SCC，Kubernetes 要求授權的人自己就有這個權限。</li>
+</ul>
+<h3 id="pull-secrets">拉映像的帳密<a class="headerlink" href="#pull-secrets" title="Permanent link">&para;</a></h3>
+<p>TI POD WATCHER 頁或 TI POD 頁的 pull secret 選了需要時，這一頁多出那一份的帳密區，<strong>兩份分開填</strong>，來源相同也要填兩次：</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registry host</td>
+<td>預先帶入，從那個映像的位址推出：第一段含 <code>.</code> 或 <code>:</code>，或是 <code>localhost</code> 時就是 registry，否則是 <code>docker.io</code>。可以改</td>
+</tr>
+<tr>
+<td>Username、Password</td>
+<td>你填。<strong>一定要用只能拉取、而且只能拉這個映像的帳號</strong>，例如 Harbor 上只有 pull 權限、只對這個專案有效的 robot 帳號。原因見下</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>為什麼要用唯讀的 robot 帳號</strong>：utility 的 pull Secret 放在每個監看的 namespace，那裡的租戶讀得到；派到那裡的 Task 也能在規格裡掛載這個 Secret，再把內容送出去。VF 擋不住這兩件事，所以要假設帳密會被看到，讓它被看到也只能拉這個映像。TI pod watcher 的那一份放在 VF 自己的 namespace，租戶讀不到，但同樣建議用唯讀帳號。</li>
+<li>帳密<strong>只用在產生這一次的 bundle</strong>，組成 <code>kubernetes.io/dockerconfigjson</code> 的 Secret。VF 的資料庫不存，log 與稽核紀錄不記，錯誤訊息不帶；<strong>VF 的任何身分都沒有讀這兩種 Secret 的權限</strong>，所以<a href="#drift">物件比對</a>不檢查它們，刪除也交給你的權限。</li>
+<li>Manual：帳密跟著產生 bundle 的請求送出，<strong>下載的 bundle 含帳密</strong>，和含 VF API key 一樣當密碼看待，套用後刪掉。</li>
+<li>Automatic、Interactive：帳密由瀏覽器直接交給 kubectl 沙盒，和 admin token、VF API key 同一條路；沙盒畫面上的帳密（包括它的各種 base64 形式）都會被遮掉。</li>
+<li><strong>RE-ONBOARD</strong> 時，每一份都要選 <code>Update</code>（更新）或 <code>Reuse</code>（沿用），沒有預設：</li>
+<li>更新：填新的帳密，bundle 帶新的 Secret，蓋掉舊的。</li>
+<li>沿用：不必填，bundle 不含這個 Secret；請求裡明確寫 <code>{"reuse": true}</code>，沒選就不能產生。前提是叢集上已有這個名稱的 Secret（utility 的要每個監看的 namespace 都有），而且帳密仍然有效；後者 VF 驗證不了，由你判斷。Automatic 與 Interactive 套用前會檢查 Secret 在不在、型別對不對（見<a href="#onboard-checks">套用前的檢查</a>）。</li>
+<li>第一次登錄、卸除後重新登錄：沒有「沿用」，選了需要就一定要填。</li>
+<li>帳密沒填完時，GENERATE 與開啟沙盒的按鈕都不能按。</li>
+<li>開關從需要改成不需要之後，下一次登錄會依 label 刪掉留在叢集上的那幾份（見<a href="#onboard-steps">步驟</a>）。</li>
+</ul>
 <h3 id="onboard-modes">三種方式<a class="headerlink" href="#onboard-modes" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2925,6 +3099,9 @@
 <p>三種方式跑的是同一份步驟。Manual 的指令會插入 <code>--context &lt;Cluster ID&gt;</code>，換成你 kubeconfig 裡那座叢集的 context；沙盒裡已經連好那座叢集，不需要。</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifest.yaml
 <span class="c1"># （重新登錄且有殘留物件時）依名稱刪除殘留物件</span>
+<span class="c1"># （pull secret 開關關著的那一份）依 label 刪除留下的 pull Secret，見下方說明</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span class="w"> </span>ID&gt;-ti-pod-watcher<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>-l<span class="w"> </span>vegaflow.io/cluster<span class="o">=</span>&lt;Cluster<span class="w"> </span>ID&gt;,vegaflow.io/vf-id<span class="o">=</span>&lt;VF<span class="w"> </span>ID&gt;,vegaflow.io/image-pull-secret<span class="o">=</span>ti-pod-watcher<span class="w"> </span>--timeout<span class="o">=</span>5m
+kubectl<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>-A<span class="w"> </span>-l<span class="w"> </span>vegaflow.io/cluster<span class="o">=</span>&lt;Cluster<span class="w"> </span>ID&gt;,vegaflow.io/vf-id<span class="o">=</span>&lt;VF<span class="w"> </span>ID&gt;,vegaflow.io/image-pull-secret<span class="o">=</span>utility<span class="w"> </span>--timeout<span class="o">=</span>5m
 kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span class="w"> </span>ID&gt;-ti-pod-watcher<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deployment/vegaflow-ti-pod-watcher
 kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span class="w"> </span>ID&gt;-ti-pod-watcher<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/vegaflow-ti-pod-watcher<span class="w"> </span>--timeout<span class="o">=</span>120s
 kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span class="w"> </span>ID&gt;-surrogate<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>secret/vegaflow-k8s-api-token<span class="w"> </span>--for<span class="o">=</span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.token}'</span><span class="w"> </span>--timeout<span class="o">=</span>60s
@@ -2932,7 +3109,8 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span cl
 </code></pre></div>
 <ul>
 <li><strong>重啟 TI pod watcher 不能省</strong>：它只在啟動時讀 API key，key 換了而 Deployment 本身沒變時，<code>apply</code> 不會重啟它。第一次登錄時重啟無害。</li>
-<li><strong><code>rollout status</code> 是唯一能告訴你 TI pod watcher 真的起來的一步。</strong> 前兩步在映像拉不到時也會成功。這一步失敗，幾乎都是 TI pod watcher 的映像或它的 pull secret 有問題。</li>
+<li><strong>刪除 pull Secret 的兩行</strong>：只在對應的開關<strong>關著</strong>時出現，每次登錄都有。VF 的身分讀不到這兩種 Secret，也不記得開關上次是不是開的，所以直接依 label 問叢集；通常沒有東西可刪，kubectl 印出 <code>No resources found</code> 並成功。label 帶 Cluster ID 與 VF ID，只刪得到這套 VF 為這座叢集建立的那幾份。utility 的開關打開時，若這次登錄從 Monitoring Namespaces 拿掉了 namespace，改為只刪那些 namespace 裡的那一份。</li>
+<li><strong><code>rollout status</code> 是唯一能告訴你 TI pod watcher 真的起來的一步。</strong> 前兩步在映像拉不到時也會成功。這一步失敗，幾乎都是 TI pod watcher 的映像或它的 pull secret（帳密）有問題。</li>
 <li>等待 token 那一步：Kubernetes 在 Secret 建立後才非同步寫入 token，第一次登錄時馬上讀可能讀到空的。</li>
 <li>最後一行印出的就是派工用的 token。</li>
 </ul>
@@ -2949,6 +3127,14 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span cl
 <tr>
 <td>沙盒裡的 kubectl 連得上那座叢集，版本差距在一個次版本之內</td>
 <td>拒絕</td>
+</tr>
+<tr>
+<td>叢集真的是設定的平台：Kubernetes 的叢集不能提供 <code>security.openshift.io</code>；OpenShift 的叢集要能列出 SCC</td>
+<td>拒絕。平台設錯了要先卸除再改，見 <a href="#basic">BASIC</a></td>
+</tr>
+<tr>
+<td>選了「沿用」pull secret 時，那個 Secret 在叢集上、型別是 <code>kubernetes.io/dockerconfigjson</code>（只印出型別，不印內容；utility 的每個監看 namespace 各查一次）</td>
+<td>拒絕，請你改選「更新」並填帳密</td>
 </tr>
 <tr>
 <td>admin token 有權限做後面每一個步驟</td>
@@ -2972,7 +3158,11 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow-&lt;VF<span cl
 </tr>
 </tbody>
 </table>
-<p>Manual 不會替你跑這些檢查。</p>
+<p>Manual 不會替你跑這些檢查；產生 bundle 之後，步驟頁在套用的指令之前列出同樣的檢查，每一項附上怎樣算通過、不通過時該怎麼辦，由你自己執行並確認。選了「沿用」的那一份才會列出它的型別檢查。</p>
+<ul>
+<li><strong>平台核對怎麼做</strong>：Kubernetes 用 <code>kubectl api-versions</code>，列出的 API 版本裡不能有任何一行以 <code>security.openshift.io/</code> 開頭；OpenShift 用 <code>kubectl get securitycontextconstraints -o name</code>，要能成功列出。叢集裡另有某個 API group 暫時回答不了時（例如 metrics-server 不可用），這兩條的結果都不受影響。</li>
+<li><strong>檢查只看 kubectl 的正常輸出（stdout）</strong>。kubectl 的警告與錯誤訊息（stderr）照樣顯示在畫面上，但不拿來判斷，所以像 <code>couldn't get resource list for ...</code> 這種警告不會讓檢查失敗。Manual 自己判斷時也照這個原則：只看指令的輸出，不看警告行。</li>
+</ul>
 <h3 id="store-token">存回派工用的 token<a class="headerlink" href="#store-token" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Automatic</strong>：沙盒讀出的 token 自動存回 K8S API 分頁。</li>
@@ -3176,7 +3366,7 @@ k8s/tools/vegaflow-objects.sh<span class="w"> </span>--context<span class="w"> <
 </tr>
 <tr>
 <td>inconclusive</td>
-<td>時間內沒有得到答案，不代表儲存有問題。常見於新叢集第一次拉映像。再跑一次</td>
+<td>時間內沒有得到答案，不代表儲存有問題。常見於新叢集第一次拉映像。再跑一次。訊息提到 <code>ImagePullBackOff</code> 時，是拉不到 utility 映像：檢查映像位址；registry 要登入時，確認 TI POD 頁的 utility pull secret 開關打開、上次登錄填的帳密有效</td>
 </tr>
 </tbody>
 </table>
@@ -3263,6 +3453,7 @@ k8s/tools/vegaflow-objects.sh<span class="w"> </span>--context<span class="w"> <
 <li><strong>定期檢查</strong>在 HEALTH CHECKS 設定：<code>Check periodically</code> 預設開啟，<code>Every (minutes)</code> 預設 60，最少 10。</li>
 <li>檢查不會改變叢集上任何東西，也不影響派工。</li>
 <li>監看的 namespace 裡有其他 VF 的 RoleBinding 時，結果裡會提到，但不算不一致。</li>
+<li><strong>兩種 image pull Secret 一律顯示「不檢查」</strong>：VF 的身分沒有讀它們的權限（讀取一定連帳密一起讀到），所以比對不了。它們能不能用，看間接的訊號：TI pod watcher 起不來（回報停擺、<code>rollout status</code> 失敗），或<a href="#verify-fiss">共享儲存檢查</a>因 <code>ImagePullBackOff</code> 失敗。</li>
 </ul>
 <h2 id="shared-storage">共享儲存範本<a class="headerlink" href="#shared-storage" title="Permanent link">&para;</a></h2>
 <p>Admin Center &gt; Shared Storage 存一份平台的 PV 與 claim 範本。它是各叢集 FISS 分頁 <code>LOAD FROM VF TEMPLATE</code> 的<strong>來源</strong>，不是備用值：bundle 只用叢集自己存的那一份。</p>
@@ -3427,9 +3618,9 @@ kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> <
 <p><strong>Manual 由 VF 刪除時</strong>的順序與規則：</p>
 <ol>
 <li>先刪 TI pod watcher 的 namespace：停止回報，連同 TI pod watcher、它的 key 與 claim 一起移除。</li>
-<li>每個監看 namespace 裡的兩個 RoleBinding 與共享儲存的 claim，最後刪同一個 namespace 裡卸除用的 RoleBinding。</li>
+<li>每個監看 namespace 裡的兩個 RoleBinding、共享儲存的 claim、Task 專用的 ServiceAccount（OpenShift 再加 SCC 的 RoleBinding），最後刪同一個 namespace 裡卸除用的 RoleBinding。</li>
 <li>PV。</li>
-<li>ClusterRoleBinding、ClusterRole。</li>
+<li>ClusterRoleBinding、ClusterRole；OpenShift 再刪 VF 的 SCC。</li>
 <li>這次登錄建立的 PriorityClass。</li>
 <li>
 <p>最後刪代理 namespace：前面每一個呼叫用的 token 都在它裡面，前面有任何失敗就不刪，方便重試。</p>
@@ -3439,17 +3630,18 @@ kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> <
 </li>
 <li>被拒絕（403）的刪除不算失敗，會變成給你的指令。</li>
 <li><code>vegaflow-&lt;VF ID&gt;-offboarder</code> 這組權限一定會留下，由你最後手動刪除：它要撐到其他東西都刪完。</li>
+<li><strong>utility 的 pull Secret 也留給你</strong>：VF 的身分不能碰 Secret，剩下的指令裡一定有一行 <code>kubectl delete secret -A -l '&lt;label&gt;,vegaflow.io/image-pull-secret=utility' --ignore-not-found</code>，用你自己的權限執行。不論開關現在是開是關都會列出：開關關掉之後還沒重新登錄的叢集，Secret 可能還在。沒有東西可刪時，這行什麼都不做。TI pod watcher 那一份隨它的 namespace 一起刪掉。</li>
 <li>有任何一步失敗，或 TI pod watcher 的 namespace 沒有刪掉，<strong>叢集仍是已登錄</strong>，可以重試；已經刪掉的就是刪掉了。</li>
 <li>派工用的 token 沒有權限刪 TI pod watcher 的 namespace 時，勾選框會反灰，改用其他方式。</li>
 <li>畫面先讀叢集預覽要刪什麼。叢集連不上也是正常的答案（要下線的叢集常常已經不在），不會擋住你記錄卸除或刪除紀錄。</li>
 </ol>
-<p><strong>Automatic 與 Interactive 的步驟</strong>：先依名稱刪 TI pod watcher 的 Deployment（連沒有 label 的舊版也一起停掉），再依 label <code>vegaflow.io/cluster=&lt;Cluster ID&gt;,vegaflow.io/vf-id=&lt;VF ID&gt;</code> 依序刪除：各 namespace 的 RoleBinding 與 claim → PV → ClusterRoleBinding、ClusterRole → PriorityClass（勾了「已存在」的那些沒有 label，不會被刪）→ VF 的兩個 namespace（只有這兩個 namespace 帶這個 label）。</p>
+<p><strong>Automatic 與 Interactive 的步驟</strong>：先依名稱刪 TI pod watcher 的 Deployment（連沒有 label 的舊版也一起停掉），再依 label <code>vegaflow.io/cluster=&lt;Cluster ID&gt;,vegaflow.io/vf-id=&lt;VF ID&gt;</code> 依序刪除：各 namespace 的 RoleBinding、ServiceAccount、claim 與 utility 的 pull Secret → PV → ClusterRoleBinding、ClusterRole（OpenShift 再加 SCC）→ PriorityClass（勾了「已存在」的那些沒有 label，不會被刪）→ VF 的兩個 namespace（只有這兩個 namespace 帶這個 label）。</p>
 <p><strong>為什麼這樣設計</strong>：admin token 這條路依 label 刪除，因為派工用的 token 失效時，正是最需要它的時候。PV 必須是 <code>Retain</code>，因為在 <code>Delete</code> 政策下，儲存驅動會刪掉所有叢集共用的後端目錄。不被 Task 擋住，因為緊急撤出不能等所有 Task 改指別處。</p>
 <p><strong>卸除之後</strong>：</p>
 <ul>
 <li>派工用的 token 清除、叢集停用、記下卸除的時間與人、清除物件比對的結論。叢集回到登錄中。</li>
 <li><strong>VF API key 保留</strong>，重新登錄不必產生新的；但你要有它的值，沒有就輪換。</li>
-<li>TI pod watcher 的 namespace 已刪除，重新登錄前要重建它的 pull secret。</li>
+<li>TI pod watcher 的 namespace 已刪除，它的 pull Secret 也一起刪了；重新登錄時沒有「沿用」，開關打開就要再填一次帳密。</li>
 <li>卸除前剛用過 key 的 TI pod watcher，不會讓狀態顯示為 Reporting；卸除<strong>之後</strong>還有人用這把 key 呼叫，才會顯示，表示叢集上還有 TI pod watcher 在跑。它仍會被接受，因為 key 保留著。</li>
 </ul>
 <h3 id="delete">刪除叢集紀錄<a class="headerlink" href="#delete" title="Permanent link">&para;</a></h3>
@@ -3515,15 +3707,15 @@ kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> <
 </tr>
 <tr>
 <td><code>add</code></td>
-<td>新增叢集：<code>--slug</code>、<code>--name</code>，可加 <code>--api-base-url</code>、<code>--ca-bundle-file</code></td>
+<td>新增叢集：<code>--slug</code>、<code>--name</code>、<code>--platform</code>（<code>kubernetes</code> 或 <code>openshift</code>）、<code>--ti-pod-watcher-image-pull-secret-required</code> 與 <code>--k8s-utility-image-pull-secret-required</code>（<code>yes</code> 或 <code>no</code>），可加 <code>--api-base-url</code>、<code>--ca-bundle-file</code>。平台與兩個開關沒有預設，一定要給</td>
 </tr>
 <tr>
 <td><code>self-register</code></td>
-<td>登錄 manager 所在的叢集：從 Pod 自己的檔案讀出 API server 位址與 CA（不讀 Pod 的 token），Cluster ID 預設 <code>local</code>。結果和 <code>add</code> 一樣，之後一樣要產生 bundle、套用、存回 token</td>
+<td>登錄 manager 所在的叢集：從 Pod 自己的檔案讀出 API server 位址與 CA（不讀 Pod 的 token），Cluster ID 預設 <code>local</code>。新建時和 <code>add</code> 一樣要給平台與兩個開關。結果和 <code>add</code> 一樣，之後一樣要產生 bundle、套用、存回 token</td>
 </tr>
 <tr>
 <td><code>set</code></td>
-<td>改名稱、API server 位址、CA，以及四項覆寫設定：<code>--k8s-service-account</code>、<code>--k8s-fiss-pvc</code>、<code>--k8s-utility-image</code>、<code>--k8s-utility-image-pull-secret</code></td>
+<td>改名稱、API server 位址、CA、平台（已登錄時拒絕）、兩個 pull secret 開關，以及三項覆寫設定：<code>--k8s-service-account</code>、<code>--k8s-fiss-pvc</code>、<code>--k8s-utility-image</code></td>
 </tr>
 <tr>
 <td><code>set-token</code></td>
@@ -3547,12 +3739,12 @@ kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> <
 </tr>
 <tr>
 <td><code>bundle</code></td>
-<td>產生 bundle。<strong>必須</strong>給 <code>--api-key</code> 或 <code>--api-key-file</code>，先驗證再嵌入；不產生、不輪換 key。這個動作同時寫入 bundle 用的設定：<code>--namespace</code>（Monitoring Namespaces，可重複）、<code>--ti-pod-watcher-image</code>、<code>--ti-pod-watcher-image-pull-secret</code>、<code>--manager-url</code>（VF API Base URL）與 <code>--manager-ca-bundle-file</code>。這些選項只能設值，不能清空；叢集沒有自己的 FISS 範本時，複製平台範本給它</td>
+<td>產生 bundle。<strong>必須</strong>給 <code>--api-key</code> 或 <code>--api-key-file</code>，先驗證再嵌入；不產生、不輪換 key。這個動作同時寫入 bundle 用的設定：<code>--namespace</code>（Monitoring Namespaces，可重複）、<code>--ti-pod-watcher-image</code>、<code>--manager-url</code>（VF API Base URL）與 <code>--manager-ca-bundle-file</code>。這些選項只能設值，不能清空；叢集沒有自己的 FISS 範本時，複製平台範本給它。pull secret 開關打開時，每一份都要在 <code>--registry-credentials-file</code> 裡寫明（JSON：<code>{"ti_pod_watcher": {...}, "utility": {...}}</code>）：帳密 <code>{"server", "username", "password"}</code>，或 <code>{"reuse": true}</code> 沿用叢集上已有的。兩者都沒有就拒絕；還沒登錄的叢集不能沿用。產生的 bundle 含帳密，套用後刪掉</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>秘密用 <code>--token-file</code>、<code>--api-key-file</code> 從檔案讀，避免留在 shell 歷史與 <code>ps</code> 裡。</li>
+<li>秘密用 <code>--token-file</code>、<code>--api-key-file</code>、<code>--registry-credentials-file</code> 從檔案讀，避免留在 shell 歷史與 <code>ps</code> 裡。</li>
 <li>只有 <code>rotate-api-key</code> 會印出 key。</li>
 <li><code>--namespace</code> 可重複，對應 Monitoring Namespaces；<code>preflight</code> 也用它決定檢查哪些 namespace。</li>
 </ul>
@@ -3565,7 +3757,7 @@ kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> <
 </ul>
 <h2 id="limitations">已知限制<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
 <ul>
-<li>TI POD 頁 VegaFlow utility image 與 Utility image pull secret 的說明文字是舊的：仍說這個映像也給延遲重跑的等待容器用、需要 <code>sleep</code>、每個監看的 namespace 都要拉得到，pull secret 會跟著 Task 的 Pod。實際上延遲重跑已不在 Pod 裡等待，這個映像與 pull secret 只用在共享儲存檢查，見 <a href="#ti-pod-page">TI POD</a>。</li>
+<li>TI POD 頁 VegaFlow utility image 的說明文字是舊的：仍說這個映像也給延遲重跑的等待容器用、需要 <code>sleep</code>。實際上延遲重跑已不在 Pod 裡等待，這個映像只用在共享儲存檢查，見 <a href="#ti-pod-page">TI POD</a>。</li>
 <li>「不能把發給締結的 VF 的 key 改成叢集的 key」只有網頁介面檢查；指令列的 <code>claim-api-key</code> 不檢查這一點，會接受締結用的 key。用指令列改用既有的 key 時，自己確認那不是締結用的 key。</li>
 <li><strong>API server 的 CA Bundle 留空的叢集不能用 Automatic 與 Interactive</strong>：開沙盒時要求 K8S API 分頁同時有位址與 CA。這種叢集用 Manual。</li>
 <li>驗證 key 失敗的訊息說 key 是 40 個字元，實際是 44 個。</li>

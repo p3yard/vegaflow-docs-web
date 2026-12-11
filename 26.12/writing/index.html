@@ -1563,6 +1563,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../glossary/" class="md-nav__link">
         
@@ -1738,6 +1853,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#release-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 版本說明
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1860,6 +1986,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#release-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 版本說明
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1883,7 +2020,7 @@
 <ul>
 <li>不寫任何秘密：密碼、金鑰、權杖、憑證內容。</li>
 <li>不寫特定部署環境的細節：主機名稱、IP、網段、內部網址、儲存設備名稱。需要舉例時用通用的寫法（例如 <code>vf.example.org</code>）；某個正式環境的實際設定放在不公開的部署 repo。</li>
-<li>發布前會自動檢查產生出來的網站，找到署內主機名稱、私有 IP、像金鑰的字串、團隊內部文件（內容或路徑），或頁首依據裡的單號，就不發布。這是第二道防線，不能代替第一點。</li>
+<li>發布前會自動檢查產生出來的網站，找到署內主機名稱、私有 IP、像金鑰的字串、團隊內部文件（內容或路徑）、頁首依據裡的單號，或可見文字裡 <code>#</code> 加 3～4 位數字的單號寫法，就不發布。這是第二道防線，不能代替第一點。</li>
 </ul>
 <h2 id="versions">2. 版本<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1954,6 +2091,20 @@
 <span class="w">  </span><span class="nt">code</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"&lt;程式路徑&gt;"</span><span class="p p-Indicator">]</span>
 <span class="nn">---</span>
 </code></pre></div>
+<h2 id="release-notes">9. 版本說明<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h2>
+<p><a href="../releases/">版本說明</a>寫給使用者與管理者：每一版改了什麼、升級要注意什麼。它是唯一的來源，程式 repo 的 <code>CHANGELOG.md</code> 只放連到各版那一節的連結。</p>
+<ul>
+<li><strong>一個系列一頁</strong>：<code>releases/YY.MM.md</code>，頁內每一版一節，新的在上面。新的系列要加進 <code>releases/index.md</code> 的表與網站的目錄。</li>
+<li><strong>錨點</strong>：每一版 <code>{#v26-12-2}</code>，分類 <code>{#v26-12-2-added}</code>、<code>-changed</code>、<code>-fixed</code>、<code>-security</code>、<code>-removed</code>、<code>-known-issues</code>、<code>-upgrade</code>；升級注意裡的回滾是 <code>-rollback</code>。發布後不改（第 4 節）。</li>
+<li><strong>固定分類，依序</strong>：新增、變更、修正、安全、移除、已知問題、升級注意。沒有內容的分類不列。</li>
+<li><strong>已知問題照實寫</strong>：出版時已經知道、還沒修好的問題，寫影響、怎麼避開，以及畫面或訊息哪裡會誤導人；不寫「下一版修」這類還沒定的承諾。</li>
+<li><strong>日期不寫死</strong>：寫 <code>發布：&lt;span data-vf-release="26.12.2"&gt;候選版&lt;/span&gt;</code>，發布工具從正式版 tag 的日期填入；還沒有正式版 tag 時顯示「候選版」。</li>
+<li><strong>寫影響，不寫做法</strong>：寫使用者看得到、管理者要處理的改變，連到這套文件裡說明那件事的章節；程式內部的重構不寫。</li>
+<li><strong>不寫單號</strong>：依據放前置資料（第 8 節）。升級步驟要從 log 取東西時，用不含單號的字串比對。</li>
+<li><strong>安全修正寫到管理者知道要做什麼</strong>：影響範圍、要檢查什麼、要更換什麼；不寫利用的方法。</li>
+<li><strong>升級注意只寫從前一版升上來的路徑</strong>，含備份與回滾；回滾會失去什麼要先講。驗收時已經有環境部署了這一版的候選版本時，也寫從那個候選版本升上來的路徑，標明哪些步驟只適用於哪個起點。完整的指令在 <code>k8s/README.md</code>，這裡寫每一步做什麼、為什麼，步驟編號和它相同。</li>
+<li><strong>什麼時候寫</strong>：出版時和程式的升級步驟一起起草、一起審，在打候選版本的 tag 之前定稿；之後每個候選版本一起更新。</li>
+</ul>
 
 
 

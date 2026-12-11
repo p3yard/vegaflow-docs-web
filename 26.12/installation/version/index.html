@@ -1647,6 +1647,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -1785,9 +1900,9 @@
 <p>VF 回報的版本號（<code>vf_version</code>）是<strong>後端映像建置時的 tag</strong>。它寫在映像裡，不是部署時才決定的；讀不到時回報 <code>unknown</code>。</p>
 <p>所以回報的版本號可能和你部署時用的 tag 不同：</p>
 <ul>
-<li><strong>每月第一次出版的正式版</strong>：映像就是最後一個候選版本的映像，回報的是那個候選版本，例如部署 <code>26.12.0</code>，回報 <code>26.12.0-rc.3</code>。</li>
-<li><strong>只改了網頁介面的候選版本</strong>：這種候選版本沿用前一個候選版本的後端映像，回報的是前一個候選版本的號碼。</li>
-<li><strong>沒有候選版本的出版</strong>（例如當月後續的修正版）：映像是從這個 tag 建置的，回報的就是它自己。</li>
+<li><strong>有候選版本的正式版</strong>：正式版不重新建置，用的是最後一個候選版本的那組映像；回報的是當初建置那個後端映像的候選版本，不一定是最後一個。例如部署 <code>26.12.0</code>，回報 <code>26.12.0-rc.1</code>：rc.2 只改了 <code>k8s/README.md</code>，rc.3 只重新建置了網頁介面的映像，後端映像都沒有重新建置，一直是 rc.1 建置的那一個。</li>
+<li><strong>沒有重新建置後端映像的候選版本</strong>（例如只改了網頁介面或文件）：沿用前一個候選版本的後端映像，回報的是前一個候選版本的號碼。所以正式版也可能回報更早的候選版本，例如 26.12.2 回報 <code>26.12.2-rc.2</code>：rc.3 沒有重新建置。</li>
+<li><strong>沒有候選版本的出版</strong>：映像是從這個 tag 建置的，回報的就是它自己。</li>
 </ul>
 <p>也就是說，回報的版本號告訴你「後端程式是哪一次建置的」，可以用來確認後端的行為對應哪一版的文件；但它不包含網頁介面的版本。登錄叢集時給 TI pod watcher 的映像 tag 也要用這個號碼，見<a href="../configuration/#common">設定</a>。</p>
 <h2 id="where">在哪裡看<a class="headerlink" href="#where" title="Permanent link">&para;</a></h2>

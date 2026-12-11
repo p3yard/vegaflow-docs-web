@@ -926,10 +926,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#advance" class="md-nav__link">
+  <a href="#unused-fields" class="md-nav__link">
     <span class="md-ellipsis">
       
-        進階模式哪些設定有效
+        沒採用的欄位
       
     </span>
   </a>
@@ -963,6 +963,17 @@
     <span class="md-ellipsis">
       
         延遲重跑
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reuse-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        取回人工改過的輸出檔
       
     </span>
   </a>
@@ -1702,6 +1713,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -1788,10 +1914,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#advance" class="md-nav__link">
+  <a href="#unused-fields" class="md-nav__link">
     <span class="md-ellipsis">
       
-        進階模式哪些設定有效
+        沒採用的欄位
       
     </span>
   </a>
@@ -1825,6 +1951,17 @@
     <span class="md-ellipsis">
       
         延遲重跑
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reuse-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        取回人工改過的輸出檔
       
     </span>
   </a>
@@ -1908,10 +2045,10 @@
 <h2 id="run">RUN<a class="headerlink" href="#run" title="Permanent link">&para;</a></h2>
 <p>在 Flow 頁打開 Task 的側欄，按 <code>Run</code>，出現 <code>Run a Task</code> 對話框。</p>
 <ul>
-<li>上方的 <code>basic</code>、<code>advance</code> 切換兩種模式；中間是要送出的 JSON；下方是 <code>Note (optional)</code>，最多 255 字，會顯示在這次的 TI 上，例如寫為什麼手動執行。</li>
-<li><strong>basic</strong>：JSON 是 <code>{"task_id": …, "input_payload": …}</code>。<code>input_payload</code> 預設是<strong>這個 Task 最近一個 TI 的輸入資料</strong>（沒有就是 <code>{}</code>），改成這次要的值。</li>
-<li><strong>advance</strong>：另外帶入 Task 目前的幾項設定，可以只為這一次修改，不會存回 Task。哪些有效見<a href="#advance">進階模式</a>。<code>reset</code> 還原成剛切換時的內容。</li>
-<li>按 <code>run</code> 送出。</li>
+<li>對話框裡只有一個 JSON 編輯器，預填 <code>{"task_id": …, "input_payload": …, "note": ""}</code>，所有角色看到的都一樣。</li>
+<li><code>input_payload</code> 預填的是<strong>這個 Task 最近一個 TI 的輸入資料</strong>（沒有就是 <code>{}</code>），改成這次要的值。它必須是 JSON 物件（<code>{...}</code>）；改成陣列、字串或數字送出，會被拒絕並顯示原因，什麼都不建立。</li>
+<li><code>note</code> 最多 255 字，會記在這次的 TI 上，例如寫為什麼手動執行。</li>
+<li>按 <code>run</code> 送出。JSON 照你編輯的樣子送出；只收這三個欄位，其他的不採用，見<a href="#unused-fields">沒採用的欄位</a>。</li>
 </ul>
 <p>RUN 的行為：</p>
 <ul>
@@ -1931,7 +2068,7 @@
 <tbody>
 <tr>
 <td>成功送出</td>
-<td><code>Run Successfully</code>，一秒後頁面重新載入</td>
+<td>顯示後端的訊息 <code>Task instance is successfully created and issued.</code>；有<a href="#unused-fields">沒採用的欄位</a>時跳出對話框列出，關掉之後頁面重新載入，沒有就一秒後重新載入</td>
 <td>新的 FI 與 TI</td>
 </tr>
 <tr>
@@ -1946,94 +2083,38 @@
 </tr>
 <tr>
 <td>Task 的叢集停用或還沒完成登錄</td>
-<td>黃色對話框：<code>Task instance is recorded but could not be issued.</code>，後面接叢集的原因。你有管理叢集的能力時，附 <code>Go to Clusters</code></td>
+<td>黃色對話框 <code>Cannot run this yet</code>：<code>Task instance is recorded but could not be issued.</code>，後面接叢集的原因，下面一句畫面自己的 <code>TaskInstance &lt;id&gt; has been created. Do not press Run again.</code>。你有管理叢集的能力時，附 <code>Go to Clusters</code>。關掉之後頁面重新載入</td>
 <td>TI 記為 <code>FAILED_TO_ISSUE</code></td>
 </tr>
 <tr>
 <td>這個 Task 在跑的 TI 已達<a href="#concurrency">同時執行上限</a></td>
-<td>紅色對話框：<code>Task instance is successfully created but issue process is pending.</code></td>
+<td>黃色對話框 <code>Run recorded, not issued yet</code>：<code>Task instance is recorded but not issued yet: ...</code>，寫出上限值與之後的去向，下面一句畫面自己的 <code>TaskInstance &lt;id&gt; has been created. Do not press Run again.</code>；有<a href="#unused-fields">沒採用的欄位</a>時列在最後。關掉之後頁面重新載入</td>
 <td>TI 記為 <code>PENDING_TO_ISSUE</code></td>
 </tr>
 <tr>
 <td>沒宣告 namespace、連不上叢集、沒有權限</td>
-<td>紅色對話框：<code>Task instance is successfully created but fail to be issued.</code></td>
+<td>黃色對話框 <code>Cannot run this yet</code>：<code>Task instance is successfully created but fail to be issued.</code>，下面一句畫面自己的 <code>TaskInstance &lt;id&gt; has been created. Do not press Run again.</code>。關掉之後頁面重新載入</td>
 <td>TI 記為 <code>FAILED_TO_ISSUE</code>，TI 上記著原因</td>
 </tr>
 <tr>
 <td>工作負載規格套不進這次的輸入資料</td>
-<td>紅色對話框：<code>Task instance is successfully created but runtime config is broken.</code></td>
+<td>黃色對話框 <code>Cannot run this yet</code>：<code>Task instance is successfully created but runtime config is broken.</code>，下面一句畫面自己的 <code>TaskInstance &lt;id&gt; has been created. Do not press Run again.</code>。關掉之後頁面重新載入</td>
 <td>TI 記為 <code>FAILED_TO_CREATE</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>後三種雖然是紅色的錯誤，TI 已經建立了</strong>。不要因此再按一次 <code>Run</code>，那會多建一個 FI。到 Task 側欄的 <code>Recent Task Instance</code> 看這次的 TI 與原因。</li>
+<li><strong>叢集那一列與後三種，TI 都已經建立了</strong>：對話框寫出這次 TI 的 id，關掉之後頁面重新載入，<code>Run</code> 對話框也跟著關掉。不要再開一次 <code>Run</code> 重送，那會多建一個 FI。到 Task 側欄的 <code>Recent Task Instance</code> 看這次的 TI 與原因。</li>
+<li><strong>Task 停用這類什麼都沒建立的拒絕</strong>，<code>Run</code> 對話框留著，修好之後可以直接再送。</li>
 <li>頁面重新載入後停在 Flow 頁，不會跳到新的 FI。要看這次執行，用 Flow 頁選單的 Recent Instance，或 Task 側欄的 <code>Recent Task Instance</code>。</li>
 </ul>
-<h2 id="advance">進階模式哪些設定有效<a class="headerlink" href="#advance" title="Permanent link">&para;</a></h2>
-<p>RUN 與 RERUN 的 <code>advance</code> 模式把下表的鍵放進 JSON。有效的只套用在這一次，不會存回 Task。</p>
-<table>
-<thead>
-<tr>
-<th>鍵</th>
-<th>RUN</th>
-<th>RERUN</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>input_payload</code></td>
-<td>這次的輸入資料</td>
-<td>合併進原來的輸入資料，同名的鍵以這裡為準</td>
-</tr>
-<tr>
-<td><code>k8s_workload_spec_template</code></td>
-<td>有效</td>
-<td>有效</td>
-</tr>
-<tr>
-<td><code>max_running_time</code></td>
-<td>有效</td>
-<td>有效</td>
-</tr>
-<tr>
-<td><code>active</code></td>
-<td>有效。<strong>改成 <code>true</code> 會讓停用的 Task 也執行這一次</strong></td>
-<td>同左</td>
-</tr>
-<tr>
-<td><code>dependancy</code></td>
-<td>接受，但沒有作用：RUN 不檢查這個 Task 自己的觸發條件</td>
-<td>接受，但沒有作用：重跑不檢查觸發條件</td>
-</tr>
-<tr>
-<td><code>output_payload_fullpaths</code></td>
-<td>沒有作用：執行結束讀回輸出時，用的是 Task 存檔的設定</td>
-<td>同左</td>
-</tr>
-<tr>
-<td><code>max_concurrent_instances</code></td>
-<td>沒有作用，送出時被忽略</td>
-<td>同左</td>
-</tr>
-<tr>
-<td><code>scenario_payload</code></td>
-<td>—</td>
-<td>沒有作用，送出時被忽略</td>
-</tr>
-<tr>
-<td><code>note</code>（RUN 對話框的備註欄）</td>
-<td>有效</td>
-<td>沒有這個欄；經 API 帶了也被忽略</td>
-</tr>
-<tr>
-<td><code>rerun_policy</code>、<code>ignore_rerun_policy</code></td>
-<td>—</td>
-<td>畫面上的 RERUN 一律帶 <code>ignore_rerun_policy: true</code>，所以重跑規則不影響畫面上的重跑；經 API 的用法見下面的連結</td>
-</tr>
-</tbody>
-</table>
-<p>經 API 的寫法與完整規則，見<a href="../../reference/task/#run-overrides">執行時暫時改設定</a>。</p>
+<h2 id="unused-fields">沒採用的欄位<a class="headerlink" href="#unused-fields" title="Permanent link">&para;</a></h2>
+<p>RUN、RERUN 的 JSON 只收這一次執行的輸入資料與備註（RERUN 另外收 <code>ignore_rerun_policy</code>）。Task 的設定（<code>active</code>、<code>k8s_workload_spec_template</code>、<code>max_running_time</code> 等）一律用 Task 存檔的值；要改，先改 Task。</p>
+<ul>
+<li>在 JSON 裡加了其他欄位，送出照樣成功，畫面會跳出對話框，逐一說明哪些欄位沒有採用。沒成功時（被拒絕，或 TI 已建立但沒送出），同樣的說明接在錯誤訊息後面。</li>
+<li><code>input_payload</code> 和 Task 的<a href="../../reference/task/#operation_scenario">情境</a>有同一個 key、而且值不同時，用情境的值，對話框也會說明。RUN、RERUN 都一樣。</li>
+<li>完整規則見 <a href="../../reference/task/#run-fields">RUN／RERUN 收哪些欄位</a>。</li>
+</ul>
 <h2 id="concurrency">同時執行上限<a class="headerlink" href="#concurrency" title="Permanent link">&para;</a></h2>
 <p>同一個 Task 在<strong>所有 FI</strong> 中「在跑」（<code>CREATED</code>、<code>ISSUED</code>、<code>PENDING_TO_SCHEDULE</code>、<code>SCHEDULED</code>、<code>RUNNING</code>）的 TI 達到<a href="../../reference/task/#max_concurrent_instances">同時執行上限</a>時，新的 TI 不送出，記為 <code>PENDING_TO_ISSUE</code>，訊息是 <code>Too Many Concurrent Task Instances Are Running.</code>。RUN、RERUN、上游觸發與週期觸發都一樣。</p>
 <ul>
@@ -2045,16 +2126,16 @@
 <h2 id="rerun">RERUN<a class="headerlink" href="#rerun" title="Permanent link">&para;</a></h2>
 <p>在 FI 頁點 TI 卡片的 <code>≡</code> 打開 TI 側欄，按 <code>Rerun</code>，出現 <code>Rerun a Task</code> 對話框。</p>
 <ul>
-<li><strong>basic</strong>：JSON 是 <code>{"task_instance_id": …, "ignore_rerun_policy": true}</code>。</li>
-<li><strong>advance</strong>：另外帶入這個 TI 的輸入資料與 Task 目前的幾項設定，見<a href="#advance">進階模式</a>。</li>
-<li>沒有 Note 欄，沿用原 TI 的。</li>
-<li>按 <code>run</code> 送出；成功時顯示 <code>Rerun Successfully</code>，一秒後頁面重新載入。</li>
+<li>對話框裡只有一個 JSON 編輯器，預填 <code>{"task_instance_id": …, "input_payload": …, "ignore_rerun_policy": true, "note": ""}</code>。<code>input_payload</code> 是這個 TI 目前的輸入資料。</li>
+<li><code>input_payload</code> 會<strong>整個取代</strong>原本的輸入資料：刪掉的鍵，這一次就沒有了。它必須是 JSON 物件，和 RUN 一樣。</li>
+<li><code>note</code> 只屬於這一次：留空，這一次就沒有 note；上一次的 note 留在執行歷史。</li>
+<li>按 <code>run</code> 送出；成功時顯示後端的訊息，有<a href="#unused-fields">沒採用的欄位</a>時一併列出，和 RUN 一樣。</li>
 </ul>
 <p>RERUN 的行為（完整說明見<a href="../../overview/execution/#rerun">重跑</a>）：</p>
 <ul>
 <li><strong>同一個 TI、同一個 FI、同一個共享儲存資料夾</strong>；上一輪的內容存進這個 TI 的執行歷史。</li>
 <li><strong>用 Task 現在的設定</strong>組出 Job：工作負載規格、叢集、優先層級改過，重跑就用新的。</li>
-<li>輸入資料是原來的輸入資料，再合併這次給的值。</li>
+<li>輸入資料是你在對話框給的 <code>input_payload</code>，整個取代原來的；經 API 沒帶時沿用原來的。之後再疊上 Task <strong>現在的</strong><a href="../../reference/task/#operation_scenario">情境</a>，同名的鍵以情境為準：刪掉情境也有的鍵，重跑時情境的值照樣會在；情境改過，重跑就用新的值。自動重跑與延遲重跑也一樣。</li>
 <li><strong>畫面上的重跑一律不看<a href="../../reference/task/#rerun_policy">重跑規則</a></strong>：不管規則列了哪些狀態、這個 TI 重跑過幾次，都立刻重跑。還在跑的 TI 與已經排了延遲重跑的 TI 仍然不能重跑，見下表。<strong>但它也算進重跑次數</strong>：手動重跑過一次後，依預設的 <code>max_attempts: 1</code>，這個 TI 就不會再自動重跑。</li>
 <li>重跑一個上游，<strong>已經有 TI 的下游不會跟著重跑</strong>。要讓下游拿新的輸出再跑，見<a href="../../overview/execution/#rerun">重跑</a>最後一段。</li>
 <li>FI 頁上還沒有 TI 的 Task（這次執行沒走到它），不能重跑，點它的 <code>≡</code> 會出現 <code>This task card has no instance data.</code>。要執行它，用 RUN（會建立新的 FI）。</li>
@@ -2098,7 +2179,22 @@
 <li><code>A delayed rerun is scheduled for &lt;時間&gt; (scheduled at &lt;時間&gt;).</code>：在等。</li>
 <li><code>A delayed rerun started at &lt;時間&gt; and is being carried out.</code>：正在進行。</li>
 </ul>
-<p>在等的時候不能手動重跑這個 TI。<strong>畫面與 API 都不能取消已排定的延遲重跑</strong>；不想讓它執行，可以先停用 Task，時間到時重跑會因為 Task 停用而被拒絕。延遲重跑的歷次結果，見<a href="../results/">看執行結果</a>。</p>
+<p>手動 RERUN 拿掉 <code>ignore_rerun_policy</code>、依重跑規則被排成延遲重跑時，你送的 <code>input_payload</code> 與 <code>note</code> 會記在這筆延遲重跑上，時間到時照用。在等的時候，上方的說明會多一句 <code>It will run with the input_payload and note recorded with it.</code>；記下的值在 TI 側欄的 Delayed Reruns 分頁看得到（<code>null</code> 表示沒記，時間到時用 TI 當時的輸入資料，沒有 note）。時間到時，記下的 <code>input_payload</code> 再疊上 Task 那時的情境。</p>
+<p>延遲重跑的紀錄（包括記下的 <code>input_payload</code> 與 <code>note</code>）不跟著 FI 刪除，而是從排程時起算，過了<a href="../../administration/platform-services/#settings-db-cleaner">平台服務設定</a>的 <code>retention.task_instance_delayed_rerun_days</code>（預設 180 天）才由資料庫清理刪掉。所以刪掉 FI 之後，這份輸入資料的副本最多還會留這麼久。</p>
+<p>在等的時候不能手動重跑這個 TI，Platform Admin 也一樣，只能等它到期。<strong>畫面與 API 都不能取消已排定的延遲重跑</strong>；不想讓它執行，可以先停用 Task，時間到時重跑會因為 Task 停用而被拒絕。延遲重跑的歷次結果，見<a href="../results/">看執行結果</a>。</p>
+<h2 id="reuse-output">取回人工改過的輸出檔<a class="headerlink" href="#reuse-output" title="Permanent link">&para;</a></h2>
+<p>有時候 Task 跑完之後，要人工修改它寫在共享儲存裡的輸出檔，再讓下游拿改過的檔案。RERUN 會讓 Task 的程式再跑一次，通常會把檔案重新寫掉；RERUN 也不能只為這一次換掉指令。兩種作法：</p>
+<p><strong>作法 A（建議）：Task 預先設計。</strong></p>
+<ul>
+<li>讓 Task 的程式認一個輸入鍵，例如 <code>"reuse_output": true</code>：帶了就不重算、不覆寫輸出檔，直接正常結束。</li>
+<li>人工改好 FI 共享儲存裡的檔案之後，RERUN 那個 TI，在 <code>input_payload</code> 加上這個鍵。RERUN 的 <code>input_payload</code> 是取代，所以在預填的值上加這個鍵即可。</li>
+<li>Executor 就能做，不需要改 Task。VF 讀回的輸出就是改過的檔案。</li>
+</ul>
+<p><strong>作法 B（臨時）：Editor 暫時改 Task。</strong></p>
+<ul>
+<li>先把 Task 的工作負載規格改成什麼都不做、正常結束的指令，RERUN 那個 TI，再立刻把 Task 改回來。</li>
+<li><strong>注意</strong>：改回來之前，這個 Task 的其他執行（週期觸發、上游觸發、別人按 RUN）也都會什麼都不做。挑沒有其他執行的時候做。</li>
+</ul>
 <h2 id="inactive-and-pending">停用與等待刪除在畫面上<a class="headerlink" href="#inactive-and-pending" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2151,8 +2247,6 @@
 <h2 id="known-limits">已知限制<a class="headerlink" href="#known-limits" title="Permanent link">&para;</a></h2>
 <ul>
 <li>RUN 或 RERUN 遇到同時執行上限、沒宣告 namespace、工作負載規格套不進輸入資料時，畫面顯示紅色的錯誤，但 TI 已經建立。</li>
-<li><code>advance</code> 模式的 <code>Parameter Template</code> 選單選了沒有作用。</li>
-<li><code>advance</code> 模式帶入的 <code>max_concurrent_instances</code>、<code>scenario_payload</code> 會被忽略，<code>output_payload_fullpaths</code> 不會生效；<code>active</code> 改成 <code>true</code> 會讓停用的 Task 也執行。見<a href="#advance">進階模式</a>。</li>
 <li>同時送出好幾個執行時，同時執行上限的檢查可能被超過：檢查與建立 TI 之間沒有加鎖。</li>
 <li>經 API 新建、修改、刪除執行紀錄（TI、FI、執行歷史）的注意事項，見<a href="../api/#limitations">用 API 做畫面上的事的已知限制</a>。</li>
 </ul>

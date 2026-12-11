@@ -1138,10 +1138,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        秘密怎麼經過
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-can-do" class="md-nav__link">
     <span class="md-ellipsis">
       
         agent 能做的事
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些操作 agent 可以送
       
     </span>
   </a>
@@ -1713,6 +1735,121 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../glossary/" class="md-nav__link">
         
@@ -1843,10 +1980,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        秘密怎麼經過
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-can-do" class="md-nav__link">
     <span class="md-ellipsis">
       
         agent 能做的事
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些操作 agent 可以送
       
     </span>
   </a>
@@ -1939,13 +2098,14 @@
 <li><strong>VF 的 API 網址</strong>：不是你在瀏覽器開的畫面網址，見<a href="../api/#before-you-start">開始之前</a>。填成畫面的網址時，client 會說這不是 VF API。</li>
 </ul>
 <h2 id="download">下載<a class="headerlink" href="#download" title="Permanent link">&para;</a></h2>
-<p>每一套 VF 都提供<strong>它自己那一版</strong>的 client、skill 與 <code>INSTALL.md</code>。目前畫面上沒有下載的入口，下載的網址請向 VF 的管理者索取，方式是：</p>
+<p>每一套 VF 都提供<strong>它自己那一版</strong>的 client、skill 與 <code>INSTALL.md</code>，在 Account Center 的 API Keys 頁下載：<code>/account_center/api_keys#agent-client</code> 直接開到那張 <code>Agent client</code> 卡片，見 <a href="../account/#agent-client">Agent client 卡片</a>。</p>
 <ol>
-<li>先在瀏覽器登入 VF 的畫面。</li>
-<li>在同一個瀏覽器開 <code>&lt;API 網址&gt;/api/agent_client/</code>：列出這一版可以下載的檔案，以及各自的大小與 sha256。沒登入時是 403。</li>
-<li>用清單上的路徑（<code>&lt;API 網址&gt;/api/agent_client/files/&lt;檔名&gt;</code>）下載三個檔，核對 sha256 和清單一致。</li>
+<li>先按 <code>Installation guide — read first</code> 下載安裝說明，照它做。</li>
+<li>再下載 client 與 skill。</li>
+<li>用卡片上給好的 <code>sha256sum</code> 指令，在存檔的資料夾核對三個檔，和卡片上的 sha256 一致才繼續。</li>
 </ol>
-<p>這兩個網址要登入才能讀，任何登入的人都可以，不需要特別的權限。VF 建置時沒有附上 client 的，清單會說沒有可以下載的檔案。</p>
+<p>卡片也顯示這套 VF 的 API 網址，login 與 harness 設定用的就是它。任何登入的人都可以下載，不需要特別的權限。VF 建置時沒有附上 client 的，卡片會說沒有可以下載的檔案，請向管理者詢問。</p>
+<p>沒有畫面可用時（例如只有 API key 的腳本），清單與檔案也能直接向 API 讀：<code>&lt;API 網址&gt;/api/agent_client/</code> 列出檔案、大小與 sha256，<code>&lt;API 網址&gt;/api/agent_client/files/&lt;檔名&gt;</code> 下載其中一個。兩個都要登入（session 或任何 API key）；沒登入時是 403。</p>
 <h2 id="harnesses">支援的 harness<a class="headerlink" href="#harnesses" title="Permanent link">&para;</a></h2>
 <p>支援的是確定支援 <strong>Agent Skills（SKILL.md）與 MCP</strong> 兩個通用標準的 harness：</p>
 <table>
@@ -1989,16 +2149,23 @@
 <h2 id="key">key 怎麼存<a class="headerlink" href="#key" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>你本人在自己的終端機登入</strong>：<code>vegaflow-agent-client login &lt;API 網址&gt;</code>，輸入 key 時畫面不顯示。<strong>不要把 key 貼給 agent，也不要讓 agent 替你登入</strong>；skill 也規定 agent 不經手 key。</li>
-<li>key 存在下列兩處之一，在登入前決定：<ul>
-<li><strong>作業系統的 keyring</strong>：要加裝 client 的 keyring 選項，而且機器要有 keyring 服務（一般的桌機有，伺服器、容器通常沒有）。</li>
-<li><strong>key 檔</strong>：設定環境變數 <code>VEGAFLOW_AGENT_CLIENT_KEY_FILE</code> 指向檔案位置，由 client 自己建立，權限 600。這個變數也要寫進 harness 的 MCP 設定。</li>
-</ul>
-</li>
+<li>key 存在你電腦上的設定資料夾 <code>~/.config/vegaflow-agent-client/</code>，每套 VF 一個資料夾：<code>vf.json</code> 放那套 VF 的網址與 key，<code>secrets/</code> 放它用到的秘密。資料夾權限 700、檔案 600，由 client 自己建立；不用作業系統的 keyring，也不必設環境變數。</li>
+<li>支援 Linux 與 macOS；Windows 請在 WSL 裡使用。</li>
 <li>只有 VF 確認過的 key 才會存下來。網址只接受 <code>https://</code>，避免 key 以明文經過網路。</li>
 <li><strong>每一套 VF 各自登入一次</strong>，第一套是預設；要用別套時，請 agent 指定那一套的網址。</li>
-<li><strong>換 key</strong>：在 Account Center 建一把新的，再登入一次，新的取代舊的。<strong>key 外洩</strong>：先在 Account Center 撤銷那把 key，再 <code>vegaflow-agent-client logout &lt;API 網址&gt;</code>。</li>
-<li>檢查：<code>vegaflow-agent-client doctor</code> 列出 client 的版本、目標 VF 的網址與版本、key 有沒有存、存在哪裡，以及登入過的每一套 VF，不顯示 key 本身。</li>
+<li><strong>換 key</strong>：在 Account Center 建一把新的，再登入一次，新的取代舊的。也可以在自己的終端機執行 <code>vegaflow-agent-client create-api-key &lt;API 網址&gt; --name &lt;名稱&gt;</code>，用現在的 key 建一把新的，直接存成這套 VF 的 key（有兩步驟驗證時會問驗證碼）；舊的那把到 Account Center 撤銷。<strong>key 外洩</strong>：先在 Account Center 撤銷那把 key，再 <code>vegaflow-agent-client logout &lt;API 網址&gt;</code>。</li>
+<li>檢查：<code>vegaflow-agent-client doctor</code> 列出 client 的版本、目標 VF 的網址與版本、key 有沒有存、存在哪裡、這套 VF 存了哪些秘密（只有名字），以及登入過的每一套 VF，不顯示 key 本身。</li>
 </ul>
+<h2 id="secrets">秘密怎麼經過<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h2>
+<p>除了 API key，有些操作也要送出或會收到秘密：叢集的 API key 與派工 token、onboarding 的 manifest、拉映像的密碼、一次性密碼、webhook 的秘密。這些值<strong>一律經過檔案，不經過對話</strong>：</p>
+<ul>
+<li><strong>要送出的</strong>：在請求裡，agent 只寫秘密的名字，<code>{"$secret": "&lt;名字&gt;"}</code>；client 送出前從那套 VF 的 <code>secrets/&lt;名字&gt;</code> 取值。只有 VF 在 API 規格裡標為秘密的欄位才能這樣寫；寫在別的欄位，或直接寫值，client 都會拒絕。</li>
+<li><strong>你提供的</strong>（例如拉映像的密碼）：在自己的終端機執行 <code>vegaflow-agent-client secret put &lt;名字&gt; --vf &lt;API 網址&gt;</code>，輸入時畫面不顯示；另一個程式印出的值（例如 kubectl 取出的 token），用 pipe 接給同一個指令。<code>secret list</code> 只列名字，<code>secret delete</code> 刪除。</li>
+<li><strong>VF 回應裡的</strong>：回應會帶出秘密的操作，只能用對應的專用 tool，它把秘密寫進 <code>secrets/</code>，回給 agent 的只有檔名。</li>
+<li><code>logout</code> 只刪 key，<code>secrets/</code> 保留。</li>
+<li>client 的每一個輸出（結果、錯誤訊息）送出前，都會把這台機器存的 key 與秘密換成 <code>&lt;api_key&gt;</code>、<code>&lt;secret:名字&gt;</code>，連 VF 的錯誤訊息引用到的也一樣（不到 8 個字元的值不換）。</li>
+</ul>
+<p>agent 和你是同一個使用者身分，檔案權限擋不住它。所以 skill 規定 agent 不讀這個資料夾，<code>INSTALL.md</code> 也附了各 harness 擋讀取的設定；這能降低誤讀，但不是安全邊界。</p>
 <h2 id="what-it-can-do">agent 能做的事<a class="headerlink" href="#what-it-can-do" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2010,7 +2177,7 @@
 <tbody>
 <tr>
 <td>檢查</td>
-<td><code>doctor</code>：上面那些資訊。<code>reference</code>：讀這一版 VF 的 <a href="../../reference/task/">Task 設定規格</a></td>
+<td><code>doctor</code>：上面那些資訊。<code>reference</code>：讀這一版 VF 的 <a href="../../reference/task/">Task 設定規格</a>。<code>get_api_spec</code>：讀這套 VF 的 API 規格（OpenAPI，26.12.2 起），一次只取一部分：某個 tool 送出的那幾個請求、某個路徑，或全部操作的索引</td>
 </tr>
 <tr>
 <td>查可以填的值</td>
@@ -2026,25 +2193,63 @@
 </tr>
 <tr>
 <td>執行</td>
-<td>RUN（可帶這一次的輸入資料與暫時的設定）、列出與讀取 TI（錯誤訊息、log 的最後一段、Pod、重跑歷史）</td>
+<td>RUN（可帶這一次的輸入資料與備註；Task 的設定要先改 Task）、列出與讀取 TI（錯誤訊息、log 的最後一段、Pod、重跑歷史）</td>
+</tr>
+<tr>
+<td>其他操作</td>
+<td><code>call_api_read</code>（讀）與 <code>call_api</code>（寫）：沒有專用 tool 的操作，agent 依這套 VF 的 API 規格組出請求，用你的 key 送出（VF 26.12.2 起，要有 API 規格）。包括管理者的操作與刪除；你在 VF 的權限照樣適用。只送 VF 在規格裡標為 agent 可用的操作（見<a href="#marks">哪些操作 agent 可以送</a>）</td>
+</tr>
+<tr>
+<td>會帶出秘密的操作</td>
+<td>叢集的 API key、onboarding 的 manifest、派工 token、機器 key、帳號的一次性密碼：各有專用 tool，把秘密寫進檔案（見<a href="#secrets">秘密怎麼經過</a>）</td>
 </tr>
 </tbody>
 </table>
 <p>skill 要求 agent 這樣做：</p>
 <ul>
-<li><strong>每次寫入前先讓你確認</strong>：建立 Flow、建立或修改 Task、RUN 之前，先給你看要送出的完整內容與送到哪一套 VF，你同意了才送。一次同意只送一次。</li>
-<li><strong>填欄位前先讀這一版的文件</strong>，不憑記憶。設定環境變數 <code>VEGAFLOW_AGENT_CLIENT_DOCS_URL</code> 為這份手冊網站的根網址時，agent 會直接讀對應的那一頁；沒設時，agent 會請你提供那一節。</li>
+<li><strong>每次寫入前先讓你確認</strong>：建立 Flow、建立或修改 Task、RUN、<code>call_api</code>、會寫出秘密檔的 tool 之前，先給你看要送出的完整內容（秘密只顯示名字）與送到哪一套 VF，你同意了才送。一次同意只送一次。在叢集上的寫入（kubectl apply、delete）也一樣。</li>
+<li><strong>有專用 tool 時先用它</strong>：<code>call_api</code> 只用在沒有專用 tool 的操作。</li>
+<li><strong>秘密不進對話</strong>：不讀設定資料夾；會印出秘密的指令，輸出一律接給 <code>secret put</code>。</li>
+<li><strong>填欄位前先讀這一版的文件</strong>，不憑記憶。agent 直接讀這份手冊對應的那一頁；讀不到時，會請你提供那一節。</li>
+<li><strong>結果和預期不同時，先查再下結論</strong>：依序查這套 VF 的 API 規格、這份手冊、這一版的 VF 原始碼（agent 所在的機器讀得到才看），再告訴你落差在哪一邊：規格、手冊、VF 本身、client，或是預期本身不對。沒有對照原始碼時，會說明原因。查的過程不寫入任何東西。</li>
 <li><strong>不重複送出寫入</strong>：送出後連線出錯時，先查有沒有已經建立或執行，才決定要不要再送。每一次 RUN 帶一個自己的備註，方便在 TI 列表裡找到。</li>
 <li>出錯時照實說：key 被拒、權限不夠、VF 拒絕、限流、連不上，各自分開說明，並說出下一步；可能是工具和這套 VF 版本不符時，會明白告訴你。</li>
 </ul>
+<h2 id="marks">哪些操作 agent 可以送<a class="headerlink" href="#marks" title="Permanent link">&para;</a></h2>
+<p>VF 的 API 規格（<code>/api/openapi/</code>）在每一個操作上標明 agent 能不能送（<code>x-vegaflow-agent</code> 的 <code>use</code>）：</p>
+<table>
+<thead>
+<tr>
+<th><code>use</code></th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generic_tool</code></td>
+<td><code>call_api_read</code>、<code>call_api</code> 可以送</td>
+</tr>
+<tr>
+<td><code>specific_tool_only</code></td>
+<td>回應會帶出秘密，只能用規格寫明的專用 tool</td>
+</tr>
+<tr>
+<td><code>person_only</code></td>
+<td>只能由你本人在終端機執行指定的指令（建立自己的 API key：<code>create-api-key</code>）</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>不給 agent：機器之間用的、登入與你自己的帳號憑證、直接寫入原始資料列、檔案的上傳與下載</td>
+</tr>
+</tbody>
+</table>
+<p>標記由 VF 決定，client 照規格讀，不在 client 裡寫死；VF 加了新的操作，一定會同時決定 agent 能不能用。</p>
 <h2 id="not-included">不在這個工具裡的<a class="headerlink" href="#not-included" title="Permanent link">&para;</a></h2>
-<p>下列的事，在 VF 的畫面上做：</p>
+<p>下列的事，由你本人在 VF 的畫面或自己的終端機做：</p>
 <ul>
-<li><strong>重跑一個已經存在的 TI</strong>：agent 的 RUN 一律是新的一次執行，不是重跑，也不帶上一次的輸入資料；要用同樣的輸入，agent 會先從那個 TI 取出輸入資料給你確認。</li>
-<li>刪除 Flow 或 Task。</li>
-<li>webhook 與週期觸發的設定。</li>
-<li>Flow 的成員與角色。</li>
-<li>管理：帳號、叢集、締結等（見〈管理〉）。</li>
+<li>登入，以及你自己的密碼、兩步驟驗證、email 與帳號。</li>
+<li>你自己的 API key：<code>login</code>、<code>create-api-key</code>（終端機）；重新啟用停用的 key（畫面）。</li>
+<li>檔案的上傳與下載（FISS 的檔案、下載 client）。</li>
 </ul>
 <h2 id="versions">版本<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
 <ul>
