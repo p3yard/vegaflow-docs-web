@@ -1807,6 +1807,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 總則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端點目錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/task/" class="md-nav__link">
         
   
@@ -2346,7 +2402,7 @@
 <p>Admin Center &gt; User Groups（<code>/admin_center/user_groups</code>）列出<strong>所有</strong>群組，可以篩選 <code>All</code> 或 <code>No enabled Manager</code>（沒有啟用中 Manager 的群組）。</p>
 <ul>
 <li>持有 <code>platform.manage_user_groups</code> 的人，對每個群組都等同群組 Manager：改名、刪除、增減成員、改成員的群組角色，<strong>包括把自己加進任何群組</strong>，因而取得該群組在各 Flow 的角色，以及群組被授權的 namespace：只要他也是某個 Flow 的 Manager，就能替那個 Flow 綁定這些 namespace。<strong>所以這項能力等同平台管理者層級</strong>，只能交給信任的人。</li>
-<li>誰能建立群組由 Security 頁的 <a href="../security-settings/#user-groups">Let anyone create user groups</a> 決定：關閉時只有持有這項能力的人，打開時所有登入的人。建立的人是群組的第一位 Manager。</li>
+<li>誰能建立群組由 Security 頁的 <a href="../security-settings/#user-groups">Let anyone create user groups</a> 決定：關閉時只有持有這項能力的人，打開時所有人（機器 key 不行）。建立的人是群組的第一位 Manager。</li>
 <li>群組只能由人操作（瀏覽器或個人 key），機器 key 與系統憑證都被拒絕，因為不是人建立的群組不會有 Manager。</li>
 <li>每個群組至少要有一位 Manager。刪除群組時，它在所有 Flow 上的角色一起刪除，每個 Flow 各記一筆稽核紀錄；授權給它的 namespace 與經由它們的綁定也一起刪除，確認時會列出來。</li>
 <li>群組的變動不寄信。</li>

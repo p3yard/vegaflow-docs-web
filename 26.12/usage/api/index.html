@@ -1812,6 +1812,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 總則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端點目錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/task/" class="md-nav__link">
         
   
@@ -2258,117 +2314,32 @@
 
 
 <h1 id="api">用 API 做畫面上的事<a class="headerlink" href="#api" title="Permanent link">&para;</a></h1>
-<p>這一頁是對照表：畫面上的哪個動作，對應哪個 API、要什麼角色。欄位與回應的細節不在這裡重複，Task 的部分見 <a href="../../reference/task/">Task 設定規格</a>。</p>
+<p>這一頁是對照表：畫面上的哪個動作，對應哪個 API、要什麼角色。所有端點的清單見<a href="../../reference/endpoints/">端點目錄</a>，認證、外殼、狀態碼、限流、分頁等共通規則見 <a href="../../reference/api/">API 總則</a>。欄位與回應的細節不在這裡重複，Task 的部分見 <a href="../../reference/task/">Task 設定規格</a>。</p>
 <h2 id="before-you-start">開始之前<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>用你的個人 API key</strong>。在 Account Center 建立，見<a href="../account/#api-keys">個人 API key</a>。它能做的就是你在畫面上能做的：你的平台角色，加上你在各 Flow 的角色。</li>
-<li>以標頭 <code>Authorization: Bearer &lt;key&gt;</code> 帶入。同時帶了瀏覽器的 cookie 時以 key 為準；key 錯誤、過期、已撤銷、被停用，或擁有者的帳號被停用，一律回 401 <code>Invalid or expired API key.</code>，不分是哪一種，也不會改用 cookie。</li>
+<li>以標頭 <code>Authorization: Bearer &lt;key&gt;</code> 帶入。key 不對一律回 401 <code>Invalid or expired API key.</code>，不會改用瀏覽器的 cookie，見<a href="../../reference/api/#authentication">認證</a>。</li>
 <li>送 JSON：<code>Content-Type: application/json</code>。</li>
-<li><strong>API 和網頁介面是兩個不同的網址</strong>（見<a href="../../overview/access/#browser">瀏覽器與 Cookie</a>）。以下的路徑都接在 API 的網址後面，例如 <code>https://vf.example.org/api/manager/task/</code>。不知道 API 的網址時，看 Account Center 的 API Keys 頁，<a href="../account/#agent-client">Agent client 卡片</a>上有；或問你的管理者；或打開 <code>https://&lt;網頁介面的網址&gt;/static/config/config.js</code>，裡面的 <code>window.api_url</code> 就是。</li>
-<li>你所有個人 key 的請求合計一個上限，預設每分鐘 300 次，管理者可以調整（見 <a href="../../administration/security-settings/#rate-limits">API 限流</a>）。超過時回 429，<code>Retry-After</code> 標頭告訴你要等幾秒。</li>
+<li><strong>API 和網頁介面是兩個不同的網址</strong>。以下的路徑都接在 API 的網址後面，例如 <code>https://vf.example.org/api/manager/task/</code>；不知道 API 的網址時，見<a href="../../reference/api/#addresses">位址與格式</a>。</li>
+<li>你所有個人 key 的請求合計一個每分鐘的上限，超過時回 429，見<a href="../../reference/api/#rate-limits">限流</a>。</li>
 <li>不屬於任何人的機器 key 沒有 Flow 角色，見<a href="../../administration/roles-groups-keys/#machine-key-all-flows">帶「管理所有 Flow」的機器 key</a>。這一頁只談個人 key。</li>
 </ul>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>https://vf.example.org/api/manager/flow/<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$VF_KEY</span><span class="s2">"</span>
 </code></pre></div>
 <h2 id="openapi">API 規格（OpenAPI）<a class="headerlink" href="#openapi" title="Permanent link">&para;</a></h2>
-<p>每個端點收什麼、回什麼，寫在後端提供的 OpenAPI 3 規格裡：</p>
-<ul>
-<li><strong>規格本身</strong>：<code>GET /api/openapi/</code>，回 JSON；加 <code>?format=yaml</code> 回 YAML。</li>
-<li><strong>瀏覽用的頁面</strong>：<code>/api/openapi/swagger-ui/</code>（Swagger UI，靜態檔來自後端映像，不連外網）。</li>
-<li><strong>要登入</strong>：瀏覽器的工作階段或任何 API key（<code>Authorization: Bearer &lt;key&gt;</code>）都可以，締結用 key 除外（它只能呼叫締結專用的 API）；不需要特別的權限。沒登入（沒有瀏覽器的工作階段，也沒帶 key）回 403；key 不對回 401，見<a href="#before-you-start">開始之前</a>。</li>
-<li>舊的 <code>/swagger/</code>、<code>/redoc/</code>、<code>/swagger.json</code>、<code>/swagger.yaml</code> 已經拿掉，回 404。</li>
-</ul>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>https://vf.example.org/api/openapi/<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$VF_KEY</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>vegaflow-openapi.json
-</code></pre></div>
-<p><strong>規格和這本手冊的分工</strong>：規格寫每個端點的路徑、參數、本文、各狀態碼的回應格式，和後端同一個版本：<code>info.version</code> 是後端回報的版本號，和 <code>GET /api/version/</code> 相同，見 <a href="../../installation/version/#reported-version">VF 回報的版本號代表什麼</a>。手冊寫行為與規則，例如誰看得到什麼、什麼時候用哪個 API。兩邊不一致時，以實際的回應為準。</p>
-<p><strong>任何端點都可能回、規格不逐一寫出的兩種</strong>：406（<code>Accept</code> 標頭要求的格式，那個端點不提供）、500（伺服器內部發生預期外的錯誤）。</p>
-<p>收 JSON 本文的端點，規格的 400 也包含本文不是 JSON 物件時的回應，見<a href="#envelopes">回應的外殼</a>。</p>
+<p>每個端點收什麼、回什麼，寫在後端提供的 OpenAPI 3 規格裡：<code>GET /api/openapi/</code>，瀏覽用的頁面是 <code>/api/openapi/swagger-ui/</code>。怎麼讀、要什麼憑證、和這本手冊怎麼分工，見 <a href="../../reference/api/#openapi">API 規格（OpenAPI）</a>。</p>
 <h2 id="common-rules">共通規則<a class="headerlink" href="#common-rules" title="Permanent link">&para;</a></h2>
+<p>用 API 時最常踩到的幾條，完整的規則見 <a href="../../reference/api/">API 總則</a>：</p>
 <ul>
-<li><strong>只看得到你有角色的 Flow</strong>：列表只回你在 Flow 上是 Viewer 以上（個人角色、群組角色或 Flow 的預設角色）的資料。</li>
-<li>
-<p><strong>看不到的和不存在的，回應相同</strong>，但各組 API 用的狀態碼不同。你的 client 不能用 403 判斷「角色不夠」、用 404 判斷「id 打錯」：</p>
-<table>
-<thead>
-<tr>
-<th>API</th>
-<th>看不到或不存在的單筆資料</th>
-<th>看得到但角色不夠</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>/api/manager/</code> 的單筆讀寫</td>
-<td>404</td>
-<td>403</td>
-</tr>
-<tr>
-<td><code>/api/manager/</code> 新增時，指定的 Flow 或 Task 看不到或不存在</td>
-<td>403</td>
-<td>403</td>
-</tr>
-<tr>
-<td><code>/api/ui/</code> 的單筆讀取、遠端上游</td>
-<td>403</td>
-<td>403</td>
-</tr>
-<tr>
-<td>RUN、RERUN（<code>/api/dispatcher/</code>），<code>task_id</code> 或 <code>task_instance_id</code> 看不到或不存在</td>
-<td>403</td>
-<td>403</td>
-</tr>
-<tr>
-<td>Flow 的成員（<code>/api/authz/flow_permission/</code>）</td>
-<td>404 <code>Flow not found.</code>，頂層 <code>code: "flow_not_found"</code>；不存在、看不到、沒給 <code>flow_id</code>，回應完全相同。<code>flow_id</code> 格式不對（例如 <code>abc</code>）是 400</td>
-<td>只有寫入會發生：403 <code>Only a Manager of this Flow can change its members.</code>，頂層 <code>code: "not_flow_manager"</code></td>
-</tr>
-</tbody>
-</table>
-<p>持有「管理所有 Flow」的帳號看得到所有 Flow，所以 <code>/api/ui/</code> 與 RUN、RERUN 對它回的是真正的 404 或 400（見<a href="../../reference/task/#run-api">執行與重跑的 API</a>）。</p>
-</li>
-<li>
-<p><strong>角色不夠的 403</strong>，訊息只說沒有權限（例如 <code>You do not have permission to perform this action.</code>），不說缺哪個角色。webhook、週期觸發的修改與刪除，訊息是 <code>Object updating operation is failed</code>（刪除是 <code>Object deleting operation is failed</code>），也不說原因。說出角色的只有 Flow 成員的寫入（<code>Only a Manager of this Flow can change its members.</code>）與 <a href="../members/#namespace-bindings">namespace 綁定</a>（例如 <code>Only a Manager of this Flow can bind it to a namespace.</code>）。角色見<a href="../../overview/access/#flow-roles">權限模型</a>。</p>
-</li>
-<li><strong><code>/api/manager/</code> 的列表沒有分頁，也不能篩選</strong>：會回傳你看得到的全部，網址上的篩選參數一律被忽略（唯一的例外是執行歷史的 <code>task_instance_id</code>）。要分頁與篩選，用網頁介面的列表 API，見<a href="#ui-only">網頁介面用的 API</a>。</li>
-<li><strong>本文裡不認得的欄位大多被靜默忽略</strong>，不會回錯誤。拼錯欄位名時，看起來像成功卻沒有效果；寫入後再讀一次確認。例外：<code>PUT /api/authz/account/</code> 帶 <code>auth_methods</code>，或帶一個和現在不同的 <code>email</code>，回 400（email 只能在 Account Center 以驗證碼更換）。</li>
-<li><strong>新增與 RUN 不是冪等的</strong>：逾時後直接重送，可能建出兩筆或跑兩次。重送前先查前一次有沒有成功。Task 的同時修改與重送見 <a href="../../reference/task/#concurrency">Task 設定規格</a>。</li>
+<li><strong>只看得到你有角色的 Flow</strong>，而且<strong>看不到的和不存在的，回應相同</strong>：不能用 403 判斷「角色不夠」、用 404 判斷「id 打錯」，各組 API 用哪個狀態碼見<a href="../../reference/api/#permissions">權限</a>。</li>
+<li><strong><code>/api/manager/</code> 的列表沒有分頁，也不能篩選</strong>：要分頁與篩選，用網頁介面的列表 API，見<a href="#ui-only">網頁介面用的 API</a> 與<a href="../../reference/api/#lists">列表</a>。</li>
+<li><strong>本文裡不認得的欄位大多被靜默忽略</strong>：寫入後再讀一次確認，見<a href="../../reference/api/#writes">寫入</a>。</li>
+<li><strong>新增與 RUN 不是冪等的</strong>：逾時後直接重送，可能建出兩筆或跑兩次。重送前先查前一次有沒有成功。</li>
 </ul>
 <h3 id="envelopes">回應的外殼<a class="headerlink" href="#envelopes" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>API</th>
-<th>外殼</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>/api/manager/task/</code></td>
-<td><code>handling_result</code> 加 <code>return_data</code>，見 <a href="../../reference/task/#response">Task 的回應格式</a></td>
-</tr>
-<tr>
-<td><code>/api/manager/</code> 的其他路徑、<code>/api/dispatcher/</code>、<code>/api/authz/</code></td>
-<td>同樣是 <code>handling_result</code>（<code>status</code> 為 <code>Okay</code> 或 <code>Oops</code>、<code>message</code>、<code>error</code>）加 <code>return_data</code>，但各組的 <code>message</code> 文字不同</td>
-</tr>
-<tr>
-<td><code>/api/manager/flow/</code></td>
-<td><strong>沒有外殼</strong>，直接回傳資料本身</td>
-</tr>
-<tr>
-<td><code>/api/ui/</code></td>
-<td><code>handling_result</code> 加 <code>return_data</code>；預覽與下載共享檔案時回傳檔案本身</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>在處理請求之前就被擋下的</strong>，回的是 <code>{"detail": "…"}</code>，沒有上面的外殼：401（key 不對）、沒有登入、本文不是合法的 JSON 或不是 JSON 物件（陣列、字串、數字、布林值、<code>null</code>）時的 400、在看不到或不存在的 Flow 底下新建、<code>/api/ui/</code> 與 RUN、RERUN 的 403，以及 <code>/api/manager/flow/</code> 的 403、404。</li>
-<li><strong>處理到單筆資料才被擋下的</strong>，包在外殼裡，原因在 <code>handling_result.message</code>：FI、TI、執行歷史、webhook、週期觸發與它們的紀錄、tag 的單筆 403、404（例如 <code>Object updating operation is failed</code>），以及 Flow 成員的 403 <code>Only a Manager of this Flow can change its members.</code> 與 404 <code>Flow not found.</code>（這兩個頂層另有 <code>code</code>）。</li>
-<li><strong><code>/api/manager/task/</code> 全部包在外殼裡</strong>，連 401、403 也是：訊息在 <code>handling_result.error</code>，<code>return_data</code> 是空字串（見 <a href="../../reference/task/#response">Task 的回應格式</a>）。</li>
-<li>帳號被要求先改密碼或先設定兩步驟登入、閒置被登出、工作階段被撤銷時，回 403，有外殼，頂層另有 <code>code</code>：<code>password_change_required</code>、<code>mfa_setup_required</code>、<code>idle_signed_out</code>、<code>session_revoked</code>。</li>
-<li>429 的回應頂層另有 <code>code: "rate_limited"</code>。</li>
-</ul>
+<p>大多數端點回 <code>handling_result</code> 加 <code>return_data</code>；<code>/api/manager/flow/</code> 沒有外殼，在處理請求之前就被擋下的回 <code>{"detail": "…"}</code>。各組 API 的差別見<a href="../../reference/api/#envelopes">回應的外殼</a>。</p>
 <h2 id="screen-to-api">畫面動作與 API 的對照<a class="headerlink" href="#screen-to-api" title="Permanent link">&para;</a></h2>
-<p>「角色」指你在那個 Flow 上至少要有的 Flow 角色。</p>
+<p>「角色」指你在那個 Flow 上至少要有的 Flow 角色。「人」與「登入的人」的意思和<a href="../../reference/endpoints/#how-to-read">端點目錄</a>相同：「登入的人」包括機器 key，「人」只有瀏覽器的工作階段與個人 key，機器 key 會被拒絕。</p>
 <h3 id="flow-api">Flow<a class="headerlink" href="#flow-api" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2392,7 +2363,7 @@
 <tr>
 <td>建立 Flow</td>
 <td><code>POST /api/manager/flow/</code>，本文 <code>name</code>，選填 <code>desc</code>、<code>tag</code>（逗號分隔，前後空白會去掉，空的與重複的略過）、<code>priority_tier</code>（優先層級的 <strong>id</strong>，不是名稱；可選的值見<a href="../../reference/task/#lookups">要填的值去哪裡查</a>）</td>
-<td>任何登入的人；你成為它的 Manager</td>
+<td>人；你成為它的 Manager</td>
 </tr>
 <tr>
 <td>修改 Flow 的屬性</td>
@@ -2417,7 +2388,7 @@
 <tr>
 <td>標籤清單</td>
 <td><code>GET /api/manager/tag/</code></td>
-<td>任何登入的人</td>
+<td>登入的人</td>
 </tr>
 </tbody>
 </table>
@@ -2495,14 +2466,14 @@
 <p><strong>執行紀錄經 API 只能讀。</strong> FI、TI、執行歷史與週期觸發的執行紀錄，由 VF 自己產生、改變與清理：RUN、RERUN、叢集回報的結束、週期觸發，以及資料庫清理。任何人都不能經這幾組 API 直接新建、修改或刪除它們，不論角色，持有「管理所有 Flow」的帳號也一樣。對 <code>/api/manager/flow_instance/</code>、<code>/api/manager/task_instance/</code>、<code>/api/manager/task_instance_run_history/</code>、<code>/api/manager/periodic_task_trigger_instance/</code> 與它們的單筆送 POST、PUT、PATCH 或 DELETE：</p>
 <ul>
 <li><strong>已登入</strong>：一律 405，帶 <code>Allow: GET, HEAD, OPTIONS</code>。<code>detail</code> 說明這是執行紀錄，並指出要執行 Task 用 RUN（<code>POST /api/dispatcher/task_instantiation_request/</code>），要重跑 TI 用 RERUN（<code>POST /api/dispatcher/task_instance_rerun_request/</code>），舊的 FI 由資料庫清理依保留期限刪除（見<a href="../../overview/lifecycle/#retention">紀錄保留多久</a>）。</li>
-<li><strong>沒登入</strong>：和其他端點一樣，沒帶憑證回 403，key 不對回 401（見<a href="#before-you-start">開始之前</a>）。</li>
+<li><strong>沒登入</strong>：和其他端點一樣，沒帶憑證回 403，key 不對回 401（見<a href="../../reference/api/#authentication">認證</a>）。</li>
 </ul>
 <p>這些寫入也不在 <a href="#openapi">API 規格</a>裡。</p>
 <p><code>/api/manager/</code> 沒有可用的 TI 單筆讀取（見<a href="#limitations">已知限制</a>）；讀一個 TI，用 <code>GET /api/ui/task_instance_card_data/{TI id}/</code>（見<a href="#ui-only">網頁介面用的 API</a>）。RUN 與 RERUN 的回應本身也帶著那個 TI 的內容。</p>
 <ul>
 <li>TI 的 <code>status</code> 是數字，<code>status_text</code> 是狀態名（例如 <code>RUNNING</code>）；數字與名稱的對照見 <a href="../../overview/lifecycle/#ti-status-values">TI 的狀態</a>。列表 API 的篩選寫名稱。</li>
 <li>RUN 建立的 FI，id 在回應的 <code>return_data.task_instance_details.flow_instance</code>；TI 的 id 是 <code>task_instance_details.id</code>。</li>
-<li>要等一個 TI 結束，定期讀 <code>GET /api/ui/task_instance_card_data/{TI id}/</code>，看 <code>status_text</code>。請放慢間隔：讀取也計入<a href="#before-you-start">限流</a>。</li>
+<li>要等一個 TI 結束，定期讀 <code>GET /api/ui/task_instance_card_data/{TI id}/</code>，看 <code>status_text</code>。請放慢間隔：讀取也計入<a href="../../reference/api/#rate-limits">限流</a>。</li>
 </ul>
 <h3 id="periodic-webhook-api">週期觸發與 webhook<a class="headerlink" href="#periodic-webhook-api" title="Permanent link">&para;</a></h3>
 <table>
@@ -2570,12 +2541,12 @@
 <tr>
 <td>你在某個 Flow 的角色</td>
 <td><code>GET /api/authz/flow_permission/mine/?flow_id={id}</code></td>
-<td>任何登入的人</td>
+<td>人</td>
 </tr>
 <tr>
 <td>挑選成員用的帳號清單</td>
 <td><code>GET /api/authz/users/</code></td>
-<td>任何登入的人</td>
+<td>人</td>
 </tr>
 <tr>
 <td>離開一個 Flow</td>
@@ -2585,7 +2556,7 @@
 <tr>
 <td>使用者群組</td>
 <td><code>/api/authz/user_groups/</code>、<code>/api/authz/user_groups/{id}/</code>、<code>/api/authz/user_groups/{id}/members/{username}/</code></td>
-<td>讀取：任何登入的人；修改：群組的 Manager，或持有 <code>platform.manage_user_groups</code> 的人；建立：持有 <code>platform.manage_user_groups</code> 的人，或管理者在 Security 打開了 <code>allow_anyone_to_create_user_groups</code> 時任何人</td>
+<td>只限人，機器 key 都不行。讀取：不需要其他條件；修改：群組的 Manager，或持有 <code>platform.manage_user_groups</code> 的人；建立：持有 <code>platform.manage_user_groups</code> 的人，或管理者在 Security 打開了 <code>allow_anyone_to_create_user_groups</code> 時任何人</td>
 </tr>
 </tbody>
 </table>
@@ -2659,14 +2630,7 @@
 <ul>
 <li>回應是 <code>handling_result</code> 加 <code>return_data</code>；被拒絕時 <code>status</code> 是 <code>Oops</code>，<code>message</code> 說明原因。</li>
 <li>讀單一 Flow、Task、FI、TI 的 API，要你在那個 Flow 上至少是 Viewer；看不到時回 403。例外是一次讀多張卡片的 <code>flow_cards_data</code>：看不到的 Flow 在 200 的回應裡帶一筆錯誤。</li>
-<li><strong>列表</strong>（路徑以 <code>_list_data/</code> 結尾）只回你看得到的 Flow 的資料，而且可以分頁、篩選：<ul>
-<li><code>limit</code>（預設 50）、<code>page</code>（預設 1）、<code>order_by</code>（預設 <code>-id</code>，週期觸發的紀錄是 <code>-trigger_at</code>；前面加 <code>-</code> 是遞減）。</li>
-<li>篩選條件用網址參數。同一個參數重複時取「或」，不同參數取「且」。不認得的參數被靜默忽略。</li>
-<li>文字欄位大多比對部分字串、不分大小寫。例外：<code>err_msg</code>、<code>log</code>、<code>container_id</code> 與各種 id 的部分比對<strong>分大小寫</strong>；<code>issue_on_node</code> 要完全相同。布林值寫 <code>true</code>／<code>false</code>（也接受 <code>1</code>／<code>0</code>、<code>yes</code>／<code>no</code>）。時間寫 <code>YYYYMMDDHHMM</code>，例如 <code>create_after=202612010000</code>，<strong>以 VF 的時區（UTC+8）解讀</strong>，精確到分；用 UTC 產生時間的程式要先加 8 小時。<code>*_before</code> 只包含到那一分的 00 秒：<code>create_before=202612011200</code> 不含 12:00:30 建立的。狀態寫名稱，例如 <code>status=RUNNING</code>。</li>
-<li><code>return_data</code> 是 <code>&lt;名稱&gt;_list_data</code>（資料）與 <code>paging_info</code>（<code>limit</code>、<code>page</code>、<code>total_pages</code>、<code>total_objects</code>）。</li>
-<li>參數錯誤時：<code>page</code>、<code>limit</code> 不是數字，或時間是 12 位數字但日期不存在（例如 <code>202613010000</code>），回 400。<code>page</code> 超過最後一頁、<code>limit=0</code>、時間不是 12 位數字（例如 <code>2026-12-01</code>）、<code>order_by</code> 寫了不存在的欄位，回 500 而不是 400：先確認參數。</li>
-</ul>
-</li>
+<li><strong>列表</strong>（路徑以 <code>_list_data/</code> 結尾）只回你看得到的 Flow 的資料，而且可以分頁、篩選：<code>limit</code>、<code>page</code>、<code>order_by</code> 與各列表自己的篩選參數。時間以 VF 的時區（UTC+8）解讀，參數寫錯有時回 500 而不是 400。完整的規則見<a href="../../reference/api/#lists">列表</a>。</li>
 </ul>
 <h3 id="ui-map">對照<a class="headerlink" href="#ui-map" title="Permanent link">&para;</a></h3>
 <table>
@@ -2706,7 +2670,7 @@
 <tr>
 <td>匯入</td>
 <td><code>POST /api/ui/task_tree_data/</code>，本文是匯出檔的內容；要匯入週期觸發時加 <code>"include_periodic_task_triggers": true</code>（一律建成停用的）。建一個新的 Flow，你成為它的 Manager；任何一處不對就全部不建。只限人（瀏覽器或個人 key）</td>
-<td>任何登入的人</td>
+<td>人</td>
 </tr>
 <tr>
 <td>Task 搜尋頁</td>
@@ -2781,22 +2745,22 @@
 <tr>
 <td>週期觸發的排程預覽</td>
 <td><code>POST /api/ui/periodic_task_trigger_preview/</code>，本文 <code>cron</code>、<code>input_payload_template</code>；回下 5 次的時間與組出的輸入資料，有錯時寫在 <code>errors</code>。本文是 JSON 物件時一律回 200，不是物件回 400</td>
-<td>任何登入的人</td>
+<td>登入的人</td>
 </tr>
 <tr>
 <td>存檔前檢查 workload spec</td>
 <td><code>POST /api/ui/workload_spec_validate/</code>，本文 <code>k8s_workload_spec_template</code>；回 <code>valid</code>、<code>error</code>、<code>warnings</code>，以及會送出的 Job 的 YAML。本文是 JSON 物件時一律回 200，不是物件回 400</td>
-<td>任何登入的人</td>
+<td>登入的人</td>
 </tr>
 <tr>
 <td>nodeSelector 的建議值</td>
 <td><code>GET /api/ui/k8s_node_labels/?cluster=&lt;叢集代號&gt;</code>：那座叢集所有節點的 label。讀不到時仍回 200，<code>available</code> 是 false</td>
-<td>任何登入的人</td>
+<td>登入的人</td>
 </tr>
 <tr>
 <td>從另一套 VF 的連結跳過來</td>
 <td><code>GET /api/ui/link_targets/?task_id=…&amp;flow_id=…&amp;task_instance_id=…</code>：告訴你該打開哪一頁</td>
-<td>任何登入的人</td>
+<td>登入的人</td>
 </tr>
 <tr>
 <td>建 Task 時要查的值、遠端上游</td>

@@ -1,0 +1,5117 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../api/">
+      
+      
+        <link rel="next" href="../task/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>端點目錄 - VegaFlow 文件</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#endpoints" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../.." title="VegaFlow 文件" class="md-header__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VegaFlow 文件
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              端點目錄
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換為深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換為淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="VegaFlow 文件" class="md-nav__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VegaFlow 文件
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概觀
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物件與關係
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生命週期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一次執行怎麼走
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架構與元件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    權限模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安裝
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    先決條件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝步驟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/openshift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    升級與回滾
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/version/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/flows-and-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 與 Task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/run-and-rerun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執行與重跑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    看執行結果
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/periodic-and-webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    週期執行與 webhook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/members/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 的成員
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自己的帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用 API 做畫面上的事
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/agent-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    讓 AI agent 操作 VF（agent client）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常見問題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    管理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    叢集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/security-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安全設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/sign-in-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    登入方式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/roles-groups-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    角色、群組與 key
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    稽核紀錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/platform-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平台服務
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    寄信
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/peers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    締結
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常維運
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    參考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 總則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端點目錄
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端點目錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        怎麼讀這一頁
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /api/manager/
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="/api/manager/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manager-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        執行紀錄
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-webhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Webhook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-periodic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        週期觸發
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        標籤
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        叢集、VF ID 與 FISS 範本
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        優先層級
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-peers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        締結
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        平台服務
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dispatcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /api/dispatcher/
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /api/ui/
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="/api/ui/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ui-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-cards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卡片與圖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享儲存的檔案
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-remote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        遠端上游
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-lookups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查詢用的值與存檔前的檢查
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /api/authz/
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="/api/authz/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authz-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登入、重設密碼與啟用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自己的帳號
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-mfa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自己的兩步驟登入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow 的成員
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用者群組
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        namespace 的授權與綁定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帳號管理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        平台角色
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登入方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security 與稽核紀錄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /api/mail/
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        其他
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VF 內部用的端點
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../task/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task 設定規格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用詞表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    撰寫規則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        怎麼讀這一頁
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /api/manager/
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="/api/manager/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manager-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        執行紀錄
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-webhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Webhook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-periodic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        週期觸發
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        標籤
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        叢集、VF ID 與 FISS 範本
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        優先層級
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-peers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        締結
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manager-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        平台服務
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dispatcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /api/dispatcher/
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /api/ui/
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="/api/ui/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ui-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-cards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卡片與圖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享儲存的檔案
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-remote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        遠端上游
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-lookups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        查詢用的值與存檔前的檢查
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /api/authz/
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="/api/authz/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authz-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登入、重設密碼與啟用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自己的帳號
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-mfa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自己的兩步驟登入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow 的成員
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用者群組
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        namespace 的授權與綁定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帳號管理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        平台角色
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登入方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authz-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security 與稽核紀錄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /api/mail/
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        其他
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VF 內部用的端點
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="endpoints">端點目錄<a class="headerlink" href="#endpoints" title="Permanent link">&para;</a></h1>
+<p>VF API 的每一個公開操作：方法、路徑、用途、誰能呼叫、AI agent 能不能用。只有 VF 自己的服務呼叫的端點不逐條列，見<a href="#internal">VF 內部用的端點</a>。</p>
+<p>每個端點收什麼、回什麼，寫在你那套 VF 的 <a href="../api/#openapi">API 規格</a>裡；這一頁回答「有哪些、找哪一個」。共通的規則（認證、外殼、狀態碼、分頁）見 <a href="../api/">API 總則</a>。畫面上的動作對應哪一個，另見<a href="../../usage/api/">用 API 做畫面上的事</a>。</p>
+<h2 id="how-to-read">怎麼讀這一頁<a class="headerlink" href="#how-to-read" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>路徑</strong>接在 API 的網址後面，例如 <code>https://vf.example.org/api/version/</code>。<code>{…}</code> 換成實際的值。</li>
+<li><strong>用途</strong>是一句話；細節看規格，或連到的說明頁。</li>
+<li><strong>agent</strong> 是 API 規格裡每個操作的 <code>x-vegaflow-agent</code> 標記，說 AI agent 能不能代你呼叫，見 <a href="../api/#agent-marks">AI agent 標記</a>。</li>
+<li><strong>operationId</strong> 是 API 規格裡這個操作的名稱，可以拿來在規格或 Swagger UI 裡找。</li>
+<li>
+<p><strong>誰能呼叫</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>寫法</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不必登入</td>
+<td>沒登入也能呼叫</td>
+</tr>
+<tr>
+<td>登入的人</td>
+<td>任何登入的呼叫者：瀏覽器的工作階段、個人 key 或機器 key（締結用 key 除外，見<a href="../api/#authentication">認證</a>）</td>
+</tr>
+<tr>
+<td>人</td>
+<td>瀏覽器的工作階段或個人 key；機器 key 被拒絕</td>
+</tr>
+<tr>
+<td>瀏覽器</td>
+<td>只能從登入中的瀏覽器呼叫，任何 key 都不行</td>
+</tr>
+<tr>
+<td>Viewer、Executor、Editor、Manager</td>
+<td>你在這個 Flow 上至少要有的 Flow 角色（見<a href="../../overview/access/#flow-roles">權限模型</a>）。持有 <code>platform.administer_all_flows</code> 的人在每個 Flow 上都是 Manager；機器 key 持有它時不一樣，見<a href="../../overview/access/#layers">三層</a></td>
+</tr>
+<tr>
+<td>只回看得到的</td>
+<td>列表只回你在 Flow 上是 Viewer 以上的資料</td>
+</tr>
+<tr>
+<td><code>platform.…</code></td>
+<td>要有這項平台能力（見<a href="../../administration/roles-groups-keys/">平台角色</a>）</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<p>這一頁和 API 規格的對應由工具檢查：每一版發布前，用那一版的程式產生規格，和這一頁做兩種比對。</p>
+<ul>
+<li>公開的操作逐條比對方法、路徑、agent 標記與 operationId，規格有而這一頁沒有、這一頁有而規格已經沒有，都會被找出來。</li>
+<li><a href="#internal">VF 內部用的端點</a>只按路徑前綴分組，不逐條比對：每個內部操作都要落在列出的某一組底下，每一組底下也至少要有一個內部操作。</li>
+</ul>
+<p>「用途」「誰能呼叫」「誰呼叫」這幾欄是人寫的，工具不比對。</p>
+<h2 id="manager"><code>/api/manager/</code><a class="headerlink" href="#manager" title="Permanent link">&para;</a></h2>
+<h3 id="manager-flow">Flow<a class="headerlink" href="#manager-flow" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/flow/</code></td>
+<td>列出看得到的所有 Flow；不分頁，沒有外殼</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/flow/</code></td>
+<td>建立 Flow，呼叫者成為它的 Manager</td>
+<td>人；機器 key 不行</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/flow/{id}/</code></td>
+<td>讀一個 Flow</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/flow/{id}/</code></td>
+<td>修改 Flow（整份）</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_update</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/manager/flow/{id}/</code></td>
+<td>修改 Flow 的部分欄位</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_partial_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/manager/flow/{id}/</code></td>
+<td>刪除 Flow；還有紀錄指向它時改成等待刪除，<code>outcome</code> 說是哪一種</td>
+<td>Manager</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_destroy</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/flow/{id}/deletion_preflight/</code></td>
+<td>刪除 Flow 會發生什麼</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_deletion_preflight_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/flow/{id}/undo_deletion/</code></td>
+<td>取消 Flow 的等待刪除</td>
+<td>Manager</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_undo_deletion_create</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="manager-task">Task<a class="headerlink" href="#manager-task" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/task/</code></td>
+<td>列出看得到的所有 Task；不分頁，不能依 Flow 篩選</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/task/</code></td>
+<td>建立 Task；<code>warnings</code> 說存下的設定照寫的不會做到什麼</td>
+<td>Editor（本文指定的 Flow）</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/task/{id}/</code></td>
+<td>讀一個 Task</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/task/{id}/</code></td>
+<td>修改 Task（整份）</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_update</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/manager/task/{id}/</code></td>
+<td>修改 Task 的部分欄位</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_partial_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/manager/task/{id}/</code></td>
+<td>刪除 Task；還有紀錄指向它時改成等待刪除。締結的 VF 沒能拿掉關聯時回 409，什麼都不刪</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_destroy</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/task/{id}/deletion_preflight/</code></td>
+<td>刪除 Task 會發生什麼</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_deletion_preflight_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/task/{id}/undo_deletion/</code></td>
+<td>取消 Task 的等待刪除</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_undo_deletion_create</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="manager-records">執行紀錄<a class="headerlink" href="#manager-records" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/flow_instance/</code></td>
+<td>列出看得到的所有 FI；不分頁。執行紀錄唯讀</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_instance_list</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/flow_instance/{id}/</code></td>
+<td>讀一個 FI</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_instance_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/periodic_task_trigger_instance/</code></td>
+<td>列出週期觸發的每一次觸發紀錄；不分頁</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_periodic_task_trigger_instance_list</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/periodic_task_trigger_instance/{id}/</code></td>
+<td>讀一筆週期觸發的觸發紀錄</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_periodic_task_trigger_instance_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/task_instance/</code></td>
+<td>列出看得到的所有 TI；不分頁、不能篩選，要篩選用 <code>/api/ui/task_instance_list_data/</code></td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_instance_list</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/task_instance_run_history/</code></td>
+<td>列出 TI 先前各輪的執行歷史；不分頁，可以用 <code>task_instance_id</code> 篩選</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_instance_run_history_list</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/task_instance_run_history/{id}/{history_at}/</code></td>
+<td>讀執行歷史的一筆；兩個值都在列表的每一筆裡</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_instance_run_history_retrieve</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="manager-webhooks">Webhook<a class="headerlink" href="#manager-webhooks" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/flow_webhook/</code></td>
+<td>列出看得到的 Flow webhook；不分頁</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_webhook_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/flow_webhook/</code></td>
+<td>建立 Flow webhook</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_webhook_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/flow_webhook/{id}/</code></td>
+<td>讀一個 Flow webhook</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_webhook_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/flow_webhook/{id}/</code></td>
+<td>修改 Flow webhook（整份）</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_webhook_update</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/manager/flow_webhook/{id}/</code></td>
+<td>修改 Flow webhook 的部分欄位</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_webhook_partial_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/manager/flow_webhook/{id}/</code></td>
+<td>刪除 Flow webhook</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_flow_webhook_destroy</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/task_webhook/</code></td>
+<td>列出看得到的 Task webhook；不分頁</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_webhook_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/task_webhook/</code></td>
+<td>建立 Task webhook</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_webhook_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/task_webhook/{id}/</code></td>
+<td>讀一個 Task webhook</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_webhook_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/task_webhook/{id}/</code></td>
+<td>修改 Task webhook（整份）</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_webhook_update</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/manager/task_webhook/{id}/</code></td>
+<td>修改 Task webhook 的部分欄位</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_webhook_partial_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/manager/task_webhook/{id}/</code></td>
+<td>刪除 Task webhook</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_task_webhook_destroy</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="manager-periodic">週期觸發<a class="headerlink" href="#manager-periodic" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/periodic_task_trigger/</code></td>
+<td>列出看得到的週期觸發；不分頁</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_periodic_task_trigger_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/periodic_task_trigger/</code></td>
+<td>建立週期觸發</td>
+<td>Editor（本文指定的 Task 所在的 Flow）</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_periodic_task_trigger_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/periodic_task_trigger/{id}/</code></td>
+<td>讀一個週期觸發</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_periodic_task_trigger_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/periodic_task_trigger/{id}/</code></td>
+<td>修改週期觸發（整份）；不能改到別的 Task</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_periodic_task_trigger_update</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/manager/periodic_task_trigger/{id}/</code></td>
+<td>修改週期觸發的部分欄位</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_periodic_task_trigger_partial_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/manager/periodic_task_trigger/{id}/</code></td>
+<td>刪除週期觸發</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_periodic_task_trigger_destroy</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="manager-tags">標籤<a class="headerlink" href="#manager-tags" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/tag/</code></td>
+<td>列出所有標籤</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_tag_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/tag/</code></td>
+<td>建立標籤</td>
+<td><code>platform.manage_tags</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_tag_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/tag/{id}/</code></td>
+<td>讀一個標籤</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>manager_tag_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/tag/{id}/</code></td>
+<td>修改標籤（整份）</td>
+<td><code>platform.manage_tags</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_tag_update</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/manager/tag/{id}/</code></td>
+<td>修改標籤的部分欄位</td>
+<td><code>platform.manage_tags</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_tag_partial_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/manager/tag/{id}/</code></td>
+<td>刪除標籤</td>
+<td><code>platform.manage_tags</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_tag_destroy</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="manager-clusters">叢集、VF ID 與 FISS 範本<a class="headerlink" href="#manager-clusters" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/clusters/</code></td>
+<td>列出所有叢集：設定、憑證的狀態（不含值）、TI pod watcher 的健康</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/</code></td>
+<td>新增叢集；登錄在之後。<code>warnings</code> 說還缺什麼才能派工</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/</code></td>
+<td>讀一座叢集，含下一個 bundle 該涵蓋的 namespace、還缺什麼、執行中的 TI 數</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/</code></td>
+<td>修改叢集；只改送來的欄位。拿掉已登錄的 namespace 要確認（409）</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/</code></td>
+<td>刪除叢集的資料列，不動叢集上的東西</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_destroy</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/bundle/</code></td>
+<td>產生叢集的登錄 bundle（要套到叢集上的 manifest）</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>specific_tool_only: generate_cluster_bundle</code></td>
+<td><code>manager_admin_clusters_bundle_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/claim_api_key/</code></td>
+<td>讓叢集改用一把既有的 VF API key；原本的 key 被撤銷</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_claim_api_key_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/live_state/</code></td>
+<td>立刻做一次漂移檢查：讀叢集，和設定比對並記下結果</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_live_state_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/offboard/</code></td>
+<td>把叢集記為已 offboard：清掉派工 token、關閉派工</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_offboard_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/offboard_preview/</code></td>
+<td>offboard 會拿掉叢集上的什麼；只讀</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_offboard_preview_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/preflight/</code></td>
+<td>執行叢集的前置檢查：連線、RBAC、FISS、PriorityClass、pull secret</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_preflight_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/priority_class_bundle/</code></td>
+<td>這座叢集對照到的 PriorityClass，YAML 文件</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_priority_class_bundle_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/priority_classes/</code></td>
+<td>叢集上現有的 PriorityClass，當場讀取</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_priority_classes_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/priority_mapping/</code></td>
+<td>讀叢集的優先層級對照</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_priority_mapping_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/priority_mapping/</code></td>
+<td>存叢集的優先層級對照</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_priority_mapping_update</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/procedure/</code></td>
+<td>三種登錄模式的步驟與檢查，以及重新登錄會拿掉什麼</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_procedure_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/reveal_token/</code></td>
+<td>顯示叢集存著的派工 token；有紀錄</td>
+<td><code>platform.manage_clusters</code>；三分鐘內登入過的人，機器 key 不行</td>
+<td><code>specific_tool_only: reveal_cluster_token</code></td>
+<td><code>manager_admin_clusters_reveal_token_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/rotate_api_key/</code></td>
+<td>為叢集的 TI pod watcher 產生新的 VF API key，舊的立刻失效</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>specific_tool_only: rotate_cluster_api_key</code></td>
+<td><code>manager_admin_clusters_rotate_api_key_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/{slug}/storage_probe/</code></td>
+<td>探測叢集的共享儲存：VF 寫、叢集上的 Job 讀</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_storage_probe_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/check_manager_certificate/</code></td>
+<td>只信任某個 CA bundle 的 TI pod watcher 會不會接受 VF 的憑證</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_check_manager_certificate_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/clusters/storage_status/</code></td>
+<td>VF 自己能不能寫入 FISS 的掛載點</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_storage_status_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/suggest_slug/</code></td>
+<td>建議一個沒用過的叢集代號</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_suggest_slug_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/clusters/test_connection/</code></td>
+<td>測試一個 Kubernetes API server 的位址；不存任何東西</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_clusters_test_connection_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/fiss_template/</code></td>
+<td>讀平台共用的 FISS volume 範本，以及這一版附的範本</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_fiss_template_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/admin/fiss_template/</code></td>
+<td>存 FISS volume 範本；無法共享儲存時拒絕</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_fiss_template_update</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/vf_id/</code></td>
+<td>讀這套 VF 的 VF ID，以及能不能改</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_vf_id_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/vf_id/</code></td>
+<td>設定新的 VF ID</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_vf_id_create</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="manager-priority">優先層級<a class="headerlink" href="#manager-priority" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/priority_classes/suggested/</code></td>
+<td>VF 建議的 PriorityClass，每個層級一個</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_priority_classes_suggested_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/priority_tiers/</code></td>
+<td>列出優先層級，低的在前</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_priority_tiers_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/priority_tiers/</code></td>
+<td>新增優先層級</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_priority_tiers_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/priority_tiers/{id}/</code></td>
+<td>讀一個優先層級</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_priority_tiers_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/admin/priority_tiers/{id}/</code></td>
+<td>修改優先層級；名稱與排序都要送</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_priority_tiers_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/manager/admin/priority_tiers/{id}/</code></td>
+<td>刪除優先層級；還有 Flow 或 Task 用它時拒絕</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_priority_tiers_destroy</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="manager-peers">締結<a class="headerlink" href="#manager-peers" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/peer_vfs/</code></td>
+<td>列出所有締結對象，各狀態的數量，以及邀請對話框的預設值</td>
+<td><code>platform.manage_peer_vfs</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_peer_vfs_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/peer_vfs/</code></td>
+<td>邀請一套 VF 締結</td>
+<td><code>platform.manage_peer_vfs</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_peer_vfs_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/peer_vfs/{vf_id}/</code></td>
+<td>讀一個締結，含 CA bundle 與歷程</td>
+<td><code>platform.manage_peer_vfs</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_peer_vfs_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/manager/admin/peer_vfs/{vf_id}/</code></td>
+<td>修改呼叫對方的位址；新位址要回答同一個 VF ID</td>
+<td><code>platform.manage_peer_vfs</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_peer_vfs_partial_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/manager/admin/peer_vfs/{vf_id}/</code></td>
+<td>單方面刪除締結，不通知對方</td>
+<td><code>platform.manage_peer_vfs</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_peer_vfs_destroy</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/peer_vfs/{vf_id}/{action}/</code></td>
+<td>締結流程的一步：重送、撤回、接受、拒絕邀請，解除締結的各步，發新 key</td>
+<td><code>platform.manage_peer_vfs</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_peer_vfs_action_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/peer_vfs/receives_invitations/</code></td>
+<td>讀「收邀請」開關，以及最後是誰改的</td>
+<td><code>platform.manage_peer_vfs</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_peer_vfs_receives_invitations_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/manager/admin/peer_vfs/receives_invitations/</code></td>
+<td>打開或關閉「收邀請」</td>
+<td><code>platform.manage_peer_vfs</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_peer_vfs_receives_invitations_update</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/peer_vfs/summary/</code></td>
+<td>各狀態的締結數量</td>
+<td><code>platform.manage_peer_vfs</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_peer_vfs_summary_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/manager/admin/peer_vfs/test_connection/</code></td>
+<td>問一個位址是哪一套 VF；不存任何東西</td>
+<td><code>platform.manage_peer_vfs</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_peer_vfs_test_connection_create</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="manager-platform">平台服務<a class="headerlink" href="#manager-platform" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/platform_services/{service}/settings/</code></td>
+<td>讀一個平台服務的設定：範圍、預設、目前的值、誰改的</td>
+<td><code>platform.manage_platform_services</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_platform_services_settings_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/manager/admin/platform_services/{service}/settings/</code></td>
+<td>修改平台服務的設定；有一個值不對就整個拒絕</td>
+<td><code>platform.manage_platform_services</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_platform_services_settings_partial_update</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/manager/admin/platform_status/</code></td>
+<td>各平台服務的狀態與最後出現的時間</td>
+<td><code>platform.manage_platform_services</code></td>
+<td><code>generic_tool</code></td>
+<td><code>manager_admin_platform_status_retrieve</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dispatcher"><code>/api/dispatcher/</code><a class="headerlink" href="#dispatcher" title="Permanent link">&para;</a></h2>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/dispatcher/task_instance_rerun_request/</code></td>
+<td>RERUN：重跑一個 TI，立即或照重跑規則排成延遲重跑</td>
+<td>Executor</td>
+<td><code>generic_tool</code></td>
+<td><code>dispatcher_task_instance_rerun_request_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/dispatcher/task_instantiation_request/</code></td>
+<td>RUN：執行 Task 一次，建立一個 TI 送到叢集；不是冪等的</td>
+<td>Executor</td>
+<td><code>generic_tool</code></td>
+<td><code>dispatcher_task_instantiation_request_create</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui"><code>/api/ui/</code><a class="headerlink" href="#ui" title="Permanent link">&para;</a></h2>
+<h3 id="ui-lists">列表<a class="headerlink" href="#ui-lists" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/flow_instance_list_data/</code></td>
+<td>FI 列表，可分頁、篩選</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flow_instance_list_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/flow_list_data/</code></td>
+<td>Flow 列表，可分頁、篩選；<code>show_pending</code> 連等待刪除的一起列</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flow_list_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/flow_webhook_instance_list_data/</code></td>
+<td>Flow webhook 的送出紀錄，可分頁、篩選</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flow_webhook_instance_list_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/flow_webhook_list_data/</code></td>
+<td>Flow webhook 列表，可分頁、篩選</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flow_webhook_list_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/periodic_task_trigger_instance_list_data/</code></td>
+<td>週期觸發的觸發紀錄，可分頁、篩選</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_periodic_task_trigger_instance_list_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/periodic_task_trigger_list_data/</code></td>
+<td>週期觸發列表，每筆帶下次執行的時間與最後一次觸發</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_periodic_task_trigger_list_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/task_instance_list_data/</code></td>
+<td>TI 列表，可分頁、篩選</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_task_instance_list_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/task_list_data/</code></td>
+<td>Task 列表，可分頁、篩選，每筆帶週期觸發的摘要</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_task_list_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/task_webhook_instance_list_data/</code></td>
+<td>Task webhook 的送出紀錄，可分頁、篩選</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_task_webhook_instance_list_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/task_webhook_list_data/</code></td>
+<td>Task webhook 列表，可分頁、篩選</td>
+<td>只回看得到的</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_task_webhook_list_data_retrieve</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ui-cards">卡片與圖<a class="headerlink" href="#ui-cards" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/flow_card_data/{flow_id}/</code></td>
+<td>一個 Flow 的卡片：Flow、最新的 FI 與它的 TI 數量、你的角色</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flow_card_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/flow_cards_data/</code></td>
+<td>一次讀多個 Flow 的卡片；看不到的各自回錯誤，其他照常回答</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flow_cards_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/link_targets/</code></td>
+<td>從另一套 VF 的連結過來時，該打開哪一頁</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_link_targets_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/remote_task_instance_tree_data/{flow_instance_id}/</code></td>
+<td>FI 在締結的 VF 上的卡片，當場詢問，10 秒內回答</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_remote_task_instance_tree_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/remote_task_tree_data/{flow_id}/</code></td>
+<td>Flow 在締結的 VF 上的上下游卡片，當場詢問，10 秒內回答</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_remote_task_tree_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/task_card_data/{task_id}/</code></td>
+<td>讀一個 Task 的全部欄位</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_task_card_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/task_instance_card_data/{task_instance_id}/</code></td>
+<td>讀一個 TI 的全部欄位，加上 Job 名稱、先前各輪與延遲重跑</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_task_instance_card_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/task_instance_tree_data/{flow_instance_id}/</code></td>
+<td>FI 頁的圖：每個 Task 在這個 FI 裡最新的 TI</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_task_instance_tree_data_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ui/task_tree_data/</code></td>
+<td>匯入 Flow：照匯出檔建一個新的 Flow，呼叫者成為 Manager；全部成功或全部不建</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_task_tree_data_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/task_tree_data/{flow_id}/</code></td>
+<td>Flow 頁的圖：所有 Task、其他 Flow 的上下游、週期觸發。也是 Flow 的匯出檔</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_task_tree_data_retrieve</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ui-files">共享儲存的檔案<a class="headerlink" href="#ui-files" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/flow_instances/{flow_instance_id}/files/</code></td>
+<td>列出 FI 共享儲存的一個資料夾</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flow_instances_files_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/flow_instances/{flow_instance_id}/files/changes/</code></td>
+<td>人對 FI 共享儲存做過的上傳與刪除，新的在前</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flow_instances_files_changes_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/flow_instances/{flow_instance_id}/files/content/</code></td>
+<td>預覽或下載 FI 共享儲存的一個檔案</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flow_instances_files_content_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ui/flow_instances/{flow_instance_id}/files/content/</code></td>
+<td>上傳一個檔案到 FI 的共享儲存</td>
+<td>Executor</td>
+<td><code>none: file</code></td>
+<td><code>ui_flow_instances_files_content_create</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/ui/flow_instances/{flow_instance_id}/files/content/</code></td>
+<td>刪除 FI 共享儲存的一個檔案</td>
+<td>Executor</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flow_instances_files_content_destroy</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ui-remote">遠端上游<a class="headerlink" href="#ui-remote" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/ui/flows/{flow_id}/remote_links/</code></td>
+<td>只在這一邊拿掉 Flow 每個 Task 和某套 VF 的關聯，不通知對方</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_flows_remote_links_destroy</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/ui/tasks/{task_id}/remote_links/</code></td>
+<td>只在這一邊拿掉 Task 和某套 VF 的所有關聯，不通知對方</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_tasks_remote_links_destroy</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/tasks/{task_id}/remote_parents/</code></td>
+<td>列出 Task 的遠端上游；帶 <code>live</code> 時當場詢問對方</td>
+<td>Viewer</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_tasks_remote_parents_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ui/tasks/{task_id}/remote_parents/</code></td>
+<td>把締結的 VF 上的一個 Task 設成遠端上游；對方先記下</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_tasks_remote_parents_create</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/ui/tasks/{task_id}/remote_parents/</code></td>
+<td>拿掉一個遠端上游，先在對方拿掉；<code>here_only</code> 只拿掉這一邊</td>
+<td>Editor</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_tasks_remote_parents_destroy</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ui-lookups">查詢用的值與存檔前的檢查<a class="headerlink" href="#ui-lookups" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/clusters/</code></td>
+<td>Task 可以設的叢集：代號、名稱、狀態</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_clusters_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/k8s_node_labels/</code></td>
+<td>一座叢集所有節點的 label；讀不到時仍回 200，<code>available</code> 是 false</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_k8s_node_labels_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/peer_vfs/</code></td>
+<td>遠端上游可以在哪些締結的 VF 上：VF ID 與狀態</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_peer_vfs_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ui/periodic_task_trigger_preview/</code></td>
+<td>預覽週期觸發：接下來 5 次的時間與組出的輸入資料；不寫入</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_periodic_task_trigger_preview_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/priority_tiers/</code></td>
+<td>Flow 與 Task 可以設的優先層級，各標明能不能用與原因</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_priority_tiers_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/ui/status_names/</code></td>
+<td>狀態名稱：重跑規則、webhook 觸發條件與列表篩選用的，TI 與 FI 分開</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_status_names_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/ui/workload_spec_validate/</code></td>
+<td>存檔前檢查 workload spec，和存 Task 時同樣的檢查；不寫入</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>ui_workload_spec_validate_create</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="authz"><code>/api/authz/</code><a class="headerlink" href="#authz" title="Permanent link">&para;</a></h2>
+<h3 id="authz-sign-in">登入、重設密碼與啟用<a class="headerlink" href="#authz-sign-in" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/activation/check/</code></td>
+<td>檢查啟用連結能不能用；不會用掉連結</td>
+<td>不必登入</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_activation_check_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/activation/complete/</code></td>
+<td>用啟用連結設定第一個密碼</td>
+<td>不必登入</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_activation_complete_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/login/</code></td>
+<td>用密碼登入（本機或 AD 帳號），開始一個瀏覽器的工作階段</td>
+<td>不必登入</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_login_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/login/recovery_code/</code></td>
+<td>登入的救援碼步驟，代替驗證器代碼</td>
+<td>不必登入</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_login_recovery_code_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/login/totp/</code></td>
+<td>登入的驗證器代碼步驟</td>
+<td>不必登入</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_login_totp_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/logout/</code></td>
+<td>登出這個工作階段</td>
+<td>人</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_logout_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/password_reset/</code></td>
+<td>有沒有提供「忘記密碼」</td>
+<td>不必登入</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_password_reset_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/password_reset/</code></td>
+<td>寄出重設密碼的連結；不論帳號存不存在，回答都相同</td>
+<td>不必登入</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_password_reset_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/password_reset/check/</code></td>
+<td>檢查重設密碼的連結能不能用；不會用掉連結</td>
+<td>不必登入</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_password_reset_check_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/password_reset/complete/</code></td>
+<td>用重設連結設定新密碼</td>
+<td>不必登入</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_password_reset_complete_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/providers/</code></td>
+<td>登入頁上的登入方式；<code>?all=1</code> 連隱藏的一起列</td>
+<td>不必登入</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_providers_retrieve</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="authz-account">自己的帳號<a class="headerlink" href="#authz-account" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/account/</code></td>
+<td>讀自己的帳號，含兩步驟登入與閒置登出的狀態</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_account_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/authz/account/</code></td>
+<td>修改自己的帳號：名稱、手機、密碼、登入方式</td>
+<td>人</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/account/</code></td>
+<td>刪除自己的帳號；還是某個 Flow 或群組唯一的 Manager 時拒絕</td>
+<td>人</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_destroy</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/account/email/code/</code></td>
+<td>寄出證明 email 的驗證碼</td>
+<td>人</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_email_code_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/account/email/verify/</code></td>
+<td>用驗證碼確認 email</td>
+<td>人</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_email_verify_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/account/leave_flow/</code></td>
+<td>離開一個 Flow：拿掉自己的個人角色</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_account_leave_flow_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/account/password/</code></td>
+<td>讀密碼規則</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_account_password_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/authz/account/password/</code></td>
+<td>修改自己的本機密碼；被要求先改密碼時唯一能做的事</td>
+<td>人</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_password_update</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/account/security_activity/</code></td>
+<td>自己帳號的安全紀錄，新的在前</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_account_security_activity_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/favorites/</code></td>
+<td>讀自己存的 Flow 列表搜尋</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_favorites_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/authz/favorites/</code></td>
+<td>取代自己存的搜尋（整份）</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_favorites_update</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="authz-mfa">自己的兩步驟登入<a class="headerlink" href="#authz-mfa" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/account/mfa/</code></td>
+<td>讀自己的兩步驟登入狀態</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_account_mfa_retrieve</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/account/mfa/</code></td>
+<td>關閉自己的兩步驟登入；只在它是選用時</td>
+<td>瀏覽器</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_mfa_destroy</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/account/mfa/recovery_codes/</code></td>
+<td>產生新的救援碼，舊的失效</td>
+<td>瀏覽器</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_mfa_recovery_codes_create</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/account/mfa/remembered_browsers/{device_id}/</code></td>
+<td>忘記一個記住的瀏覽器</td>
+<td>瀏覽器</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_mfa_remembered_browsers_destroy</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/account/mfa/setup/</code></td>
+<td>開始設定驗證器 app</td>
+<td>瀏覽器</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_mfa_setup_create</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/authz/account/mfa/setup/</code></td>
+<td>用新驗證器的代碼確認設定</td>
+<td>瀏覽器</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_mfa_setup_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/account/mfa/setup/</code></td>
+<td>放棄設定中的驗證器</td>
+<td>瀏覽器</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_mfa_setup_destroy</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="authz-keys">API key<a class="headerlink" href="#authz-keys" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/account/api_keys/</code></td>
+<td>列出自己的個人 key；不含值</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_account_api_keys_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/account/api_keys/</code></td>
+<td>建立個人 key；值只在這次回應出現</td>
+<td>人</td>
+<td><code>person_only</code></td>
+<td><code>authz_account_api_keys_create</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/authz/account/api_keys/{key_id}/</code></td>
+<td>改名、停用或重新啟用自己的個人 key</td>
+<td>人</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_account_api_keys_partial_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/account/api_keys/{key_id}/</code></td>
+<td>刪除自己的個人 key</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_account_api_keys_destroy</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/api_keys/</code></td>
+<td>列出所有 key，個人與機器的，含擁有者、叢集或締結對象；不含值</td>
+<td><code>platform.manage_api_keys</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_api_keys_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/api_keys/</code></td>
+<td>建立機器 key；值只在這次回應出現</td>
+<td><code>platform.manage_api_keys</code></td>
+<td><code>specific_tool_only: create_machine_api_key</code></td>
+<td><code>authz_admin_api_keys_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/api_keys/{key_id}/</code></td>
+<td>讀一把 key；不含值</td>
+<td><code>platform.manage_api_keys</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_api_keys_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/authz/admin/api_keys/{key_id}/</code></td>
+<td>修改一把 key；只改送來的欄位</td>
+<td><code>platform.manage_api_keys</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_api_keys_partial_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/admin/api_keys/{key_id}/</code></td>
+<td>刪除一把 key</td>
+<td><code>platform.manage_api_keys</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_api_keys_destroy</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/api_keys/identify/</code></td>
+<td>給一把 key 的完整值，說它是哪一把</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_api_keys_identify_create</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="authz-members">Flow 的成員<a class="headerlink" href="#authz-members" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/flow_permission/</code></td>
+<td>讀 Flow 的成員：預設角色、個人與群組的角色、你能不能改</td>
+<td>這個 Flow 的任何角色；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_flow_permission_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/flow_permission/</code></td>
+<td>存 Flow 的成員：整份取代</td>
+<td>Manager；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_flow_permission_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/flow_permission/mine/</code></td>
+<td>你在某個 Flow 的有效角色</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_flow_permission_mine_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/users/</code></td>
+<td>挑成員用的帳號清單：所有啟用帳號的帳號名稱與名稱</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_users_retrieve</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="authz-groups">使用者群組<a class="headerlink" href="#authz-groups" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/user_groups/</code></td>
+<td>列出所有使用者群組與成員，以及你能不能建群組</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_user_groups_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/user_groups/</code></td>
+<td>建立使用者群組，呼叫者成為它唯一的 Manager</td>
+<td><code>platform.manage_user_groups</code>，或 Security 打開了任何人都能建時的任何人；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_user_groups_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/user_groups/{user_group_id}/</code></td>
+<td>讀一個使用者群組；成員與 <code>platform.manage_user_groups</code> 另看得到它的 Flow 角色</td>
+<td>人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_user_groups_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/authz/user_groups/{user_group_id}/</code></td>
+<td>改群組的名稱</td>
+<td>群組的 Manager，或 <code>platform.manage_user_groups</code>；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_user_groups_partial_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/user_groups/{user_group_id}/</code></td>
+<td>刪除群組，連同它的 Flow 角色、授權給它的 namespace 與經由授權的綁定</td>
+<td>群組的 Manager，或 <code>platform.manage_user_groups</code>；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_user_groups_destroy</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/user_groups/{user_group_id}/deletion_impact/</code></td>
+<td>刪除群組會拿掉什麼</td>
+<td>群組的 Manager，或 <code>platform.manage_user_groups</code>；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_user_groups_deletion_impact_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/user_groups/{user_group_id}/flow_onboarded_namespace_bindings/</code></td>
+<td>群組被授權的 namespace，以及經由它綁定的 Flow</td>
+<td>群組的成員，或 <code>platform.manage_user_groups</code>；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_user_groups_flow_onboarded_namespace_bindings_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/authz/user_groups/{user_group_id}/members/{username}/</code></td>
+<td>加入成員，或改成員在群組裡的角色</td>
+<td>群組的 Manager，或 <code>platform.manage_user_groups</code>；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_user_groups_members_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/user_groups/{user_group_id}/members/{username}/</code></td>
+<td>把一個人移出群組</td>
+<td>群組的 Manager，或 <code>platform.manage_user_groups</code>；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_user_groups_members_destroy</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="authz-namespaces">namespace 的授權與綁定<a class="headerlink" href="#authz-namespaces" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/user_group_onboarded_namespace_grants/</code></td>
+<td>列出把已登錄的 namespace 授權給群組的所有授權</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_user_group_onboarded_namespace_grants_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/user_group_onboarded_namespace_grants/</code></td>
+<td>把一個已登錄的 namespace 授權給群組；重送是安全的</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_user_group_onboarded_namespace_grants_create</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/admin/user_group_onboarded_namespace_grants/{grant_id}/</code></td>
+<td>撤銷授權，連同經由它的所有 Flow 綁定</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_user_group_onboarded_namespace_grants_destroy</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/user_group_onboarded_namespace_grants/{grant_id}/deletion_impact/</code></td>
+<td>撤銷授權會拿掉哪些 Flow 綁定</td>
+<td><code>platform.manage_clusters</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_user_group_onboarded_namespace_grants_deletion_impact_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/flow_onboarded_namespace_bindings/</code></td>
+<td>Flow 綁定的 namespace，以及你能綁什麼</td>
+<td>Viewer；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_flow_onboarded_namespace_bindings_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/flow_onboarded_namespace_bindings/</code></td>
+<td>經由一個授權把 Flow 綁到 namespace</td>
+<td>Manager，且是被授權群組的成員；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_flow_onboarded_namespace_bindings_create</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/flow_onboarded_namespace_bindings/</code></td>
+<td>拿掉 Flow 經由一個授權、或到一個 namespace 的所有綁定</td>
+<td>Flow 的 Manager；經由授權時群組的 Manager 也可以；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_flow_onboarded_namespace_bindings_bulk_destroy</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/flow_onboarded_namespace_bindings/{binding_id}/</code></td>
+<td>拿掉一個 Flow 綁定</td>
+<td>建立它的人、Flow 的 Manager、群組的 Manager，或 <code>platform.manage_user_groups</code>；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_flow_onboarded_namespace_bindings_destroy</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="authz-users">帳號管理<a class="headerlink" href="#authz-users" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/users/</code></td>
+<td>列出所有帳號</td>
+<td><code>platform.manage_users</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_users_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/users/</code></td>
+<td>建立帳號；本機帳號的密碼由本人經啟用信設定，或用一次性密碼</td>
+<td><code>platform.manage_users</code></td>
+<td><code>specific_tool_only: create_account</code></td>
+<td><code>authz_admin_users_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/users/{username}/</code></td>
+<td>讀一個帳號，含它的 Flow、群組與密碼狀態</td>
+<td><code>platform.manage_users</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_users_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/authz/admin/users/{username}/</code></td>
+<td>修改帳號；不能送密碼，改密碼用救援</td>
+<td><code>platform.manage_users</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_users_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/admin/users/{username}/</code></td>
+<td>刪除帳號；不能刪自己，也不能刪某個 Flow 或群組唯一的 Manager</td>
+<td><code>platform.manage_users</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_users_destroy</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/users/{username}/activation/</code></td>
+<td>重寄啟用連結，舊連結失效</td>
+<td><code>platform.manage_users</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_users_activation_create</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/authz/admin/users/{username}/flow_roles/</code></td>
+<td>設定帳號在一個 Flow 的角色</td>
+<td><code>platform.manage_users</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_users_flow_roles_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/admin/users/{username}/flow_roles/</code></td>
+<td>拿掉帳號在一個 Flow 的角色</td>
+<td><code>platform.manage_users</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_users_flow_roles_destroy</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/users/{username}/mfa/reset/</code></td>
+<td>重設帳號的兩步驟登入，並登出它所有的工作階段</td>
+<td><code>platform.manage_users</code>；瀏覽器</td>
+<td><code>none: sign_in</code></td>
+<td><code>authz_admin_users_mfa_reset_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/users/{username}/rescue/</code></td>
+<td>救援時可以一併停用的個人 key</td>
+<td><code>platform.manage_users</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_users_rescue_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/users/{username}/rescue/</code></td>
+<td>救援：本機帳號的密碼換成一次性密碼</td>
+<td><code>platform.manage_users</code></td>
+<td><code>specific_tool_only: rescue_account</code></td>
+<td><code>authz_admin_users_rescue_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/users/{username}/unlock/</code></td>
+<td>解除帳號的登入鎖定</td>
+<td><code>platform.manage_users</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_users_unlock_create</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="authz-roles">平台角色<a class="headerlink" href="#authz-roles" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/flows_without_manager/</code></td>
+<td>沒有啟用中的個人 Manager 的 Flow</td>
+<td><code>platform.administer_all_flows</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_flows_without_manager_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/platform_roles/</code></td>
+<td>列出平台角色，以及角色能帶的所有能力</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_platform_roles_retrieve</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/platform_roles/</code></td>
+<td>建立平台角色</td>
+<td><code>platform.manage_api_keys</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_platform_roles_create</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/authz/admin/platform_roles/{slug}/</code></td>
+<td>修改平台角色；內建的不能改</td>
+<td><code>platform.manage_api_keys</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_platform_roles_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/admin/platform_roles/{slug}/</code></td>
+<td>刪除平台角色；內建的、或還有 key 帶著的不能刪</td>
+<td><code>platform.manage_api_keys</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_platform_roles_destroy</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="authz-providers">登入方式<a class="headerlink" href="#authz-providers" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/auth_providers/</code></td>
+<td>列出所有登入方式的設定；不含秘密</td>
+<td><code>platform.manage_auth_providers</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_auth_providers_list</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/auth_providers/</code></td>
+<td>建立 AD/LDAP 或 OIDC 登入方式</td>
+<td><code>platform.manage_auth_providers</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_auth_providers_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/auth_providers/{slug}/</code></td>
+<td>讀一個登入方式的設定；不含秘密</td>
+<td><code>platform.manage_auth_providers</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_auth_providers_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/authz/admin/auth_providers/{slug}/</code></td>
+<td>修改登入方式；只改送來的欄位</td>
+<td><code>platform.manage_auth_providers</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_auth_providers_update</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/authz/admin/auth_providers/{slug}/</code></td>
+<td>刪除登入方式</td>
+<td><code>platform.manage_auth_providers</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_auth_providers_destroy</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/auth_providers/discover/</code></td>
+<td>讀 OIDC 的 discovery 文件，取出五個端點；不存</td>
+<td><code>platform.manage_auth_providers</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_auth_providers_discover_create</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/authz/admin/auth_providers/reorder/</code></td>
+<td>排列登入頁上各登入方式的順序</td>
+<td><code>platform.manage_auth_providers</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_auth_providers_reorder_create</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="authz-security">Security 與稽核紀錄<a class="headerlink" href="#authz-security" title="Permanent link">&para;</a></h3>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/audit_log/</code></td>
+<td>讀稽核紀錄，新的在前、分頁</td>
+<td><code>platform.view_audit_log</code>；人</td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_audit_log_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/authz/admin/security/settings/</code></td>
+<td>讀 Security 的設定：型別、範圍、預設與值的來源</td>
+<td><code>platform.manage_security</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_security_settings_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/authz/admin/security/settings/</code></td>
+<td>修改 Security 的設定；有一個不對就整個拒絕</td>
+<td><code>platform.manage_security</code></td>
+<td><code>generic_tool</code></td>
+<td><code>authz_admin_security_settings_partial_update</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="mail"><code>/api/mail/</code><a class="headerlink" href="#mail" title="Permanent link">&para;</a></h2>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/mail/admin/smtp_relay/</code></td>
+<td>讀 SMTP relay 的設定</td>
+<td><code>platform.manage_smtp_relay</code></td>
+<td><code>generic_tool</code></td>
+<td><code>mail_admin_smtp_relay_retrieve</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/mail/admin/smtp_relay/</code></td>
+<td>修改 SMTP relay 的設定</td>
+<td><code>platform.manage_smtp_relay</code></td>
+<td><code>generic_tool</code></td>
+<td><code>mail_admin_smtp_relay_update</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/mail/admin/smtp_relay/test/</code></td>
+<td>經 SMTP relay 寄一封測試信</td>
+<td><code>platform.manage_smtp_relay</code></td>
+<td><code>generic_tool</code></td>
+<td><code>mail_admin_smtp_relay_test_create</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/mail/status/</code></td>
+<td>VF 能不能寄信</td>
+<td>不必登入</td>
+<td><code>generic_tool</code></td>
+<td><code>mail_status_retrieve</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="other">其他<a class="headerlink" href="#other" title="Permanent link">&para;</a></h2>
+<!-- catalog: endpoints -->
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路徑</th>
+<th>用途</th>
+<th>誰能呼叫</th>
+<th>agent</th>
+<th>operationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/agent_client/</code></td>
+<td>這套 VF 提供的 agent client：版本、支援的系列、各檔案的大小與 sha256</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>agent_client_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/agent_client/files/{name}</code></td>
+<td>下載 agent client 的一個檔案；檔名只能用清單給的</td>
+<td>登入的人</td>
+<td><code>none: file</code></td>
+<td><code>agent_client_files_retrieve</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/version/</code></td>
+<td>這套 VF 的版本：後端映像建置時的 tag</td>
+<td>登入的人</td>
+<td><code>generic_tool</code></td>
+<td><code>version_retrieve</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="internal">VF 內部用的端點<a class="headerlink" href="#internal" title="Permanent link">&para;</a></h2>
+<p>下面這幾組是 VF 自己的服務彼此呼叫用的，在 API 規格裡標成 <code>none</code>、原因 <code>machine</code>（見 <a href="../api/#agent-marks">AI agent 標記</a>）。它們要的憑證只有那些服務拿得到，形狀也可能隨版本改變而不另行通知。不要從你的程式呼叫。</p>
+<!-- catalog: internal-endpoints -->
+<table>
+<thead>
+<tr>
+<th>路徑前綴</th>
+<th>誰呼叫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/dispatcher/</code></td>
+<td>這組的 RUN 與 RERUN 是公開的，列在<a href="#dispatcher">上面</a>；其餘都是內部的。TI pod watcher 回報 TI 的執行與結束；VF 的常駐程式領取工作、回報結果與心跳：延遲重跑、週期觸發、webhook 的送出、自動重跑、觸發締結的 VF 上的下游；VF 自己推進 DAG 與 FI 的狀態</td>
+</tr>
+<tr>
+<td><code>/api/peer/</code></td>
+<td>締結的另一套 VF，用它持有的締結用 key：締結流程的每一步、遠端上游的關聯、讀 TI、叫醒下游</td>
+</tr>
+<tr>
+<td><code>/api/sandbox/redeem/</code></td>
+<td>kubectl sandbox，用網頁介面交給它的一次性票證</td>
+</tr>
+<tr>
+<td><code>/api/manager/admin/clusters/{slug}/sandbox_ticket/</code></td>
+<td>網頁介面，打開 kubectl sandbox 之前，向 VF 要一張一次性票證</td>
+</tr>
+</tbody>
+</table>
+<p><code>/api/</code> 以外的路徑也不是給程式呼叫的 API：<code>/healthz</code>、<code>/readyz</code> 是 Kubernetes 的探測，<code>/oidc/</code> 底下是 OIDC 登入的轉址，其餘是網頁介面與遷移工具用的頁面。它們不在 API 規格裡。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

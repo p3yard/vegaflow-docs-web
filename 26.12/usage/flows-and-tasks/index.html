@@ -1762,6 +1762,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 總則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端點目錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/task/" class="md-nav__link">
         
   
@@ -2170,7 +2226,7 @@
 <tbody>
 <tr>
 <td>建立 Flow、匯入 Flow</td>
-<td>任何登入的人</td>
+<td>不需要角色；經 API 時只限人，機器 key 不行</td>
 </tr>
 <tr>
 <td>打開 Flow 頁、匯出</td>
@@ -2530,7 +2586,7 @@
 <li>不包含：等待刪除的 Task、webhook、成員與角色、執行紀錄。檔案裡有最近一次 FI 的摘要，匯入時不使用。</li>
 </ul>
 <h3 id="import">匯入<a class="headerlink" href="#import" title="Permanent link">&para;</a></h3>
-<p>在 Flow 列表的選單按匯入鈕，打開 <code>Import a Flow</code>。任何登入的人都可以匯入。</p>
+<p>在 Flow 列表的選單按匯入鈕，打開 <code>Import a Flow</code>。不需要任何角色就能匯入；經 API 匯入只限人，機器 key 不行（見<a href="../../reference/endpoints/#ui-cards">端點目錄</a>）。</p>
 <ol>
 <li><code>Upload File:</code> 選 <code>.json</code> 檔，或直接在 <code>File Preview:</code> 貼上、修改。JSON 有錯時 <code>import</code> 不能按。</li>
 <li>檔案裡有週期觸發時，可以勾選 <code>Include the N periodic run(s) in this file (imported disabled)</code>。</li>

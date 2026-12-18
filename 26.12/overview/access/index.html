@@ -1734,6 +1734,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 總則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端點目錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/task/" class="md-nav__link">
         
   
@@ -2311,7 +2367,7 @@
 <li>群組由 VF 自己管理，不從 AD 或 Google 同步；群組不能包含群組；成員只能是人。</li>
 <li>群組用來<strong>授予 Flow 角色</strong>，也可以被授權 namespace（見<a href="#namespace-bindings">派工的 namespace</a>）；不授予平台角色。</li>
 <li>每個群組至少有一位群組 Manager，負責管理成員；一般成員不能修改群組。</li>
-<li>群組清單與成員所有登入的人都看得到。</li>
+<li>群組清單與成員，所有人都看得到（瀏覽器或個人 key；機器 key 不行）。</li>
 <li>群組在某個 Flow 上的角色，屬於那個 Flow 的權限設定：看得到那個 Flow 的人（Viewer 以上）就看得到。</li>
 <li>群組頁上「這個群組在哪些 Flow 有角色」的總表，只有群組成員，以及持有「管理使用者群組」（<code>platform.manage_user_groups</code>）能力的人看得到。</li>
 <li>誰能建立群組，由管理者決定：預設只有持有「管理使用者群組」能力的人，也可以開放給所有人。</li>

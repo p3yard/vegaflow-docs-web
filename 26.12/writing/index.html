@@ -1556,6 +1556,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 總則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端點目錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../reference/task/" class="md-nav__link">
         
   
@@ -1891,6 +1947,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#catalogs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 參考章的清單
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2024,6 +2091,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#catalogs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 參考章的清單
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2131,6 +2209,15 @@
 <li><strong>安全修正寫到管理者知道要做什麼</strong>：影響範圍、要檢查什麼、要更換什麼；不寫利用的方法。</li>
 <li><strong>升級注意只寫從前一版升上來的路徑</strong>，含備份與回滾；回滾會失去什麼要先講。驗收時已經有環境部署了這一版的候選版本時，也寫從那個候選版本升上來的路徑，標明哪些步驟只適用於哪個起點。完整的指令在 <code>k8s/README.md</code>，這裡寫每一步做什麼、為什麼，步驟編號和它相同。</li>
 <li><strong>什麼時候寫</strong>：出版時和程式的升級步驟一起起草、一起審，在打候選版本的 tag 之前定稿；之後每個候選版本一起更新。</li>
+</ul>
+<h2 id="catalogs">10. 參考章的清單<a class="headerlink" href="#catalogs" title="Permanent link">&para;</a></h2>
+<p>〈參考〉裡列出程式定義的東西的表（例如<a href="../reference/endpoints/">端點目錄</a>），由工具和程式比對，不靠人記得同步：</p>
+<ul>
+<li>表的前一行放標記 <code>&lt;!-- catalog: &lt;名稱&gt; --&gt;</code>。標記是 HTML 註解，網站上看不到，跟著表移動。</li>
+<li><code>docs/tools/reference_facts.py</code> 從程式取出事實，寫成一個 JSON 檔；要用後端的環境執行（Django 與 drf-spectacular），不讀資料庫。<code>--repo</code> 指向要讀的那份程式，例如版本分支的 checkout。</li>
+<li><code>docs/tools/reference_catalog_checker.py</code> 拿這個檔和頁面上有標記的表比對，兩個方向都查：程式有而表沒有、表有而程式已經沒有。只按群組列的清單（例如<a href="../reference/endpoints/#internal">VF 內部用的端點</a>）不逐條比對，查的是程式裡的每一項都落在某一組底下、每一組底下也都還有東西。只要文件的環境。</li>
+<li>改了這些表、送審之前，以及每次發布之前，都跑一次。挑進版本分支之前，用版本分支的程式另外產生一份事實檔再跑；對不上的列不挑。</li>
+<li>每份清單用哪幾欄、怎麼比對，寫在檢查工具開頭的說明裡。新增一份清單，要同時改檢查工具與它的測試。</li>
 </ul>
 
 
