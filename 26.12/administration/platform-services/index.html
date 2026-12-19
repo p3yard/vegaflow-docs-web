@@ -2034,6 +2034,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定鍵總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指令總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2812,6 +2868,7 @@
 <h3 id="settings-list">設定一覽<a class="headerlink" href="#settings-list" title="Permanent link">&para;</a></h3>
 <p>共 44 個，依服務分組。時間單位照表上寫的；範圍是可以存的最小值到最大值。</p>
 <h4 id="settings-db-cleaner">db-cleaner<a class="headerlink" href="#settings-db-cleaner" title="Permanent link">&para;</a></h4>
+<!-- catalog: settings dashboard -->
 <table>
 <thead>
 <tr>
@@ -2897,6 +2954,7 @@
 </table>
 <p>這個服務另外會刪兩種沒有設定的紀錄，對話框列在 Also deletes, with no setting：超過 Security 頁設定期限的稽核紀錄，以及已過期的登入 session。</p>
 <h4 id="settings-fiss-folder-cleaner">fiss-folder-cleaner<a class="headerlink" href="#settings-fiss-folder-cleaner" title="Permanent link">&para;</a></h4>
+<!-- catalog: settings dashboard -->
 <table>
 <thead>
 <tr>
@@ -2933,6 +2991,7 @@
 </table>
 <p>時間預算的「十分之九」用的是<strong>量到的</strong>執行間隔中位數，比宣告的短也照用：手動多跑幾次，接下來幾次的預算會變小，直到排程的執行在最近 5 次中佔多數。預算變小只會讓一次少刪一些，剩下的下次繼續。</p>
 <h4 id="settings-checkers">兩個 TI 檢查程式<a class="headerlink" href="#settings-checkers" title="Permanent link">&para;</a></h4>
+<!-- catalog: settings dashboard -->
 <table>
 <thead>
 <tr>
@@ -2961,7 +3020,8 @@
 </tbody>
 </table>
 <h4 id="settings-webhooks">兩個 webhook<a class="headerlink" href="#settings-webhooks" title="Permanent link">&para;</a></h4>
-<p><code>task-webhook-trigger</code> 的 7 個設定如下；<code>flow-webhook-trigger</code> 有同樣 7 個，鍵的前綴是 <code>flow_webhook_trigger.</code>，只有 <code>timeout_default</code> 預設 2 秒。</p>
+<p><code>task-webhook-trigger</code> 與 <code>flow-webhook-trigger</code> 各有同樣 7 個設定，鍵的前綴不同，各自設定；只有 <code>timeout_default</code> 的預設不同。</p>
+<!-- catalog: settings dashboard -->
 <table>
 <thead>
 <tr>
@@ -2974,21 +3034,21 @@
 </thead>
 <tbody>
 <tr>
-<td><code>task_webhook_trigger.workers</code></td>
+<td><code>task_webhook_trigger.workers</code>、<code>flow_webhook_trigger.workers</code></td>
 <td>Requests in flight</td>
 <td>16</td>
 <td>1～128</td>
 <td>每個副本同時送出的請求數，所有目標合計</td>
 </tr>
 <tr>
-<td><code>task_webhook_trigger.per_host</code></td>
+<td><code>task_webhook_trigger.per_host</code>、<code>flow_webhook_trigger.per_host</code></td>
 <td>Requests in flight per target host</td>
 <td>4</td>
 <td>1～64</td>
 <td>對同一台主機同時送出的上限，慢的目標只佔自己那一份</td>
 </tr>
 <tr>
-<td><code>task_webhook_trigger.backlog</code></td>
+<td><code>task_webhook_trigger.backlog</code>、<code>flow_webhook_trigger.backlog</code></td>
 <td>Backlog</td>
 <td>256</td>
 <td>1～10000</td>
@@ -3002,21 +3062,28 @@
 <td>webhook 沒有自己設 <code>request_template.timeout</code> 時等多久</td>
 </tr>
 <tr>
-<td><code>task_webhook_trigger.timeout_max</code></td>
+<td><code>flow_webhook_trigger.timeout_default</code></td>
+<td>Timeout, when the hook sets none</td>
+<td>2 秒</td>
+<td>1～60</td>
+<td>同上，Flow 的 webhook</td>
+</tr>
+<tr>
+<td><code>task_webhook_trigger.timeout_max</code>、<code>flow_webhook_trigger.timeout_max</code></td>
 <td>Timeout, upper bound</td>
 <td>30 秒</td>
 <td>1～60</td>
 <td>webhook 自己設的逾時超過這個值就降到這個值</td>
 </tr>
 <tr>
-<td><code>task_webhook_trigger.lag_warn_seconds</code></td>
+<td><code>task_webhook_trigger.lag_warn_seconds</code>、<code>flow_webhook_trigger.lag_warn_seconds</code></td>
 <td>Behind after</td>
 <td>300 秒</td>
 <td>30～86400</td>
 <td>最舊一筆未處理事件等超過這麼久，顯示 Behind</td>
 </tr>
 <tr>
-<td><code>task_webhook_trigger.lag_critical_seconds</code></td>
+<td><code>task_webhook_trigger.lag_critical_seconds</code>、<code>flow_webhook_trigger.lag_critical_seconds</code></td>
 <td>Far behind after</td>
 <td>3600 秒</td>
 <td>60～604800</td>
@@ -3025,6 +3092,7 @@
 </tbody>
 </table>
 <h4 id="settings-auto-rerun">auto-rerun<a class="headerlink" href="#settings-auto-rerun" title="Permanent link">&para;</a></h4>
+<!-- catalog: settings dashboard -->
 <table>
 <thead>
 <tr>
@@ -3050,6 +3118,7 @@
 </tbody>
 </table>
 <h4 id="settings-peer-child-task-trigger">peer-child-task-trigger<a class="headerlink" href="#settings-peer-child-task-trigger" title="Permanent link">&para;</a></h4>
+<!-- catalog: settings dashboard -->
 <table>
 <thead>
 <tr>
@@ -3100,7 +3169,8 @@
 </table>
 <p>錯過的通知怎麼查、怎麼補，見<a href="../peers/">締結</a>。</p>
 <h4 id="settings-fallback-producers">兩個事件補送<a class="headerlink" href="#settings-fallback-producers" title="Permanent link">&para;</a></h4>
-<p><code>ti-status-event-queue-fallback-producer</code> 的兩個設定如下；FI 那一個同名，前綴是 <code>fi_status_event_queue_fallback_producer.</code>。</p>
+<p><code>ti-status-event-queue-fallback-producer</code> 與 <code>fi-status-event-queue-fallback-producer</code> 各有同樣兩個設定，鍵的前綴不同，各自設定。</p>
+<!-- catalog: settings dashboard -->
 <table>
 <thead>
 <tr>
@@ -3113,14 +3183,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>ti_status_event_queue_fallback_producer.unsent_warn_seconds</code></td>
+<td><code>ti_status_event_queue_fallback_producer.unsent_warn_seconds</code>、<code>fi_status_event_queue_fallback_producer.unsent_warn_seconds</code></td>
 <td>Behind after</td>
 <td>300 秒</td>
 <td>30～86400</td>
 <td>最舊一筆還沒送進 Kafka 的事件等超過這麼久，顯示 Behind</td>
 </tr>
 <tr>
-<td><code>ti_status_event_queue_fallback_producer.unsent_critical_seconds</code></td>
+<td><code>ti_status_event_queue_fallback_producer.unsent_critical_seconds</code>、<code>fi_status_event_queue_fallback_producer.unsent_critical_seconds</code></td>
 <td>Far behind after</td>
 <td>3600 秒</td>
 <td>60～604800</td>
@@ -3129,6 +3199,7 @@
 </tbody>
 </table>
 <h4 id="settings-mail-sender">mail-sender<a class="headerlink" href="#settings-mail-sender" title="Permanent link">&para;</a></h4>
+<!-- catalog: settings dashboard -->
 <table>
 <thead>
 <tr>

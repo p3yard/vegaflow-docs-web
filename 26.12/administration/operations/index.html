@@ -1829,6 +1829,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定鍵總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指令總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2116,95 +2172,53 @@
 <p>維運指令都是 manager 映像裡的 <code>manage.py</code> 子指令，在 manager 的 Pod 裡執行：</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/vegaflow-manager<span class="w"> </span>-c<span class="w"> </span>manager<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>&lt;指令&gt;<span class="w"> </span><span class="o">[</span>選項<span class="o">]</span>
 </code></pre></div>
+<p>每個指令做什麼、由什麼啟動、它的每一個選項，見<a href="../../reference/cli/">指令總表</a>。常見的情況用哪個：</p>
 <table>
 <thead>
 <tr>
+<th>情況</th>
 <th>指令</th>
-<th>用途</th>
-<th>選項</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>run_platform_admin_bootstrapper</code></td>
-<td>管理者自己也進不去時的救援。<strong>它會讓指定的帳號成為 <code>platform-admin</code></strong>，見<a href="../accounts/">帳號</a></td>
-<td><code>--username</code>、<code>--email</code>、<code>--password</code>、<code>--unlock</code>、<code>--enable</code>、<code>--reset-mfa</code>、<code>--force-password</code></td>
+<td>所有管理者都進不去</td>
+<td><code>run_platform_admin_bootstrapper</code> 救援。<strong>它會讓指定的帳號成為 <code>platform-admin</code></strong>，見<a href="../accounts/">帳號</a></td>
 </tr>
 <tr>
-<td><code>run_cluster_manager</code></td>
-<td>不經畫面管理叢集，見<a href="../clusters/">叢集</a></td>
-<td>見該頁</td>
+<td>畫面不能用時管理叢集、締結</td>
+<td><code>run_cluster_manager</code>（見<a href="../clusters/#cli">叢集</a>）、<code>run_peer_vf_manager</code>（見<a href="../peers/#cli">締結</a>）</td>
 </tr>
 <tr>
-<td><code>run_peer_vf_manager</code></td>
-<td>不經畫面管理締結，見<a href="../peers/#cli">締結</a></td>
-<td>見該頁</td>
+<td>常駐程式停了，要手動推一輪</td>
+<td><a href="../../reference/cli/#options-daemons">有 <code>--once</code> 的程式</a>加 <code>--once</code>；其他的重啟它的 Deployment</td>
 </tr>
 <tr>
-<td><code>run_db_cleaner</code></td>
-<td>依保留期限刪除紀錄</td>
-<td><code>--days</code>、<code>--min-days</code>、<code>--min-count</code>：只對這一次覆寫三個 FI 保留設定；<code>--batch-size</code>：每個交易刪幾個 FI，預設 1000；<code>--dry-run</code>：只報告會刪什麼，不刪、不寫執行紀錄</td>
+<td>想先知道資料庫清理會刪什麼</td>
+<td><code>run_db_cleaner --dry-run</code></td>
 </tr>
 <tr>
-<td><code>run_fiss_folder_cleaner</code></td>
-<td>刪除佇列中的共享儲存資料夾</td>
-<td><code>--dry-run</code>：只報告積壓；<code>--budget-minutes</code>：只對這一次覆寫時間預算。<strong>真的要刪時用它的 CronJob 跑</strong>，見下面</td>
+<td>想看共享儲存清理的積壓</td>
+<td><code>run_fiss_folder_cleaner --dry-run</code>：只算數量與最舊的時間，不碰檔案。想看是哪些資料夾，用 <code>run_orphaned_fiss_folder_finder</code>，不加 <code>--queue</code>：列出的行中標 <code>(already queued)</code> 的就是積壓中的；建立不到 2 天的不列</td>
 </tr>
 <tr>
-<td><code>run_orphaned_fiss_folder_finder</code></td>
-<td>列出 FI 已經不存在的共享儲存資料夾</td>
-<td><code>--queue</code>：把列出的排進刪除佇列；<code>--older-than-days</code>：只看這麼多天以前的，最少也是預設的 2 天</td>
+<td>不等排程，立刻檢查一次</td>
+<td><code>run_ti_job_err_checker</code>、<code>run_ti_issue_timeout_checker</code>、<code>run_cluster_drift_checker --slug &lt;Cluster ID&gt;</code>、<code>run_remote_task_parent_mapping_reconciler</code>；或從 CronJob <a href="#run-now">手動執行</a></td>
 </tr>
 <tr>
-<td><code>run_ti_job_err_checker</code></td>
-<td>立刻檢查一次 Job 異常的 TI</td>
-<td><code>--dry-run</code>：只說會改什麼；<code>--cluster &lt;slug&gt; --namespace &lt;namespace&gt;</code>：只檢查一座叢集的一個 namespace（兩個要一起給）</td>
+<td>共享儲存裡有不屬於任何 FI 的資料夾</td>
+<td><code>run_orphaned_fiss_folder_finder</code>，見下面</td>
 </tr>
 <tr>
-<td><code>run_ti_issue_timeout_checker</code></td>
-<td>立刻檢查一次在 <code>PENDING_TO_ISSUE</code> 等太久的 TI</td>
-<td><code>--dry-run</code></td>
-</tr>
-<tr>
-<td><code>run_cluster_drift_checker</code></td>
-<td>檢查叢集上的物件和預期是否一致</td>
-<td><code>--slug &lt;slug&gt;</code>：不論是否到期，立刻檢查這座叢集；可以重複</td>
-</tr>
-<tr>
-<td><code>run_remote_task_parent_mapping_reconciler</code></td>
-<td>和締結的 VF 核對遠端上游的關係</td>
-<td><code>--peer &lt;VF ID&gt;</code>：只核對這一套；可以重複</td>
-</tr>
-<tr>
-<td><code>run_account_disabler</code>、<code>run_password_expiry_notifier</code></td>
-<td>立刻跑一次帳號停用、密碼到期通知</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>run_periodic_task_trigger</code>、<code>run_delayed_rerun</code>、<code>run_mail_sender</code>、<code>run_ti_status_event_queue_fallback_producer</code>、<code>run_fi_status_event_queue_fallback_producer</code>、<code>run_ti_status_event_queue_consumer_lag_monitor</code>、<code>run_fi_status_event_queue_consumer_lag_monitor</code></td>
-<td>常駐程式本身</td>
-<td><code>--once</code>：只跑一輪就結束，常駐程式停了、要手動推一輪時用</td>
-</tr>
-<tr>
-<td><code>run_legacy_payload_word_auditor</code></td>
-<td>找出還在用改名前的輸入資料字樣（例如 <code>DOCKERFLOW_INFO</code>）的 Task。唯讀</td>
-<td><code>--verbose-list</code>：列出每個 Task，不只數量</td>
-</tr>
-<tr>
-<td><code>run_status_name_reference_auditor</code></td>
-<td>找出存了不存在的狀態名稱的 Task 與 webhook。唯讀</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>run_output_payload_path_auditor</code></td>
-<td>找出 <code>output_payload_fullpaths</code> 指向共享儲存以外的 Task</td>
-<td><code>--mount</code>：共享儲存在 Task 容器裡的路徑，預設 <code>/file_exchange_space/</code></td>
+<td>升級前後，找出還在用舊寫法的 Task</td>
+<td><code>run_legacy_payload_word_auditor</code>、<code>run_status_name_reference_auditor</code>、<code>run_output_payload_path_auditor</code>，都只回報、不改</td>
 </tr>
 </tbody>
 </table>
 <p><strong>共享儲存的資料夾要由它的 CronJob 刪</strong>：清理程式要以每個資料夾擁有者的身分刪檔，所以它的 CronJob 以 root 啟動、只保留切換使用者的能力；manager 的 Pod 沒有這些權限。要立刻刪一輪，從 CronJob 建一個 Job（見<a href="#run-now">手動執行定期工作</a>）。OpenShift 上的權限設定見 <a href="../../installation/openshift/#fiss-folder-cleaner">OpenShift</a>。</p>
 <p><strong><code>run_orphaned_fiss_folder_finder --queue</code> 之前一定要先看清單</strong>：它認定「這個資料庫裡沒有這個 FI」的資料夾就是孤兒。另一套 VF 也用同一個共享儲存目錄時，對方所有的資料夾在這裡都是孤兒，排進佇列就會被刪掉。所以這是一個由人執行的指令，不是清理程式自動做的事。</p>
 <h2 id="cronjobs">定期工作的時刻<a class="headerlink" href="#cronjobs" title="Permanent link">&para;</a></h2>
+<!-- catalog: cronjobs -->
 <table>
 <thead>
 <tr>

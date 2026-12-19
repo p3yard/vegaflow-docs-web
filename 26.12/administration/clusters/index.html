@@ -2239,6 +2239,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定鍵總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指令總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3931,6 +3987,7 @@ kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> <
 <p><strong>一部分</strong>叢集操作也能在 manager 的 Pod 裡用指令完成，例如畫面暫時不能用的時候：</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/vegaflow-manager<span class="w"> </span>-c<span class="w"> </span>manager<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>run_cluster_manager<span class="w"> </span>&lt;動作&gt;<span class="w"> </span><span class="o">[</span>選項<span class="o">]</span>
 </code></pre></div>
+<!-- catalog: command-actions run_cluster_manager -->
 <table>
 <thead>
 <tr>
@@ -3990,6 +4047,7 @@ kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> <
 </tbody>
 </table>
 <ul>
+<li>每個選項的意思見<a href="../../reference/cli/#options-cluster-manager">指令總表</a>。</li>
 <li>秘密用 <code>--token-file</code>、<code>--api-key-file</code>、<code>--registry-credentials-file</code> 從檔案讀，避免留在 shell 歷史與 <code>ps</code> 裡。</li>
 <li>只有 <code>rotate-api-key</code> 會印出 key。</li>
 <li><code>--namespace</code> 可重複：<code>preflight</code> 用它決定檢查哪些 namespace；<code>add-namespace</code>、<code>remove-namespace</code> 用它指定要加或拿掉的；<code>bundle</code> 用它核對叢集存的清單。</li>

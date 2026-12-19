@@ -1,0 +1,3269 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../templates/">
+      
+      
+        <link rel="next" href="../cli/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>設定鍵總表 - VegaFlow 文件</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#settings" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../.." title="VegaFlow 文件" class="md-header__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VegaFlow 文件
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              設定鍵總表
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換為深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換為淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="VegaFlow 文件" class="md-nav__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VegaFlow 文件
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概觀
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物件與關係
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生命週期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一次執行怎麼走
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架構與元件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    權限模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安裝
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    先決條件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝步驟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/openshift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    升級與回滾
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/version/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/flows-and-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 與 Task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/run-and-rerun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執行與重跑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    看執行結果
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/periodic-and-webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    週期執行與 webhook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/members/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 的成員
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自己的帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用 API 做畫面上的事
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/agent-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    讓 AI agent 操作 VF（agent client）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常見問題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    管理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    叢集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/security-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安全設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/sign-in-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    登入方式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/roles-groups-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    角色、群組與 key
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    稽核紀錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/platform-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平台服務
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    寄信
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/peers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    締結
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常維運
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    參考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 總則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端點目錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../task/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task 設定規格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定鍵總表
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定鍵總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定在哪裡
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        環境變數
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="環境變數">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        執行環境與必要的值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        網址、cookie 與 proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        資料庫
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-valkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        限流用的 Valkey
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-kafka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        狀態變化事件用的 Kafka
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-fiss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享儲存
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kubernetes 與 TI pod watcher
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 與背景服務
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-sandbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kubectl 沙盒
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#platform-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        平台設定
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retired" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已退役的變數
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="已退役的變數">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#renamed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        更早改名、程式已不認得的變數
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指令總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用詞表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    撰寫規則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設定在哪裡
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        環境變數
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="環境變數">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        執行環境與必要的值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        網址、cookie 與 proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        資料庫
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-valkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        限流用的 Valkey
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-kafka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        狀態變化事件用的 Kafka
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-fiss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享儲存
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-kubernetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kubernetes 與 TI pod watcher
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 與背景服務
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-sandbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kubectl 沙盒
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#platform-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        平台設定
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retired" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已退役的變數
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="已退役的變數">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#renamed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        更早改名、程式已不認得的變數
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="settings">設定鍵總表<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h1>
+<p>VF 讀的每一個設定：部署時給的環境變數，以及在管理畫面改、存在資料庫裡的平台設定。這一頁是查表用的；要怎麼選、為什麼這樣設計，見每一列連到的說明。</p>
+<p>這一頁的每張表，每一版發布前都由工具和程式比對：程式讀的環境變數、隨附 ConfigMap 與 Secret 有哪些鍵、平台設定的鍵與預設，多一個或少一個都會被找出來；改名表裡的舊名必須是程式已不認得的，新名必須是認得的。「說明」是人寫的，工具不比對。</p>
+<h2 id="where">設定在哪裡<a class="headerlink" href="#where" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>在哪裡</th>
+<th>什麼時候生效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#environment">環境變數</a></td>
+<td>大部分在 ConfigMap <code>vegaflow-config</code> 與 Secret <code>vegaflow-secrets</code>，以 <code>envFrom</code> 給每個程式；少數由程式自己的 manifest 設，或由叢集的 bundle 寫給 TI pod watcher</td>
+<td>程式啟動時讀一次，改了要重啟讀它的程式（見<a href="../../installation/configuration/#where">設定在哪裡生效</a>）</td>
+</tr>
+<tr>
+<td><a href="#platform-settings">平台設定</a></td>
+<td>Platform Services Dashboard 與 Security 頁，存在資料庫</td>
+<td>存檔後不必重啟</td>
+</tr>
+<tr>
+<td>部署後在畫面設定的</td>
+<td>寄信的郵件伺服器、登入方式、VF ID、叢集、締結</td>
+<td>存檔即生效。之後要改只能在畫面上改；少數有部署時的種子值（例如<a href="#environment-sign-in">第一次的登入方式</a>），之後改它們沒有作用</td>
+</tr>
+</tbody>
+</table>
+<h2 id="environment">環境變數<a class="headerlink" href="#environment" title="Permanent link">&para;</a></h2>
+<p>「在哪裡設」：</p>
+<ul>
+<li><strong>ConfigMap</strong>、<strong>Secret</strong>：隨附的 <code>vegaflow-config</code>、<code>vegaflow-secrets</code> 有這個鍵。要改，改你的部署設定裡的值。</li>
+<li><strong>manifest</strong>：隨附設定在某個程式的 manifest 裡直接設，或從 Secret 引用，通常不必改。</li>
+<li><strong>bundle</strong>：TI pod watcher 用的值，由<a href="../../administration/clusters/">叢集的 bundle</a> 寫進目標叢集，不在 VF 這邊設；直接設，或放在 bundle 的 Secret 裡給它。</li>
+<li><strong>—</strong>：隨附設定沒有這個鍵，不設就用預設。要改時加進 ConfigMap，除非那一列另有說明（例如路徑要和掛載點或存活探測一起改）。</li>
+</ul>
+<p>「預設」是沒設或設成空字串時用的值。<strong>必要</strong>：<code>VEGAFLOW_ENV=production</code> 時缺了這個值，容器拒絕啟動，並一次列出所有缺的（見<a href="../../installation/configuration/#required">一定要設的值</a>）；括號裡是哪種程式需要它。</p>
+<h3 id="environment-core">執行環境與必要的值<a class="headerlink" href="#environment-core" title="Permanent link">&para;</a></h3>
+<!-- catalog: environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>在哪裡設</th>
+<th>預設</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_ENV</code></td>
+<td>ConfigMap、bundle</td>
+<td><code>production</code></td>
+<td><code>production</code> 或 <code>development</code>。<code>production</code> 時檢查必要的值，並且不能開除錯模式、<code>VEGAFLOW_COOKIE_SECURE</code> 必須是 true</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_ROLE</code></td>
+<td>bundle</td>
+<td><code>manager</code></td>
+<td>這個程式是哪一種：<code>manager</code>（API、定期工作與所有 <code>manage.py</code> 指令）或 <code>ti-pod-watcher</code>。只決定要檢查哪些必要的值；隨附設定不設，所以都是 <code>manager</code></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_DEBUG</code></td>
+<td>—</td>
+<td><code>production</code> 時 false，否則 true</td>
+<td>Django 的除錯模式。<code>production</code> 時打開，容器拒絕啟動</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SECRET_KEY</code></td>
+<td>Secret</td>
+<td>必要（manager）</td>
+<td>簽 session 與連結，見<a href="../../installation/configuration/#secrets">秘密</a></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_CREDENTIAL_KEY</code></td>
+<td>Secret</td>
+<td>必要（manager）</td>
+<td>加密 VF 保管的憑證。遺失等於這些憑證全部遺失，見<a href="../../installation/configuration/#secrets">秘密</a></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SYSTEM_TOKEN</code></td>
+<td>Secret、bundle</td>
+<td>必要（所有程式）</td>
+<td>VF 自己的元件互相呼叫用的憑證。TI pod watcher 的值由 bundle 給，是那座叢集的 key，不是 VF 這邊的值</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_API_BASE_URL</code></td>
+<td>ConfigMap、bundle</td>
+<td>必要（所有程式）</td>
+<td>manager 在叢集內的 Service 網址，給 VF 呼叫自己用；它的主機名自動加進 <code>VEGAFLOW_ALLOWED_HOSTS</code>。TI pod watcher 的值是登錄叢集時填的 VF API Base URL</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SELF_CALL_TIMEOUT</code></td>
+<td>ConfigMap</td>
+<td>30</td>
+<td>秒。VF 呼叫自己的 API 時等多久</td>
+</tr>
+</tbody>
+</table>
+<h3 id="environment-web">網址、cookie 與 proxy<a class="headerlink" href="#environment-web" title="Permanent link">&para;</a></h3>
+<!-- catalog: environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>在哪裡設</th>
+<th>預設</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_ALLOWED_HOSTS</code></td>
+<td>ConfigMap</td>
+<td>必要（manager）</td>
+<td>API 的主機名，逗號分隔。Pod 自己的 IP 與 <code>VEGAFLOW_API_BASE_URL</code> 的主機名會自動加入，對外的主機名要自己寫，見<a href="../../installation/configuration/#hostnames">主機名一起改</a></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_FRONTEND_ORIGINS</code></td>
+<td>ConfigMap</td>
+<td>必要（manager）</td>
+<td>網頁介面的網址，逗號分隔，作為跨來源請求的信任來源。kubectl 沙盒也用它</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_LOGIN_REDIRECT_URL</code></td>
+<td>ConfigMap</td>
+<td><code>/</code></td>
+<td>登入後回到的網址，寫網頁介面的完整網址</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_LOGOUT_REDIRECT_URL</code></td>
+<td>ConfigMap</td>
+<td><code>/</code></td>
+<td>登出後回到的網址，寫網頁介面的完整網址</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SANDBOX_URL</code></td>
+<td>ConfigMap</td>
+<td>空</td>
+<td>瀏覽器開 kubectl 沙盒用的 <code>wss://</code> 網址。空：不提供沙盒，登錄叢集只能用 Manual</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_COOKIE_SAMESITE</code></td>
+<td>ConfigMap</td>
+<td><code>None</code></td>
+<td>session cookie 的 SameSite。本機用純 HTTP 開發時改成 <code>Lax</code></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_COOKIE_SECURE</code></td>
+<td>ConfigMap</td>
+<td>true</td>
+<td>cookie 只在 HTTPS 送出。<code>production</code> 時必須是 true</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_BEHIND_TLS_PROXY</code></td>
+<td>ConfigMap</td>
+<td>true</td>
+<td>TLS 在前面的 proxy 結束：相信 <code>X-Forwarded-Proto</code>。關掉時 VF 產生 <code>http://</code> 的網址，單一登入的回呼網址會對不上</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_CLIENT_IP_HEADER</code></td>
+<td>—</td>
+<td>空</td>
+<td>稽核紀錄推算使用者真正的 IP 時讀哪個標頭，見<a href="../../installation/configuration/#common">其他常用的部署設定</a></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_TRUSTED_PROXY_COUNT</code></td>
+<td>—</td>
+<td>0</td>
+<td>和上一列一起用：取那個標頭從右邊數來第幾個位址</td>
+</tr>
+<tr>
+<td><code>POD_IP</code></td>
+<td>manifest</td>
+<td>空</td>
+<td>manager 的 Pod 自己的 IP，自動加進允許的主機名，讓 kubelet 的探測通過</td>
+</tr>
+</tbody>
+</table>
+<h3 id="environment-sign-in">登入<a class="headerlink" href="#environment-sign-in" title="Permanent link">&para;</a></h3>
+<!-- catalog: environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>在哪裡設</th>
+<th>預設</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_OIDC_ALLOWED_DOMAINS</code></td>
+<td>ConfigMap</td>
+<td>開發者的網域</td>
+<td>第一次建立資料庫結構時，預設的 Google 登入方式允許的 email 網域。<strong>一定要改</strong>，見<a href="../../installation/configuration/#first-login-provider">預設的 Google 登入方式</a></td>
+</tr>
+<tr>
+<td><code>OIDC_RP_CLIENT_ID</code></td>
+<td>ConfigMap</td>
+<td>空</td>
+<td>同上，那個登入方式的 client ID。之後改沒有作用，要在管理畫面改</td>
+</tr>
+<tr>
+<td><code>OIDC_RP_CLIENT_SECRET</code></td>
+<td>Secret</td>
+<td>空</td>
+<td>同上，client secret</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_OIDC_TIMEOUT_SECONDS</code></td>
+<td>—</td>
+<td>10</td>
+<td>秒。單一登入時，VF 呼叫身分提供者等多久</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_PLATFORM_ADMIN_BOOTSTRAPPER_USERNAME</code></td>
+<td>ConfigMap</td>
+<td><code>admin</code></td>
+<td>第一位管理者的帳號名稱。只有 <code>run_platform_admin_bootstrapper</code> 讀，見<a href="../../administration/accounts/">帳號</a></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_PLATFORM_ADMIN_BOOTSTRAPPER_EMAIL</code></td>
+<td>ConfigMap</td>
+<td>空</td>
+<td>第一位管理者的 email</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_PLATFORM_ADMIN_BOOTSTRAPPER_PASSWORD</code></td>
+<td>Secret</td>
+<td>空</td>
+<td>第一位管理者的密碼，只在建立帳號、或帳號沒有可用的密碼時使用；第一次登入時必須改</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_AUDIT_ACTOR</code></td>
+<td>manifest</td>
+<td>空</td>
+<td>部署用的 bootstrapper Job 設為 <code>deployment_job</code>，稽核紀錄把它做的事記為部署 Job；在 Pod 裡手動執行的記為 shell</td>
+</tr>
+</tbody>
+</table>
+<h3 id="environment-database">資料庫<a class="headerlink" href="#environment-database" title="Permanent link">&para;</a></h3>
+<!-- catalog: environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>在哪裡設</th>
+<th>預設</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_DB_HOST</code></td>
+<td>ConfigMap</td>
+<td>必要（manager）</td>
+<td>資料庫的位址。用隨附的資料庫時是它的 Service <code>vegaflow-db</code></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_DB_PORT</code></td>
+<td>ConfigMap</td>
+<td>5432</td>
+<td>資料庫的 port</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_DB_NAME</code></td>
+<td>ConfigMap</td>
+<td><code>vegaflow</code></td>
+<td>資料庫名稱。要改時，隨附資料庫的健康檢查也要一起改</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_DB_USER</code></td>
+<td>ConfigMap</td>
+<td><code>vegaflow</code></td>
+<td>資料庫使用者，同上</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_DB_PASSWORD</code></td>
+<td>Secret</td>
+<td>必要（manager）</td>
+<td>資料庫密碼。資料庫初始化之後不能換</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_DB_CONN_MAX_AGE</code></td>
+<td>ConfigMap</td>
+<td>0</td>
+<td>秒，一條資料庫連線用多久。0：每個請求結束就關閉</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_DB_ENGINE</code></td>
+<td>—</td>
+<td><code>django.db.backends.postgresql</code></td>
+<td>Django 的資料庫後端</td>
+</tr>
+</tbody>
+</table>
+<h3 id="environment-valkey">限流用的 Valkey<a class="headerlink" href="#environment-valkey" title="Permanent link">&para;</a></h3>
+<!-- catalog: environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>在哪裡設</th>
+<th>預設</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_VALKEY_HOST</code></td>
+<td>ConfigMap</td>
+<td><code>vegaflow-valkey</code></td>
+<td>Valkey 的位址</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_VALKEY_PORT</code></td>
+<td>ConfigMap</td>
+<td>6379</td>
+<td>Valkey 的 port</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_VALKEY_PASSWORD</code></td>
+<td>Secret、manifest</td>
+<td>空</td>
+<td>Valkey 的密碼；Valkey 的 manifest 從同一個 Secret 鍵讀進來。空：Valkey 不啟動、限流關閉，見<a href="../../administration/platform-services/#rate-limit-valkey">限流</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="environment-kafka">狀態變化事件用的 Kafka<a class="headerlink" href="#environment-kafka" title="Permanent link">&para;</a></h3>
+<!-- catalog: environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>在哪裡設</th>
+<th>預設</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_KAFKA_BOOTSTRAP_SERVERS</code></td>
+<td>ConfigMap</td>
+<td>空</td>
+<td>Kafka 的位址。空：狀態變化照樣記下，但不送進 Kafka，自動重跑與 webhook 都不會發生；Platform Services Dashboard 會顯示異常</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_KAFKA_SECURITY_PROTOCOL</code></td>
+<td>ConfigMap</td>
+<td><code>SASL_SSL</code></td>
+<td>連 Kafka 的協定</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_KAFKA_SASL_MECHANISM</code></td>
+<td>ConfigMap</td>
+<td><code>SCRAM-SHA-512</code></td>
+<td>驗證方式</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_KAFKA_USERNAME</code></td>
+<td>manifest</td>
+<td>空</td>
+<td>Kafka 的使用者。每個程式各用自己的，所以寫在各自的 manifest，不在 ConfigMap</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_KAFKA_PASSWORD_FILE</code></td>
+<td>—</td>
+<td><code>/etc/vegaflow/kafka-user/password</code></td>
+<td>密碼<strong>檔案</strong>的路徑。每次連線時讀，所以晚一點才出現的 Secret 也讀得到。要改就和各程式 manifest 裡的掛載點一起改</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_KAFKA_CA_FILE</code></td>
+<td>—</td>
+<td><code>/etc/vegaflow/kafka-ca/ca.crt</code></td>
+<td>驗證 Kafka 憑證的 CA 檔案路徑。要改就和各程式 manifest 裡的掛載點一起改</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_KAFKA_TI_TOPIC</code></td>
+<td>—</td>
+<td><code>vegaflow.task-instance.status-event</code></td>
+<td>TI 狀態變化的 topic，要和部署的 topic 一致</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_KAFKA_FI_TOPIC</code></td>
+<td>—</td>
+<td><code>vegaflow.flow-instance.status-event</code></td>
+<td>FI 狀態變化的 topic，同上</td>
+</tr>
+</tbody>
+</table>
+<h3 id="environment-fiss">共享儲存<a class="headerlink" href="#environment-fiss" title="Permanent link">&para;</a></h3>
+<!-- catalog: environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>在哪裡設</th>
+<th>預設</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_FISS_FS_GROUP</code></td>
+<td>ConfigMap</td>
+<td>空</td>
+<td>共享儲存的群組 ID，所有掛它的 Pod 用同一個值。<strong>OpenShift 上一定要設</strong>，見<a href="../../installation/configuration/#common">其他常用的部署設定</a></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_FISS_MOUNTPOINT</code></td>
+<td>bundle</td>
+<td><code>/flow_instance_share_space/</code></td>
+<td>共享儲存在 VF 自己的容器裡掛在哪裡</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_FISS_MOUNTPOINT_IN_TASK</code></td>
+<td>—</td>
+<td><code>/file_exchange_space/</code></td>
+<td>共享儲存在 Task 容器裡掛在哪裡</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_FISS_BROWSE_DOWNLOAD_LIMIT_MB</code></td>
+<td>ConfigMap</td>
+<td>100</td>
+<td>MiB。在畫面上下載共享檔案的上限</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_FISS_BROWSE_UPLOAD_LIMIT_MB</code></td>
+<td>ConfigMap</td>
+<td>100</td>
+<td>MiB。在畫面上傳共享檔案的上限；前面的 Ingress 也可能有更小的上限</td>
+</tr>
+</tbody>
+</table>
+<h3 id="environment-kubernetes">Kubernetes 與 TI pod watcher<a class="headerlink" href="#environment-kubernetes" title="Permanent link">&para;</a></h3>
+<!-- catalog: environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>在哪裡設</th>
+<th>預設</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_K8S_FISS_PVC</code></td>
+<td>ConfigMap、bundle</td>
+<td><code>vegaflow-fiss</code></td>
+<td>Task 的 Pod 掛的共享儲存 PVC 名稱。叢集可以有自己的覆寫</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_K8S_SERVICE_ACCOUNT</code></td>
+<td>ConfigMap</td>
+<td>空</td>
+<td>Task 的 Pod 預設用的 ServiceAccount。空：用 VF 在每個登錄的 namespace 建立的專用 ServiceAccount，見<a href="../../installation/configuration/#common">其他常用的部署設定</a></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_K8S_UTILITY_IMAGE</code></td>
+<td>ConfigMap</td>
+<td><code>busybox:1.36</code></td>
+<td>登錄叢集時檢查共享儲存用的映像，需要有 shell</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_K8S_JOB_TTL_SECONDS</code></td>
+<td>ConfigMap</td>
+<td>7200</td>
+<td>秒。Task 的 Job 結束後在叢集上保留多久</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_K8S_DEFAULT_REQUEST_CPU</code></td>
+<td>ConfigMap</td>
+<td><code>100m</code></td>
+<td>Task 的容器沒有宣告 CPU requests 時補上的值</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_K8S_DEFAULT_REQUEST_MEMORY</code></td>
+<td>ConfigMap</td>
+<td><code>256Mi</code></td>
+<td>同上，記憶體</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_K8S_REQUEST_TIMEOUT_SECONDS</code></td>
+<td>ConfigMap</td>
+<td>30</td>
+<td>秒。每一次呼叫叢集 API 等多久。不要設成不限：連不上的叢集會讓檢查程式與派工卡住</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_K8S_REQUEST_RETRIES</code></td>
+<td>ConfigMap</td>
+<td>0</td>
+<td>呼叫叢集 API 失敗時在連線層重試幾次。逾時是每一次嘗試各算的，所以這個值會讓上一列的等待時間成倍增加</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_K8S_WATCH_TIMEOUT_SECONDS</code></td>
+<td>—</td>
+<td>300</td>
+<td>秒。TI pod watcher 的一條 watch 連線開多久後重新列出</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_TI_POD_WATCHER_NAMESPACE</code></td>
+<td>ConfigMap、bundle</td>
+<td><code>vegaflow-ti-pod-watcher</code></td>
+<td>VF 在登錄的叢集上安裝 TI pod watcher 的 namespace，叢集沒有自己的值時用它</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_TI_POD_WATCHER_IMAGE</code></td>
+<td>ConfigMap</td>
+<td>範例值</td>
+<td>登錄叢集時 TI pod watcher 預設用的映像。tag 怎麼寫，見<a href="../../installation/configuration/#common">其他常用的部署設定</a></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_TI_POD_WATCHER_ASSIGNMENT_POLL_SECONDS</code></td>
+<td>ConfigMap</td>
+<td>10</td>
+<td>秒。TI pod watcher 多久問一次 manager 要看哪些 namespace</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_VF_ID</code></td>
+<td>bundle</td>
+<td>空</td>
+<td>只有 TI pod watcher 讀：它替哪一套 VF 工作。manager 自己的 VF ID 存在資料庫，在畫面設定</td>
+</tr>
+</tbody>
+</table>
+<p>叢集設定了 TI pod watcher 驗證 VF 用的 CA 時，bundle 另外給 TI pod watcher 設 <code>REQUESTS_CA_BUNDLE</code>，指向掛進來的 CA 檔。它是 Python 的 requests 函式庫讀的，不是 VF 自己的設定，只影響 TI pod watcher 向 VF 回報的連線；不要自己改。</p>
+<h3 id="environment-services">Task 與背景服務<a class="headerlink" href="#environment-services" title="Permanent link">&para;</a></h3>
+<!-- catalog: environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>在哪裡設</th>
+<th>預設</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_MAX_SPEC_BYTES</code></td>
+<td>—</td>
+<td>262144</td>
+<td>bytes（256 KiB）。workload spec 範本的大小上限</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_DEFAULT_MAX_RUNNING_TIME_SECONDS</code></td>
+<td>—</td>
+<td>3600</td>
+<td>秒。新建 Task 的 <a href="../task/#max_running_time"><code>max_running_time</code></a> 預設。改了只影響之後新建的 Task</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_AUTO_RERUN_ON</code></td>
+<td>—</td>
+<td>true</td>
+<td>關掉時，自動重跑程式略過每一個狀態變化，不發動任何自動重跑</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_PERIODIC_TASK_TRIGGER_GRACE_SECONDS</code></td>
+<td>—</td>
+<td>600</td>
+<td>秒。週期觸發晚於排定時刻這麼久，這一次就不補，記為錯過</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_PERIODIC_TASK_TRIGGER_HEARTBEAT_FILE</code></td>
+<td>—</td>
+<td><code>/tmp/periodic-task-trigger-heartbeat</code></td>
+<td>週期觸發程式每一輪更新的檔案，它的 Deployment 的存活探測看它多舊。隨附的存活探測把路徑寫死在 manifest 裡，改了這個值要一起改探測</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_DELAYED_RERUN_HEARTBEAT_FILE</code></td>
+<td>—</td>
+<td><code>/tmp/delayed-rerun-heartbeat</code></td>
+<td>同上，延遲重跑程式。改了要一起改它的 Deployment 的存活探測</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_AUTO_RERUN_HEARTBEAT_FILE</code></td>
+<td>—</td>
+<td><code>/tmp/auto-rerun-heartbeat</code></td>
+<td>同上，自動重跑程式。改了要一起改它的 Deployment 的存活探測</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_LOG_DIR</code></td>
+<td>ConfigMap</td>
+<td>空</td>
+<td>空：log 寫到 stdout，由 Kubernetes 收集。設了目錄卻沒有掛 volume，重啟後 log 就不見</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_LOG_LEVEL</code></td>
+<td>ConfigMap</td>
+<td><code>INFO</code></td>
+<td>log 的等級</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_STATIC_ROOT</code></td>
+<td>—</td>
+<td>映像裡的位置</td>
+<td>manager 放靜態檔案的目錄，不必改</td>
+</tr>
+</tbody>
+</table>
+<p>其他常駐程式的存活檔案（webhook、事件補送、落後量監看、跨 VF 觸發、寄信）由 <code>VEGAFLOW_&lt;程式&gt;_HEARTBEAT_FILE</code> 指定，<code>&lt;程式&gt;</code> 是 <a href="../../administration/platform-services/#services">Platform Services Dashboard</a> 上的服務名轉大寫、連字號換成底線；預設是 <code>/tmp/&lt;服務名&gt;-heartbeat</code>。它們的存活探測也把這個路徑寫死在 manifest 裡，改了要一起改。</p>
+<h3 id="environment-sandbox">kubectl 沙盒<a class="headerlink" href="#environment-sandbox" title="Permanent link">&para;</a></h3>
+<p>kubectl 沙盒是另一個程式，讀它自己的變數。</p>
+<!-- catalog: environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>在哪裡設</th>
+<th>預設</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_MANAGER_URL</code></td>
+<td>manifest</td>
+<td><code>http://vegaflow-manager:8000</code></td>
+<td>沙盒向 manager 兌換票證的位址；隨附設定取 <code>VEGAFLOW_API_BASE_URL</code> 的值</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SANDBOX_ALLOWED_ORIGINS</code></td>
+<td>manifest</td>
+<td>空</td>
+<td>接受哪些網頁來源開終端機，逗號分隔；隨附設定取 <code>VEGAFLOW_FRONTEND_ORIGINS</code> 的值</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SANDBOX_KUBECTL</code></td>
+<td>—</td>
+<td><code>/opt/kubectl/kubectl</code></td>
+<td>kubectl 執行檔的路徑</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SANDBOX_PORT</code></td>
+<td>—</td>
+<td>8080</td>
+<td>沙盒聽的 port</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SANDBOX_SESSION_ROOT</code></td>
+<td>—</td>
+<td><code>/sessions</code></td>
+<td>每個終端機工作階段的暫存目錄</td>
+</tr>
+</tbody>
+</table>
+<h2 id="platform-settings">平台設定<a class="headerlink" href="#platform-settings" title="Permanent link">&para;</a></h2>
+<p>在管理畫面改、存在資料庫的設定，每個鍵的完整清單、預設、範圍與意思在它所屬的頁：</p>
+<table>
+<thead>
+<tr>
+<th>頁</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../administration/platform-services/#settings-list">Platform Services Dashboard 的設定一覽</a></td>
+<td>各背景服務的設定：保留期限、共享儲存清理、TI 檢查程式、webhook、自動重跑、跨 VF 觸發、事件補送、寄信</td>
+</tr>
+<tr>
+<td><a href="../../administration/security-settings/">Security 頁的設定</a></td>
+<td>密碼、鎖定、登入失敗的訊息、一次性密碼與連結、兩步驟登入、閒置登出與停用、使用者群組、API 限流、稽核紀錄保留</td>
+</tr>
+</tbody>
+</table>
+<p>那兩頁的表也由工具和程式比對：鍵、預設與範圍。</p>
+<p><strong>部署時給預設</strong>：每個平台設定都可以用環境變數 <code>VEGAFLOW_SETTING_&lt;鍵&gt;</code> 給部署的預設，鍵轉大寫、點換成底線，例如 <code>retention.flow_instance_days</code> 是 <code>VEGAFLOW_SETTING_RETENTION_FLOW_INSTANCE_DAYS</code>。值依序取：畫面存過的值、這個環境變數、程式內建的預設；環境變數的值超出範圍或和其他設定矛盾時不採用，畫面會標示原因（見<a href="../../administration/platform-services/#settings-source">設定從哪裡來</a>）。隨附的 ConfigMap 帶了保留期限與兩個 TI 檢查程式的這種變數，值和內建預設相同。</p>
+<h2 id="retired">已退役的變數<a class="headerlink" href="#retired" title="Permanent link">&para;</a></h2>
+<p>部署設定還留著下面的變數時，值不被採用，程式啟動時記一則警告。從部署設定刪掉即可。</p>
+<!-- catalog: retired-environment -->
+<table>
+<thead>
+<tr>
+<th>鍵</th>
+<th>改成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_COOKIE_DOMAIN</code></td>
+<td>不再設定 cookie 的網域：session cookie 只屬於 API 的主機名</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_TI_POD_WATCHER_IMAGE_PULL_SECRET</code></td>
+<td>每座叢集的開關，見<a href="../../administration/clusters/#pull-secrets">叢集</a></td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_K8S_UTILITY_IMAGE_PULL_SECRET</code></td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<h3 id="renamed">更早改名、程式已不認得的變數<a class="headerlink" href="#renamed" title="Permanent link">&para;</a></h3>
+<p>下面的變數在 26.10.0 以後的版本改了名字，或拿掉了。程式已經不認得舊名，也<strong>不警告</strong>：部署設定還留著舊名時，那個值不起作用，也沒有任何提示。從那一版以前升級上來的，要把部署設定裡的舊名改成新名，Secret 裡的也一樣。平台設定在畫面上存過的值，升級時已經跟著搬到新的鍵，不受影響；這裡說的只是部署時給的預設。</p>
+<!-- catalog: renamed-environment -->
+<table>
+<thead>
+<tr>
+<th>舊名</th>
+<th>新名</th>
+<th>版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VEGAFLOW_PERIODIC_TRIGGER_GRACE_SECONDS</code></td>
+<td><code>VEGAFLOW_PERIODIC_TASK_TRIGGER_GRACE_SECONDS</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_PERIODIC_TRIGGER_HEARTBEAT_FILE</code></td>
+<td><code>VEGAFLOW_PERIODIC_TASK_TRIGGER_HEARTBEAT_FILE</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_BOOTSTRAP_ADMIN_USERNAME</code></td>
+<td><code>VEGAFLOW_PLATFORM_ADMIN_BOOTSTRAPPER_USERNAME</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_BOOTSTRAP_ADMIN_EMAIL</code></td>
+<td><code>VEGAFLOW_PLATFORM_ADMIN_BOOTSTRAPPER_EMAIL</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_BOOTSTRAP_ADMIN_PASSWORD</code></td>
+<td><code>VEGAFLOW_PLATFORM_ADMIN_BOOTSTRAPPER_PASSWORD</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SETTING_FISS_CLEANER_BUDGET_MINUTES</code></td>
+<td><code>VEGAFLOW_SETTING_FISS_FOLDER_CLEANER_BUDGET_MINUTES</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SETTING_FISS_CLEANER_BEHIND_HOURS</code></td>
+<td><code>VEGAFLOW_SETTING_FISS_FOLDER_CLEANER_BEHIND_HOURS</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_SETTING_FISS_CLEANER_FAR_BEHIND_HOURS</code></td>
+<td><code>VEGAFLOW_SETTING_FISS_FOLDER_CLEANER_FAR_BEHIND_HOURS</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_WATCHER_IMAGE</code></td>
+<td><code>VEGAFLOW_TI_POD_WATCHER_IMAGE</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_WATCHER_IMAGE_PULL_SECRET</code></td>
+<td><code>VEGAFLOW_TI_POD_WATCHER_IMAGE_PULL_SECRET</code>（之後也退役，見<a href="#retired">上面</a>）</td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_WATCHER_NAMESPACE</code></td>
+<td><code>VEGAFLOW_TI_POD_WATCHER_NAMESPACE</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_WATCHED_NAMESPACE_POLL_SECONDS</code></td>
+<td><code>VEGAFLOW_TI_POD_WATCHER_ASSIGNMENT_POLL_SECONDS</code></td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_STUCK_GRACE_SECONDS</code></td>
+<td><code>VEGAFLOW_SETTING_TI_JOB_ERR_CHECKER_NO_JOB_GRACE_SECONDS</code>（平台設定的部署預設）</td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_PENDING_REISSUE_WINDOW_SECONDS</code></td>
+<td><code>VEGAFLOW_SETTING_TI_ISSUE_TIMEOUT_CHECKER_PENDING_TO_ISSUE_TIMEOUT_SECONDS</code>（同上）</td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_KAFKA_MONITOR_USERNAME</code></td>
+<td>—</td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_KAFKA_MONITOR_PASSWORD_FILE</code></td>
+<td>—</td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_EVENT_RELAY_HEARTBEAT_FILE</code></td>
+<td>—</td>
+<td>26.10.0</td>
+</tr>
+<tr>
+<td><code>VEGAFLOW_WEBHOOK_HEARTBEAT_FILE</code></td>
+<td>—</td>
+<td>26.10.0</td>
+</tr>
+</tbody>
+</table>
+<p>新名寫「—」的四個沒有單一的新名：落後量監看程式不再另用一組 Kafka 帳號，和其他程式一樣用自己 manifest 裡的 <code>VEGAFLOW_KAFKA_USERNAME</code>，密碼照 <code>VEGAFLOW_KAFKA_PASSWORD_FILE</code> 的預設路徑，從 manifest 掛進來的 Secret 讀；兩個存活檔案跟著程式拆開，改成每個程式一個 <code>VEGAFLOW_&lt;程式&gt;_HEARTBEAT_FILE</code>（見<a href="#environment-services">Task 與背景服務</a>）。</p>
+<p>這張表從第一個版本 26.10.0 收起。更早的改名（例如現在叫 <code>VEGAFLOW_TI_POD_WATCHER_NAMESPACE</code> 的那個變數，原本的名字）早於任何版本，不收。</p>
+<p>手冊只在這張表寫舊名；版本說明要提到舊名時，連到這裡。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

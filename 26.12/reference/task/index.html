@@ -2516,6 +2516,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定鍵總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指令總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3962,7 +4018,7 @@
 </tr>
 <tr>
 <td>超過大小上限</td>
-<td><code>... bytes, over the ... byte limit (VEGAFLOW_MAX_SPEC_BYTES)</code>；上限預設 256 KiB，由平台設定</td>
+<td><code>... bytes, over the ... byte limit (VEGAFLOW_MAX_SPEC_BYTES)</code>；上限預設 256 KiB，由部署設定 <code>VEGAFLOW_MAX_SPEC_BYTES</code>（見<a href="../settings/#environment-services">設定鍵總表</a>）</td>
 </tr>
 </tbody>
 </table>
@@ -3987,7 +4043,7 @@
 <li>Job 的名稱、namespace、標記 VF 身分的 labels 與 annotations、<code>spec.backoffLimit: 0</code>（失敗不重試，重試由<a href="#rerun_policy">重跑</a>決定）。</li>
 <li>叢集是 OpenShift 時，Pod 的 annotation <code>openshift.io/required-scc: vegaflow-&lt;VF ID&gt;-fiss-fsgroup</code>（見<a href="#openshift">OpenShift</a>）。</li>
 <li><code>spec.activeDeadlineSeconds</code>：取自<a href="#max_running_time">最長執行時間</a>。</li>
-<li><code>spec.ttlSecondsAfterFinished</code>：Job 結束後保留的秒數，由平台設定（預設 7200）。</li>
+<li><code>spec.ttlSecondsAfterFinished</code>：Job 結束後保留的秒數，由部署設定 <code>VEGAFLOW_K8S_JOB_TTL_SECONDS</code>（預設 7200，見<a href="../settings/#environment-kubernetes">設定鍵總表</a>）。</li>
 </ul>
 <p><strong>你沒寫才補上</strong>：</p>
 <ul>

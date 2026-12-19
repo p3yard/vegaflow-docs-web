@@ -1,0 +1,2894 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../settings/">
+      
+      
+        <link rel="next" href="../../releases/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>指令總表 - VegaFlow 文件</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cli" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../.." title="VegaFlow 文件" class="md-header__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VegaFlow 文件
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              指令總表
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為深色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換為深色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切換為淺色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換為淺色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="VegaFlow 文件" class="md-nav__button md-logo" aria-label="VegaFlow 文件" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VegaFlow 文件
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首頁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概觀
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概觀
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物件與關係
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生命週期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一次執行怎麼走
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架構與元件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    權限模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    安裝
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    先決條件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安裝步驟
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/openshift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    升級與回滾
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/version/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/flows-and-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 與 Task
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/run-and-rerun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    執行與重跑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    看執行結果
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/periodic-and-webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    週期執行與 webhook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/members/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow 的成員
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自己的帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用 API 做畫面上的事
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/agent-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    讓 AI agent 操作 VF（agent client）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常見問題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    管理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    叢集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    帳號
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/security-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安全設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/sign-in-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    登入方式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/roles-groups-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    角色、群組與 key
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    稽核紀錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/platform-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    平台服務
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    寄信
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/peers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    締結
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常維運
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    參考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    參考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 總則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端點目錄
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../task/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task 設定規格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定鍵總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指令總表
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指令總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        怎麼執行
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指令一覽
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        選項
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="選項">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-daemons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常駐程式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-periodic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定期工作
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        部署與工具
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-cluster-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_cluster_manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-peer-vf-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_peer_vf_manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    版本說明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本說明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/26.12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用詞表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    撰寫規則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        怎麼執行
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指令一覽
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        選項
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="選項">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-daemons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常駐程式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-periodic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定期工作
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        部署與工具
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-cluster-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_cluster_manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-peer-vf-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_peer_vf_manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cli">指令總表<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h1>
+<p>VF 的每一個 <code>run_*</code> 指令：做什麼、由什麼啟動，以及它自己的每個選項。什麼情況用哪個指令，見<a href="../../administration/operations/#commands">日常維運</a>。</p>
+<p>這一頁的表，每一版發布前都由工具和程式比對：指令的集合、每個指令由隨附部署設定裡的哪個 Deployment、CronJob 或 Job 執行，以及每個指令的選項、選項要不要帶值、可不可以重複，多一個或少一個都會被找出來。「說明」是人寫的，工具不比對。</p>
+<h2 id="how">怎麼執行<a class="headerlink" href="#how" title="Permanent link">&para;</a></h2>
+<p>指令都是 manager 映像裡 <code>manage.py</code> 的子指令。要自己執行時，在 manager 的 Pod 裡跑：</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>vegaflow<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/vegaflow-manager<span class="w"> </span>-c<span class="w"> </span>manager<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>&lt;指令&gt;<span class="w"> </span><span class="o">[</span>選項<span class="o">]</span>
+</code></pre></div>
+<ul>
+<li>由 CronJob 執行的定期工作，要立刻跑一輪時從它的 CronJob 建一個 Job（見<a href="../../administration/operations/#run-now">手動執行定期工作</a>）；<code>run_fiss_folder_cleaner</code> 真的要刪時一定要這樣跑，manager 的 Pod 沒有刪別人檔案的權限；<code>--dry-run</code> 只讀資料庫，在 manager 的 Pod 裡就能跑。</li>
+<li>每個指令都有 Django 共通的選項，例如 <code>--help</code> 列出指令自己的選項、<code>--verbosity</code>。這一頁只列指令自己的。</li>
+<li>救援、清理這類會改資料的指令，先看它的 <code>--dry-run</code> 或唯讀的選項（有的話）。</li>
+</ul>
+<h2 id="commands">指令一覽<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
+<p>「種類」：</p>
+<ul>
+<li><strong>常駐</strong>：一直執行的程式，由 Deployment 啟動。</li>
+<li><strong>定期</strong>：由 CronJob 定期執行，每次做完就結束；時刻見<a href="../../administration/operations/#cronjobs">定期工作的時刻</a>。</li>
+<li><strong>部署</strong>：安裝或升級時由 Job 執行一次。</li>
+<li><strong>工具</strong>：由人在需要時執行。</li>
+<li><strong>唯讀檢查</strong>：由人執行，只回報、不改任何東西。</li>
+</ul>
+<!-- catalog: commands -->
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>種類</th>
+<th>由什麼啟動</th>
+<th>做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_periodic_task_trigger</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-periodic-task-trigger</code></td>
+<td>依排程啟動<a href="../../overview/execution/#periodic-trigger">週期觸發</a></td>
+</tr>
+<tr>
+<td><code>run_delayed_rerun</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-delayed-rerun</code></td>
+<td>時間到了執行延遲重跑</td>
+</tr>
+<tr>
+<td><code>run_auto_rerun_subscriber</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-auto-rerun</code></td>
+<td>依 TI 的狀態變化發動自動重跑</td>
+</tr>
+<tr>
+<td><code>run_task_webhook_trigger</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-task-webhook-trigger</code></td>
+<td>送出 Task 的 webhook</td>
+</tr>
+<tr>
+<td><code>run_flow_webhook_trigger</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-flow-webhook-trigger</code></td>
+<td>送出 Flow 的 webhook</td>
+</tr>
+<tr>
+<td><code>run_peer_child_task_trigger</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-peer-child-task-trigger</code></td>
+<td><a href="../../overview/execution/#remote-wake">跨 VF 觸發</a>：通知締結的 VF 它的下游該檢查了</td>
+</tr>
+<tr>
+<td><code>run_ti_status_event_queue_fallback_producer</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-ti-status-event-queue-fallback-producer</code></td>
+<td>把 manager 沒送進 Kafka 的 TI 狀態變化事件補送</td>
+</tr>
+<tr>
+<td><code>run_fi_status_event_queue_fallback_producer</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-fi-status-event-queue-fallback-producer</code></td>
+<td>同上，FI 的</td>
+</tr>
+<tr>
+<td><code>run_ti_status_event_queue_consumer_lag_monitor</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-ti-status-event-queue-consumer-lag-monitor</code></td>
+<td>量 TI 事件的訂閱者落後多少</td>
+</tr>
+<tr>
+<td><code>run_fi_status_event_queue_consumer_lag_monitor</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-fi-status-event-queue-consumer-lag-monitor</code></td>
+<td>同上，FI 事件的</td>
+</tr>
+<tr>
+<td><code>run_mail_sender</code></td>
+<td>常駐</td>
+<td>Deployment <code>vegaflow-mail-sender</code></td>
+<td>寄出排隊的信，見<a href="../../administration/mail/">寄信</a></td>
+</tr>
+<tr>
+<td><code>run_ti_pod_watcher</code></td>
+<td>常駐</td>
+<td>登錄的叢集上，由叢集的 bundle 安裝</td>
+<td>看叢集上 TI 的 Pod，把狀態回報給 VF，見<a href="../../administration/clusters/">叢集</a></td>
+</tr>
+<tr>
+<td><code>run_db_cleaner</code></td>
+<td>定期</td>
+<td>CronJob <code>vegaflow-db-cleaner</code></td>
+<td>依保留期限刪除紀錄，見<a href="../../administration/platform-services/#retention">保留期限</a></td>
+</tr>
+<tr>
+<td><code>run_fiss_folder_cleaner</code></td>
+<td>定期</td>
+<td>CronJob <code>vegaflow-fiss-folder-cleaner</code></td>
+<td>以每個資料夾擁有者的身分，刪除已刪除 FI 的共享儲存資料夾</td>
+</tr>
+<tr>
+<td><code>run_ti_job_err_checker</code></td>
+<td>定期</td>
+<td>CronJob <code>vegaflow-ti-job-err-checker</code></td>
+<td>把 Job 已失敗或已消失的 TI 標成對應的狀態</td>
+</tr>
+<tr>
+<td><code>run_ti_issue_timeout_checker</code></td>
+<td>定期</td>
+<td>CronJob <code>vegaflow-ti-issue-timeout-checker</code></td>
+<td>把在 <code>PENDING_TO_ISSUE</code> 等太久的 TI 標成 <code>FAILED_TO_ISSUE</code></td>
+</tr>
+<tr>
+<td><code>run_cluster_drift_checker</code></td>
+<td>定期</td>
+<td>CronJob <code>vegaflow-cluster-drift-checker</code></td>
+<td>檢查到期的叢集上的物件和預期是否一致</td>
+</tr>
+<tr>
+<td><code>run_remote_task_parent_mapping_reconciler</code></td>
+<td>定期</td>
+<td>CronJob <code>vegaflow-remote-task-parent-mapping-reconciler</code></td>
+<td>和每套締結的 VF 核對遠端上游的關係</td>
+</tr>
+<tr>
+<td><code>run_account_disabler</code></td>
+<td>定期</td>
+<td>CronJob <code>vegaflow-account-disabler</code></td>
+<td>停用已過到期日與閒置太久的帳號</td>
+</tr>
+<tr>
+<td><code>run_password_expiry_notifier</code></td>
+<td>定期</td>
+<td>CronJob <code>vegaflow-password-expiry-notifier</code></td>
+<td>寄信通知 14 天內密碼到期的本機帳號</td>
+</tr>
+<tr>
+<td><code>run_platform_admin_bootstrapper</code></td>
+<td>部署</td>
+<td>Job <code>vegaflow-platform-admin-bootstrapper</code></td>
+<td>建立第一位管理者；也是管理者自己進不去時的救援，見<a href="../../administration/accounts/">帳號</a></td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td>工具</td>
+<td>人</td>
+<td>不經畫面管理叢集，動作見<a href="../../administration/clusters/#cli">叢集的指令列</a></td>
+</tr>
+<tr>
+<td><code>run_peer_vf_manager</code></td>
+<td>工具</td>
+<td>人</td>
+<td>不經畫面管理締結，動作見<a href="../../administration/peers/#cli">締結的指令列</a></td>
+</tr>
+<tr>
+<td><code>run_orphaned_fiss_folder_finder</code></td>
+<td>工具</td>
+<td>人</td>
+<td>列出 FI 已經不存在的共享儲存資料夾，可以排進刪除佇列</td>
+</tr>
+<tr>
+<td><code>run_legacy_payload_word_auditor</code></td>
+<td>唯讀檢查</td>
+<td>人</td>
+<td>找出還在用改名前的輸入資料字樣（例如 <code>DOCKERFLOW_INFO</code>）的 Task</td>
+</tr>
+<tr>
+<td><code>run_status_name_reference_auditor</code></td>
+<td>唯讀檢查</td>
+<td>人</td>
+<td>找出存了不存在的狀態名稱的 Task 與 webhook</td>
+</tr>
+<tr>
+<td><code>run_output_payload_path_auditor</code></td>
+<td>唯讀檢查</td>
+<td>人</td>
+<td>找出 <code>output_payload_fullpaths</code> 指向共享儲存以外的 Task</td>
+</tr>
+</tbody>
+</table>
+<h2 id="options">選項<a class="headerlink" href="#options" title="Permanent link">&para;</a></h2>
+<p>「值」：<strong>—</strong> 表示這個選項是開關，不帶值；其他的要帶一個值，寫了「可重複」的可以給好幾次。沒有列出的指令，除了 Django 共通的選項，沒有自己的選項。</p>
+<h3 id="options-daemons">常駐程式<a class="headerlink" href="#options-daemons" title="Permanent link">&para;</a></h3>
+<!-- catalog: command-options -->
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>選項</th>
+<th>值</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_periodic_task_trigger</code>、<code>run_delayed_rerun</code>、<code>run_mail_sender</code>、<code>run_ti_status_event_queue_fallback_producer</code>、<code>run_fi_status_event_queue_fallback_producer</code>、<code>run_ti_status_event_queue_consumer_lag_monitor</code>、<code>run_fi_status_event_queue_consumer_lag_monitor</code></td>
+<td><code>--once</code></td>
+<td>—</td>
+<td>只跑一輪就結束。常駐程式停了、要手動推一輪時用</td>
+</tr>
+<tr>
+<td><code>run_ti_pod_watcher</code></td>
+<td><code>--cycles</code></td>
+<td>次數</td>
+<td>跑這麼多輪就結束；不給時一直跑。測試用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="options-periodic">定期工作<a class="headerlink" href="#options-periodic" title="Permanent link">&para;</a></h3>
+<p>這些選項都只影響這一次執行，不改設定。</p>
+<!-- catalog: command-options -->
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>選項</th>
+<th>值</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_db_cleaner</code></td>
+<td><code>--days</code></td>
+<td>天數</td>
+<td>這一次用這個值代替 <code>retention.flow_instance_days</code>，執行紀錄會記下</td>
+</tr>
+<tr>
+<td><code>run_db_cleaner</code></td>
+<td><code>--min-days</code></td>
+<td>天數</td>
+<td>這一次代替 <code>retention.flow_instance_min_days</code></td>
+</tr>
+<tr>
+<td><code>run_db_cleaner</code></td>
+<td><code>--min-count</code></td>
+<td>個數</td>
+<td>這一次代替 <code>retention.flow_instance_min_count</code></td>
+</tr>
+<tr>
+<td><code>run_db_cleaner</code></td>
+<td><code>--batch-size</code></td>
+<td>個數</td>
+<td>每個交易刪幾個 FI，預設 1000</td>
+</tr>
+<tr>
+<td><code>run_db_cleaner</code></td>
+<td><code>--dry-run</code></td>
+<td>—</td>
+<td>只報告會刪什麼，不刪、不寫執行紀錄</td>
+</tr>
+<tr>
+<td><code>run_fiss_folder_cleaner</code></td>
+<td><code>--dry-run</code></td>
+<td>—</td>
+<td>只報告積壓，不刪、不寫執行紀錄</td>
+</tr>
+<tr>
+<td><code>run_fiss_folder_cleaner</code></td>
+<td><code>--budget-minutes</code></td>
+<td>分鐘</td>
+<td>這一次代替 <code>fiss_folder_cleaner.budget_minutes</code></td>
+</tr>
+<tr>
+<td><code>run_ti_job_err_checker</code></td>
+<td><code>--cluster</code></td>
+<td>Cluster ID</td>
+<td>只檢查這座叢集，要和 <code>--namespace</code> 一起給，而且叢集要是啟用中的。只給一個、或叢集不是啟用中時，只印一行 <code>--cluster and --namespace go together, …</code> 就結束：什麼都不檢查，以 0 結束，沒加 <code>--dry-run</code> 時還照樣寫一筆成功的執行紀錄</td>
+</tr>
+<tr>
+<td><code>run_ti_job_err_checker</code></td>
+<td><code>--namespace</code></td>
+<td>namespace</td>
+<td>只檢查 <code>--cluster</code> 的這個 namespace</td>
+</tr>
+<tr>
+<td><code>run_ti_job_err_checker</code></td>
+<td><code>--dry-run</code></td>
+<td>—</td>
+<td>只說會改什麼，不寫入、不刪除</td>
+</tr>
+<tr>
+<td><code>run_ti_issue_timeout_checker</code></td>
+<td><code>--dry-run</code></td>
+<td>—</td>
+<td>只說會改什麼，不寫入</td>
+</tr>
+<tr>
+<td><code>run_cluster_drift_checker</code></td>
+<td><code>--slug</code></td>
+<td>Cluster ID，可重複</td>
+<td>不論是否到期，立刻檢查這座叢集</td>
+</tr>
+<tr>
+<td><code>run_remote_task_parent_mapping_reconciler</code></td>
+<td><code>--peer</code></td>
+<td>VF ID，可重複</td>
+<td>只核對這一套締結的 VF</td>
+</tr>
+</tbody>
+</table>
+<h3 id="options-tools">部署與工具<a class="headerlink" href="#options-tools" title="Permanent link">&para;</a></h3>
+<!-- catalog: command-options -->
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>選項</th>
+<th>值</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_platform_admin_bootstrapper</code></td>
+<td><code>--username</code></td>
+<td>帳號名稱</td>
+<td>預設取 <code>VEGAFLOW_PLATFORM_ADMIN_BOOTSTRAPPER_USERNAME</code>，再沒有就是 <code>admin</code></td>
+</tr>
+<tr>
+<td><code>run_platform_admin_bootstrapper</code></td>
+<td><code>--email</code></td>
+<td>email</td>
+<td>預設取 <code>VEGAFLOW_PLATFORM_ADMIN_BOOTSTRAPPER_EMAIL</code></td>
+</tr>
+<tr>
+<td><code>run_platform_admin_bootstrapper</code></td>
+<td><code>--password</code></td>
+<td>密碼</td>
+<td>建立帳號、或帳號沒有可用的密碼時用；不給時取 <code>VEGAFLOW_PLATFORM_ADMIN_BOOTSTRAPPER_PASSWORD</code>。參數會出現在 Pod 的定義與 <code>ps</code> 裡，能用環境變數就用環境變數</td>
+</tr>
+<tr>
+<td><code>run_platform_admin_bootstrapper</code></td>
+<td><code>--unlock</code></td>
+<td>—</td>
+<td>解除鎖定、失敗次數歸零，不動密碼</td>
+</tr>
+<tr>
+<td><code>run_platform_admin_bootstrapper</code></td>
+<td><code>--enable</code></td>
+<td>—</td>
+<td>重新啟用停用的帳號，並清掉已過的到期日</td>
+</tr>
+<tr>
+<td><code>run_platform_admin_bootstrapper</code></td>
+<td><code>--reset-mfa</code></td>
+<td>—</td>
+<td>重設兩步驟登入：移除驗證器、救援碼與記住的瀏覽器，並登出所有 session。給驗證器與救援碼都遺失的管理者</td>
+</tr>
+<tr>
+<td><code>run_platform_admin_bootstrapper</code></td>
+<td><code>--force-password</code></td>
+<td>—</td>
+<td>帳號已有可用的密碼也重設，並解除鎖定。只接受 <code>--password</code>，不讀環境變數；沒給 <code>--password</code> 時產生一次性密碼印出一次，這時要用 <code>exec -it</code></td>
+</tr>
+<tr>
+<td><code>run_orphaned_fiss_folder_finder</code></td>
+<td><code>--queue</code></td>
+<td>—</td>
+<td>把列出的資料夾排進刪除佇列。<strong>先看過清單再加</strong>，見<a href="../../administration/operations/#commands">日常維運</a></td>
+</tr>
+<tr>
+<td><code>run_orphaned_fiss_folder_finder</code></td>
+<td><code>--older-than-days</code></td>
+<td>天數</td>
+<td>只看這麼多天以前的，預設 2；給更小的值也以 2 天計</td>
+</tr>
+<tr>
+<td><code>run_legacy_payload_word_auditor</code></td>
+<td><code>--verbose-list</code></td>
+<td>—</td>
+<td>列出每個 Task，不只數量</td>
+</tr>
+<tr>
+<td><code>run_output_payload_path_auditor</code></td>
+<td><code>--mount</code></td>
+<td>路徑</td>
+<td>共享儲存在 Task 容器裡的路徑，預設取 <code>VEGAFLOW_FISS_MOUNTPOINT_IN_TASK</code>（它的預設是 <code>/file_exchange_space/</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="options-cluster-manager">run_cluster_manager<a class="headerlink" href="#options-cluster-manager" title="Permanent link">&para;</a></h3>
+<p><code>run_cluster_manager &lt;動作&gt; [選項]</code>。每個動作做什麼、要哪些選項，見<a href="../../administration/clusters/#cli">叢集的指令列</a>。秘密一律用檔案給（<code>--token-file</code>、<code>--api-key-file</code>、<code>--registry-credentials-file</code>），不要留在 shell 歷史與 <code>ps</code> 裡。</p>
+<!-- catalog: command-options -->
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>選項</th>
+<th>值</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--slug</code></td>
+<td>Cluster ID</td>
+<td>要操作的叢集</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--name</code></td>
+<td>名稱</td>
+<td>叢集的顯示名稱</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--platform</code></td>
+<td><code>kubernetes</code> 或 <code>openshift</code></td>
+<td>叢集的平台。<code>add</code>、<code>self-register</code> 一定要給；登錄後不能改</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--api-base-url</code></td>
+<td>網址</td>
+<td>叢集 API server 的位址</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--ca-bundle-file</code></td>
+<td>檔案路徑</td>
+<td>驗證 API server 憑證的 PEM CA。給了就只信它；不給時用公開的根憑證驗證，不讀作業系統的信任清單</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--token</code></td>
+<td>token</td>
+<td>派工用的 token。用 <code>--token-file</code> 比較好</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--token-file</code></td>
+<td>檔案路徑</td>
+<td>從檔案讀派工用的 token</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--api-key</code></td>
+<td>key</td>
+<td>這座叢集既有的 VF API key，先驗證再使用。用 <code>--api-key-file</code> 比較好</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--api-key-file</code></td>
+<td>檔案路徑</td>
+<td>從檔案讀這座叢集的 key</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--namespace</code></td>
+<td>namespace，可重複</td>
+<td><code>preflight</code>：檢查哪些 namespace；<code>add-namespace</code>、<code>remove-namespace</code>：要加或拿掉的；<code>bundle</code>：核對叢集存的清單，不一樣就拒絕</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--yes</code></td>
+<td>—</td>
+<td><code>remove-namespace</code>：真的拿掉。不加時只印出會一起刪掉的授權與綁定，以非 0 結束</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--skip-storage-probe</code></td>
+<td>—</td>
+<td><code>preflight</code> 不跑共享儲存檢查。只在已經用別的方法確認過共享儲存時用</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--ti-pod-watcher-image-pull-secret-required</code></td>
+<td><code>yes</code> 或 <code>no</code></td>
+<td>TI pod watcher 的映像要不要 pull secret。<code>add</code>、<code>self-register</code> 一定要給</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--k8s-utility-image-pull-secret-required</code></td>
+<td><code>yes</code> 或 <code>no</code></td>
+<td>檢查共享儲存用的映像要不要 pull secret。<code>add</code>、<code>self-register</code> 一定要給</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--registry-credentials-file</code></td>
+<td>檔案路徑</td>
+<td>只有 <code>bundle</code> 用：pull secret 的帳密，JSON，格式見<a href="../../administration/clusters/#cli">叢集的指令列</a>。只讀一次、不保存，套用後刪掉</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--ti-pod-watcher-image</code></td>
+<td>映像</td>
+<td><code>bundle</code>：這座叢集的 TI pod watcher 用的映像</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--manager-url</code></td>
+<td>網址</td>
+<td><code>bundle</code>：這座叢集連得到 VF 的位址（VF API Base URL），TI pod watcher 向它回報。不給時沿用叢集存的 VF API Base URL；那一欄也空白，才用 <code>VEGAFLOW_API_BASE_URL</code>。網址是 localhost、叢集內的網域（<code>.svc</code>、<code>.cluster.local</code>）或沒有點的主機名時，拒絕產生 bundle：這是看網址的形式，不會真的去解析</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--manager-ca-bundle-file</code></td>
+<td>檔案路徑</td>
+<td><code>bundle</code>：TI pod watcher 驗證上一列網址用的 PEM CA。給了就取代公開的根憑證，所以要給完整的鏈；空檔案表示清掉</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--skip-fiss-volumes</code></td>
+<td>—</td>
+<td><code>bundle</code> 不含共享儲存的 PV 與 PVC。重新產生給已經綁定的叢集時用：已綁定的 PVC 不能改，套用會失敗</td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--k8s-service-account</code></td>
+<td>名稱</td>
+<td>這座叢集覆寫 <code>VEGAFLOW_K8S_SERVICE_ACCOUNT</code></td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--k8s-fiss-pvc</code></td>
+<td>名稱</td>
+<td>這座叢集覆寫 <code>VEGAFLOW_K8S_FISS_PVC</code></td>
+</tr>
+<tr>
+<td><code>run_cluster_manager</code></td>
+<td><code>--k8s-utility-image</code></td>
+<td>映像</td>
+<td>這座叢集覆寫 <code>VEGAFLOW_K8S_UTILITY_IMAGE</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="options-peer-vf-manager">run_peer_vf_manager<a class="headerlink" href="#options-peer-vf-manager" title="Permanent link">&para;</a></h3>
+<p><code>run_peer_vf_manager &lt;動作&gt; [選項]</code>。每個動作見<a href="../../administration/peers/#cli">締結的指令列</a>。</p>
+<!-- catalog: command-options -->
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>選項</th>
+<th>值</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_peer_vf_manager</code></td>
+<td><code>--vf-id</code></td>
+<td>VF ID</td>
+<td>對方的 VF ID。除了 <code>list</code>、<code>show-self</code>、<code>test</code>、<code>invite</code>，每個動作都要給</td>
+</tr>
+<tr>
+<td><code>run_peer_vf_manager</code></td>
+<td><code>--url</code></td>
+<td>網址</td>
+<td>對方的 <code>https</code> 網址（<code>invite</code>、<code>test</code>、<code>set-address</code>）</td>
+</tr>
+<tr>
+<td><code>run_peer_vf_manager</code></td>
+<td><code>--ca-bundle-file</code></td>
+<td>檔案路徑</td>
+<td>驗證對方網址用的 PEM CA，只用於這個對象；不給時用公開的根憑證驗證</td>
+</tr>
+<tr>
+<td><code>run_peer_vf_manager</code></td>
+<td><code>--url-given</code></td>
+<td>網址</td>
+<td><code>invite</code>：對方要用來呼叫這套 VF 的 <code>https</code> 網址，通常是 Ingress 的主機名，不是 <code>VEGAFLOW_API_BASE_URL</code></td>
+</tr>
+<tr>
+<td><code>run_peer_vf_manager</code></td>
+<td><code>--ca-bundle-given-file</code></td>
+<td>檔案路徑</td>
+<td><code>invite</code>：對方驗證 <code>--url-given</code> 用的 PEM CA</td>
+</tr>
+<tr>
+<td><code>run_peer_vf_manager</code></td>
+<td><code>--actor</code></td>
+<td>名字</td>
+<td>記進歷史的操作者，預設是作業系統的使用者</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

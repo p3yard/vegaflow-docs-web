@@ -1933,6 +1933,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定鍵總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指令總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2365,6 +2421,7 @@
 </ul>
 <h2 id="password-rules">密碼規則<a class="headerlink" href="#password-rules" title="Permanent link">&para;</a></h2>
 <p>只適用本機帳號。</p>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
@@ -2442,6 +2499,7 @@
 </table>
 <p>改了規則之後，已有的密碼不會立刻失效：本人下次登入、密碼正確之後，VF 用新規則檢查，不符合就要求他改密碼。「不可重用的舊密碼」無法回頭檢查。表示式由後端以 Python 的語法檢查，和瀏覽器的 JavaScript 語法有差異時以後端為準。</p>
 <h2 id="password-lifetime">密碼效期<a class="headerlink" href="#password-lifetime" title="Permanent link">&para;</a></h2>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
@@ -2475,6 +2533,7 @@
 <p>到期提醒信和這裡的提示天數無關，固定在到期前 14 天寄出，見<a href="../accounts/#password-expiry">帳號</a>。</p>
 <h2 id="lockout">登入失敗與鎖定<a class="headerlink" href="#lockout" title="Permanent link">&para;</a></h2>
 <p>本機帳號的密碼，以及兩步驟登入的驗證碼與救援碼（本機與 AD/LDAP 帳號），打錯都計次。AD/LDAP 帳號的密碼打錯由目錄服務自己的政策處理，VF 不計次；但開了兩步驟登入的 AD/LDAP 帳號，驗證碼或救援碼打錯一樣計次，滿了一樣被 VF 鎖定。</p>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
@@ -2510,6 +2569,7 @@
 <blockquote>
 <p>Incorrect username or password, or the account is temporarily locked after repeated failures. Try again later or contact an administrator.</p>
 </blockquote>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
@@ -2560,6 +2620,7 @@
 </ul>
 <p><strong>為什麼這樣設計</strong>：內建五句相同，在管理者自己決定之前，猜帳號的人分不出是哪一種失敗。</p>
 <h2 id="one-time-passwords-and-links">一次性密碼與寄出的連結<a class="headerlink" href="#one-time-passwords-and-links" title="Permanent link">&para;</a></h2>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
@@ -2592,6 +2653,7 @@
 </table>
 <h2 id="two-step">兩步驟登入<a class="headerlink" href="#two-step" title="Permanent link">&para;</a></h2>
 <p>適用本機帳號與 AD/LDAP 帳號；OIDC 帳號用身分提供者自己的兩步驟驗證。</p>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
@@ -2647,6 +2709,7 @@
 </tbody>
 </table>
 <h2 id="idle-sign-out">閒置登出<a class="headerlink" href="#idle-sign-out" title="Permanent link">&para;</a></h2>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
@@ -2673,6 +2736,7 @@
 </table>
 <p>細節見<a href="../accounts/#idle-sign-out">帳號</a>。</p>
 <h2 id="user-groups">使用者群組<a class="headerlink" href="#user-groups" title="Permanent link">&para;</a></h2>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
@@ -2692,6 +2756,7 @@
 </tbody>
 </table>
 <h2 id="idle-disable">閒置停用<a class="headerlink" href="#idle-disable" title="Permanent link">&para;</a></h2>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
@@ -2713,6 +2778,7 @@
 <p>這個設定下方會顯示從何時開始計算、最早會停用的時間；規則還沒開始時，說明它會在停用排程下一次執行時開始。細節見<a href="../accounts/#idle-disable">帳號</a>。</p>
 <h2 id="rate-limits">API 限流<a class="headerlink" href="#rate-limits" title="Permanent link">&para;</a></h2>
 <p>三類呼叫者各有一個開關與一個數字。</p>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
@@ -2767,6 +2833,7 @@
 <li>要擋某個人或某把 key，停用帳號或 key；限流例外不能設 0。例外怎麼設見<a href="../roles-groups-keys/#rate-limit-exceptions">平台角色、群組與 API key</a>；限流怎麼運作、怎麼整個關掉見 <a href="../platform-services/">Platform Services Dashboard</a>。</li>
 </ul>
 <h2 id="audit-log">稽核紀錄<a class="headerlink" href="#audit-log" title="Permanent link">&para;</a></h2>
+<!-- catalog: settings security -->
 <table>
 <thead>
 <tr>
