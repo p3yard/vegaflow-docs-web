@@ -1761,6 +1761,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2130,6 +2214,29 @@
 <li>選定的網址之後從 <code>VEGAFLOW_FRONTEND_ORIGINS</code> 拿掉了，VF 會改用唯一的那一個；有好幾個時，就變成「沒選」，不能寄信，要回來重選。</li>
 </ul>
 <h2 id="tls">TLS<a class="headerlink" href="#tls" title="Permanent link">&para;</a></h2>
+<!-- catalog: enum SmtpTlsModeEnum -->
+<table>
+<thead>
+<tr>
+<th>Connection security</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>none</code></td>
+<td>純 SMTP，不加密</td>
+</tr>
+<tr>
+<td><code>starttls</code></td>
+<td>先以明文連線再升級成 TLS，通常是 587 或 25 埠</td>
+</tr>
+<tr>
+<td><code>tls</code></td>
+<td>一連上就是 TLS，通常是 465 埠</td>
+</tr>
+</tbody>
+</table>
 <ul>
 <li>選 <code>starttls</code> 或 <code>tls</code> 時，<strong>一律驗證</strong>郵件伺服器的憑證，包括主機名稱，沒有略過驗證的選項。驗證不過時，訊息請你把簽發它的 CA 貼到 Trusted CA，或檢查主機名稱。</li>
 <li>選了 <code>starttls</code>、伺服器卻不提供 STARTTLS 時，VF 拒絕寄送，<strong>不會退回明文</strong>。</li>

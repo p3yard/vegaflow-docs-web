@@ -1667,6 +1667,95 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="權限">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#refusal-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帶代碼的回應
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="帶代碼的回應">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#codes-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帳號與登入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-rate-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        限流
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-flow-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow 的成員
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-grants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        namespace 的授權
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-bindings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        namespace 的綁定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        叢集
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1798,6 +1887,90 @@
     
   
     Task 設定規格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
   
 
     
@@ -2061,6 +2234,95 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="權限">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#refusal-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帶代碼的回應
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="帶代碼的回應">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#codes-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帳號與登入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-rate-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        限流
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-flow-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow 的成員
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-grants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        namespace 的授權
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-bindings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        namespace 的綁定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codes-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        叢集
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2258,8 +2520,246 @@
 <li>
 <p><strong>角色不夠的 403</strong>，訊息只說沒有權限（例如 <code>You do not have permission to perform this action.</code>），不說缺哪個角色。webhook、週期觸發的修改與刪除，訊息是 <code>Object updating operation is failed</code>（刪除是 <code>Object deleting operation is failed</code>），也不說原因。說出角色的只有 Flow 成員的寫入（<code>Only a Manager of this Flow can change its members.</code>）與 <a href="../../usage/members/#namespace-bindings">namespace 綁定</a>（例如 <code>Only a Manager of this Flow can bind it to a namespace.</code>）。</p>
 </li>
-<li><strong>帳號的狀態也會擋</strong>：帳號被要求先改密碼或先設定兩步驟登入、閒置被登出、工作階段被撤銷時，回 403，頂層另有 <code>code</code>：<code>password_change_required</code>、<code>mfa_setup_required</code>、<code>idle_signed_out</code>、<code>session_revoked</code>。</li>
+<li><strong>帳號的狀態也會擋</strong>：帳號被要求先改密碼或先設定兩步驟登入時，瀏覽器的工作階段只能做解除這些限制的事；用個人 key 呼叫時，只有建立或重新啟用 key 會被擋。閒置被登出、工作階段被撤銷只發生在瀏覽器。這些都回 403，頂層帶 <code>code</code>，見<a href="#codes-account">帶代碼的回應</a>。</li>
 </ul>
+<h3 id="refusal-codes">帶代碼的回應<a class="headerlink" href="#refusal-codes" title="Permanent link">&para;</a></h3>
+<p>有些回應在外殼的頂層另帶 <code>code</code>，讓呼叫端不必讀訊息就能決定下一步。大多是拒絕，也有幾個是成功的回應。下面依 API 列出這一版所有會帶 <code>code</code> 的回應；沒有 <code>code</code> 的，照狀態碼與訊息處理。</p>
+<p>帳號與登入的兩張表，API 規格列出了 <code>code</code> 的每一個值，每一版發布前由工具和規格比對。其餘各組，規格沒有列出 <code>code</code> 的值，這幾張表是照程式整理的，工具目前不比對。</p>
+<h4 id="codes-account">帳號與登入<a class="headerlink" href="#codes-account" title="Permanent link">&para;</a></h4>
+<!-- catalog: enum CodedRefusalCodeEnum -->
+<table>
+<thead>
+<tr>
+<th><code>code</code></th>
+<th>狀態碼</th>
+<th>什麼時候、下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mfa_code_required</code></td>
+<td>403</td>
+<td>設定了兩步驟登入的人做敏感的動作，要再輸入一次驗證碼：建立或重新啟用個人 key、要求寄出換信箱的驗證碼，以及在瀏覽器變更兩步驟登入的設定。在本文帶 <code>mfa_code</code>（驗證器上的 6 位數），重送同一個請求。瀏覽器在輸入後 10 分鐘內免輸入；用 key 呼叫時每次都要帶</td>
+</tr>
+<tr>
+<td><code>mfa_setup_required</code></td>
+<td>403</td>
+<td>兩步驟登入是強制的，這個帳號還沒設定：先在瀏覽器設定</td>
+</tr>
+<tr>
+<td><code>password_change_required</code></td>
+<td>403</td>
+<td>帳號被要求先改密碼：先改密碼</td>
+</tr>
+<tr>
+<td><code>mfa_challenge_expired</code></td>
+<td>401</td>
+<td>登入時，輸入驗證碼（或備用碼）的那一步已經逾時：從輸入密碼重新登入</td>
+</tr>
+<tr>
+<td><code>idle_signed_out</code></td>
+<td>403</td>
+<td>瀏覽器閒置太久被登出：重新登入</td>
+</tr>
+<tr>
+<td><code>session_revoked</code></td>
+<td>403</td>
+<td>這個工作階段被撤銷了，例如帳號在別處改了密碼：重新登入</td>
+</tr>
+</tbody>
+</table>
+<p><code>mfa_setup_required</code> 與 <code>password_change_required</code> 擋多少，看你怎麼呼叫：瀏覽器的工作階段只能做解除這些限制的事，其他請求都回 403；用個人 key 呼叫時，只有建立或重新啟用 key 會被擋，其餘照常。<code>idle_signed_out</code> 與 <code>session_revoked</code> 只有瀏覽器的工作階段會遇到。</p>
+<p>登入本身另有一個代碼，在成功的回應裡：</p>
+<!-- catalog: enum SignInEnvelopeCodeEnum -->
+<table>
+<thead>
+<tr>
+<th><code>code</code></th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mfa_required</code></td>
+<td><code>POST /api/authz/login/</code> 的密碼對了，這個帳號還要輸入驗證碼，登入還沒完成</td>
+</tr>
+</tbody>
+</table>
+<h4 id="codes-rate-limit">限流<a class="headerlink" href="#codes-rate-limit" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th><code>code</code></th>
+<th>狀態碼</th>
+<th>什麼時候</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rate_limited</code></td>
+<td>429</td>
+<td>任何端點，超過<a href="#rate-limits">限流</a>。<code>Retry-After</code> 標頭說要等幾秒</td>
+</tr>
+</tbody>
+</table>
+<h4 id="codes-flow-members">Flow 的成員<a class="headerlink" href="#codes-flow-members" title="Permanent link">&para;</a></h4>
+<p><code>/api/authz/flow_permission/</code>（讀取與儲存）：</p>
+<table>
+<thead>
+<tr>
+<th><code>code</code></th>
+<th>狀態碼</th>
+<th>什麼時候</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flow_not_found</code></td>
+<td>404</td>
+<td>Flow 不存在、你看不到，或沒給 <code>flow_id</code>，三種回應相同</td>
+</tr>
+<tr>
+<td><code>not_flow_manager</code></td>
+<td>403</td>
+<td>儲存成員，而你不是這個 Flow 的 Manager</td>
+</tr>
+</tbody>
+</table>
+<h4 id="codes-grants">namespace 的授權<a class="headerlink" href="#codes-grants" title="Permanent link">&para;</a></h4>
+<p><code>/api/authz/admin/user_group_onboarded_namespace_grants/</code> 與它的單筆、刪除前影響：</p>
+<table>
+<thead>
+<tr>
+<th><code>code</code></th>
+<th>狀態碼</th>
+<th>什麼時候</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>already_granted</code></td>
+<td>200</td>
+<td>新增：這個群組已經有這個 namespace 的授權，回應是既有的那一筆，沒有新增</td>
+</tr>
+<tr>
+<td><code>namespace_not_onboarded</code></td>
+<td>400</td>
+<td>新增：那個 namespace 沒有登錄在那座叢集</td>
+</tr>
+<tr>
+<td><code>cluster_not_found</code></td>
+<td>404</td>
+<td>新增：沒有這座叢集</td>
+</tr>
+<tr>
+<td><code>user_group_not_found</code></td>
+<td>404</td>
+<td>新增：沒有這個使用者群組</td>
+</tr>
+<tr>
+<td><code>grant_not_found</code></td>
+<td>404</td>
+<td>刪除、刪除前影響：沒有這筆授權</td>
+</tr>
+</tbody>
+</table>
+<p>本文不是 JSON 物件時，全站的本文檢查先擋下，回沒有 <code>code</code> 的 400 <code>{"detail": "…"}</code>（見<a href="#envelopes">回應的外殼</a>）。程式裡另有一道同樣的檢查，回 <code>code: "not_an_object"</code>，只是防禦用，經 HTTP 呼叫遇不到；下一組也是。</p>
+<h4 id="codes-bindings">namespace 的綁定<a class="headerlink" href="#codes-bindings" title="Permanent link">&para;</a></h4>
+<p><code>/api/authz/flow_onboarded_namespace_bindings/</code>（列出、綁定、依 Flow 刪除）與它的單筆刪除，以及使用者群組的綁定清單 <code>/api/authz/user_groups/{id}/flow_onboarded_namespace_bindings/</code>：</p>
+<table>
+<thead>
+<tr>
+<th><code>code</code></th>
+<th>狀態碼</th>
+<th>什麼時候</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>already_bound</code></td>
+<td>200</td>
+<td>綁定：你已經透過這筆授權綁過這個 Flow，沒有新增</td>
+</tr>
+<tr>
+<td><code>nothing_named</code></td>
+<td>400</td>
+<td>依 Flow 刪除：沒指出要刪哪些（授權的 id，或叢集加 namespace）</td>
+</tr>
+<tr>
+<td><code>not_flow_manager</code></td>
+<td>403</td>
+<td>綁定，或刪除 Flow 對某個 namespace 的全部綁定，而你不是這個 Flow 的 Manager</td>
+</tr>
+<tr>
+<td><code>not_a_member</code></td>
+<td>403</td>
+<td>綁定時你不是那個群組的成員；或讀群組的綁定清單時，你不是成員，也沒有 <code>platform.manage_user_groups</code></td>
+</tr>
+<tr>
+<td><code>not_flow_or_user_group_manager</code></td>
+<td>403</td>
+<td>依授權刪除綁定，而你既不是這個 Flow 的 Manager，也不是那個群組的 Manager</td>
+</tr>
+<tr>
+<td><code>not_binder_or_manager</code></td>
+<td>403</td>
+<td>刪除單筆綁定，而你不是建立它的人，也不是 Flow 或群組的 Manager</td>
+</tr>
+<tr>
+<td><code>flow_not_found</code></td>
+<td>404</td>
+<td>Flow 不存在或你看不到，回應相同</td>
+</tr>
+<tr>
+<td><code>grant_not_found</code></td>
+<td>404</td>
+<td>綁定：沒有這筆授權</td>
+</tr>
+<tr>
+<td><code>binding_not_found</code></td>
+<td>404</td>
+<td>刪除單筆：沒有這筆綁定</td>
+</tr>
+<tr>
+<td><code>user_group_not_found</code></td>
+<td>404</td>
+<td>讀群組的綁定清單：沒有這個群組</td>
+</tr>
+<tr>
+<td><code>bound_by_others</code></td>
+<td>409</td>
+<td>綁定：別人已經透過這筆授權綁了這個 Flow。要加上你自己的同意，帶 <code>confirm_alongside</code> 重送</td>
+</tr>
+</tbody>
+</table>
+<h4 id="codes-clusters">叢集<a class="headerlink" href="#codes-clusters" title="Permanent link">&para;</a></h4>
+<p><code>/api/manager/admin/clusters/{slug}/</code> 與它的 bundle：</p>
+<table>
+<thead>
+<tr>
+<th><code>code</code></th>
+<th>狀態碼</th>
+<th>什麼時候</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onboarded_namespaces_differ</code></td>
+<td>400</td>
+<td>產生 bundle 時送了 namespace 清單，和存著的不同。bundle 只依存著的清單產生：先存檔，再產生</td>
+</tr>
+<tr>
+<td><code>onboarded_namespace_removal_unconfirmed</code></td>
+<td>409</td>
+<td>修改叢集會拿掉登錄的 namespace，連同它們的授權與綁定；什麼都沒存。帶 <code>confirm_onboarded_namespace_removal</code> 寫明這幾個 namespace 重送</td>
+</tr>
+<tr>
+<td><code>onboarded_namespace_grants_unacknowledged</code></td>
+<td>409</td>
+<td>刪除叢集會一併刪掉它的 namespace 的授權與綁定；什麼都沒刪。加參數 <code>acknowledge_onboarded_namespace_grants</code> 重送</td>
+</tr>
+</tbody>
+</table>
 <h2 id="envelopes">回應的外殼<a class="headerlink" href="#envelopes" title="Permanent link">&para;</a></h2>
 <p>大多數端點把結果包在一個外殼裡：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"handling_result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Okay"</span><span class="p">,</span><span class="w"> </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">},</span>

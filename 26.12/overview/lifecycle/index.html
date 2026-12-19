@@ -1795,6 +1795,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2195,94 +2279,7 @@
   RUNNING --&gt; JOB_MISSING</code></pre>
 <p>圖只畫主要的路徑。實際上 TI 可以跳過中間的狀態：Pod 排程和啟動得很快時，VF 可能直接看到它在執行。重跑會讓結束的 TI 回到 <code>CREATED</code>，開始新的一輪。</p>
 <h3 id="ti-status-values">每個狀態的意思<a class="headerlink" href="#ti-status-values" title="Permanent link">&para;</a></h3>
-<p>API 裡的狀態是數字，下表一併列出。</p>
-<table>
-<thead>
-<tr>
-<th>值</th>
-<th>狀態</th>
-<th>意思</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td><code>CREATED</code></td>
-<td>TI 已寫進資料庫，還沒送出</td>
-</tr>
-<tr>
-<td>3</td>
-<td><code>ISSUED</code></td>
-<td>Kubernetes 已接受 Job</td>
-</tr>
-<tr>
-<td>11</td>
-<td><code>PENDING_TO_SCHEDULE</code></td>
-<td>Job 已送出，但排程器回報找不到可放的節點（<code>Unschedulable</code>），還在等資源</td>
-</tr>
-<tr>
-<td>13</td>
-<td><code>SCHEDULED</code></td>
-<td>Pod 已排到節點上，容器還沒開始跑</td>
-</tr>
-<tr>
-<td>5</td>
-<td><code>RUNNING</code></td>
-<td>容器正在執行</td>
-</tr>
-<tr>
-<td>7</td>
-<td><code>DONE</code></td>
-<td>容器結束代碼 0，而且輸出資料讀回成功</td>
-</tr>
-<tr>
-<td>9</td>
-<td><code>NORMAL_STOP</code></td>
-<td>容器結束代碼 250：程式表示「正常停止，不必再往下做」</td>
-</tr>
-<tr>
-<td>8</td>
-<td><code>DONE_WITH_ERROR</code></td>
-<td>容器結束代碼不是 0 也不是 250；或 Job 在執行中失敗，例如超過最長執行時間</td>
-</tr>
-<tr>
-<td>10</td>
-<td><code>FAILED_TO_REAP</code></td>
-<td>容器結束代碼 0，但宣告的輸出檔讀不到、不是 JSON 物件，或路徑不合規定</td>
-</tr>
-<tr>
-<td>6</td>
-<td><code>FAILED_TO_RUN</code></td>
-<td>Pod 已排到節點，但容器起不來，例如映像名稱錯誤、拉不到映像、容器設定錯誤</td>
-</tr>
-<tr>
-<td>14</td>
-<td><code>FAILED_TO_SCHEDULE</code></td>
-<td>Job 失敗時 Pod 還沒排上：超過最長執行時間仍未排到節點，或 Kubernetes 根本建不出 Pod，例如被 admission 拒絕、超過配額、ServiceAccount 不存在、PriorityClass 不存在</td>
-</tr>
-<tr>
-<td>16</td>
-<td><code>JOB_MISSING</code></td>
-<td>已送出的 TI，在叢集上找不到它的 Job，也找不到它的 Pod，持續超過一段寬限時間。它可能跑完了，也可能沒跑，<strong>結果未知</strong></td>
-</tr>
-<tr>
-<td>2</td>
-<td><code>FAILED_TO_CREATE</code></td>
-<td>組不出執行內容，例如輸入資料或工作負載規格無法套用</td>
-</tr>
-<tr>
-<td>4</td>
-<td><code>FAILED_TO_ISSUE</code></td>
-<td>組好了但送不出去，例如叢集停用或還沒登錄完成、連不上 Kubernetes API、沒有權限、沒寫 namespace、Flow 沒有<a href="../access/#namespace-bindings">綁定</a>那個 namespace；或在 <code>PENDING_TO_ISSUE</code> 等太久</td>
-</tr>
-<tr>
-<td>12</td>
-<td><code>PENDING_TO_ISSUE</code></td>
-<td>這個 Task 同時在跑的 TI 已達<a href="../../reference/task/#max_concurrent_instances">同時執行上限</a>，VF 刻意先不送出。Kubernetes 從沒看過這個 TI</td>
-</tr>
-</tbody>
-</table>
-<p>失敗時，TI 會記一句說明原因的話；Kubernetes 提供的事件與狀態也會附上，方便判斷。</p>
+<p>每個狀態的值（API 裡的 <code>status</code> 是數字）、意思與由誰判定，見〈參考〉的 <a href="../../reference/statuses/#ti">TI 的狀態</a>。失敗時，TI 會記一句說明原因的話；Kubernetes 提供的事件與狀態也會附上，方便判斷。</p>
 <h3 id="not-a-queue">同時執行上限不是佇列<a class="headerlink" href="#not-a-queue" title="Permanent link">&para;</a></h3>
 <p><code>PENDING_TO_ISSUE</code> 的 TI <strong>不會排隊等空位</strong>。在預設的<a href="../execution/#rerun">重跑規則</a>下，它只在 90 秒後自動再試一次；那時還是滿的，就停在 <code>PENDING_TO_ISSUE</code>，30 分鐘後記為 <code>FAILED_TO_ISSUE</code>。所以一次觸發超過上限數量的執行時，多出來的大多會失敗。</p>
 <p>需要「一次送很多、同時只跑幾個」時，VF 沒有佇列可用。可以的做法是調高同時執行上限，或在 Task 的重跑規則裡讓 <code>PENDING_TO_ISSUE</code> 多試幾次、間隔拉長（調大 <code>max_attempts</code> 與 <code>delay</code>）；後者不保證先送的先跑。</p>
@@ -2325,44 +2322,38 @@
 <table>
 <thead>
 <tr>
-<th>值</th>
 <th>狀態</th>
 <th>條件</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
 <td><code>RUNNING</code></td>
 <td>有 TI 在執行，沒有 TI 失敗</td>
 </tr>
 <tr>
-<td>2</td>
 <td><code>RUNNING_WITH_ERROR</code></td>
 <td>有 TI 在執行，已有 TI 失敗</td>
 </tr>
 <tr>
-<td>3</td>
 <td><code>DONE</code></td>
 <td>沒有 TI 在執行、沒有失敗，預期要跑的 Task 都有 TI</td>
 </tr>
 <tr>
-<td>4</td>
 <td><code>DONE_WITH_ERROR</code></td>
 <td>沒有 TI 在執行、有失敗，預期要跑的 Task 都有 TI</td>
 </tr>
 <tr>
-<td>5</td>
 <td><code>NORMAL_STOP</code></td>
 <td>沒有 TI 在執行、沒有失敗，但有預期要跑的 Task 沒有 TI</td>
 </tr>
 <tr>
-<td>6</td>
 <td><code>STOP_WITH_ERROR</code></td>
 <td>沒有 TI 在執行、有失敗，而且有預期要跑的 Task 沒有 TI</td>
 </tr>
 </tbody>
 </table>
+<p>API 裡的值見<a href="../../reference/statuses/#fi">FI 的狀態</a>。</p>
 <ul>
 <li>「在執行」指 <code>CREATED</code>、<code>ISSUED</code>、<code>PENDING_TO_SCHEDULE</code>、<code>SCHEDULED</code>、<code>RUNNING</code>。</li>
 <li>「失敗」指 <code>FAILED_TO_CREATE</code>、<code>FAILED_TO_ISSUE</code>、<code>PENDING_TO_ISSUE</code>、<code>FAILED_TO_SCHEDULE</code>、<code>FAILED_TO_RUN</code>、<code>FAILED_TO_REAP</code>、<code>DONE_WITH_ERROR</code>、<code>JOB_MISSING</code>。其餘的結束狀態 <code>DONE</code> 與 <code>NORMAL_STOP</code> 算成功。</li>

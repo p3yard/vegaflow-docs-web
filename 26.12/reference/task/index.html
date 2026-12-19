@@ -12,7 +12,7 @@
         <link rel="prev" href="../endpoints/">
       
       
-        <link rel="next" href="../../releases/">
+        <link rel="next" href="../statuses/">
       
       
         
@@ -2432,6 +2432,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3605,6 +3689,7 @@
 <h3 id="query-override">網址參數會覆寫本文<a class="headerlink" href="#query-override" title="Permanent link">&para;</a></h3>
 <p>新增與更新時，網址參數（query string）裡和欄位同名的值會蓋過本文的同名欄位，例如 <code>PATCH /api/manager/task/12/?name=x</code> 會把名稱改成 <code>x</code>。不要在網址上帶和欄位同名的參數。</p>
 <h2 id="overview">欄位總覽<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<!-- catalog: fields Task -->
 <table>
 <thead>
 <tr>
@@ -3844,40 +3929,7 @@
 <li>最長執行時間是 0 時，一直停在 <code>ISSUED</code>。</li>
 </ul>
 <h4 id="spec-template">引用輸入資料<a class="headerlink" href="#spec-template" title="Permanent link">&para;</a></h4>
-<p>workload spec 是一個 Django 範本，執行時以這次 TI 的輸入資料（input payload）展開後才解析成 YAML：</p>
-<table>
-<thead>
-<tr>
-<th>寫法</th>
-<th>得到</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>{{ 鍵名 }}</code></td>
-<td>輸入資料該頂層鍵的值，轉成文字</td>
-</tr>
-<tr>
-<td><code>{{ 鍵名\|to_json }}</code></td>
-<td>該值的 JSON 寫法（字串會帶引號，物件和陣列保持結構）</td>
-</tr>
-<tr>
-<td><code>{{ input_payload }}</code></td>
-<td>整份輸入資料的 JSON（輸入資料裡若有名為 <code>input_payload</code> 的鍵，以它為準）</td>
-</tr>
-</tbody>
-</table>
-<div class="highlight"><pre><span></span><code><span class="w">          </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"process</span><span class="nv"> </span><span class="s">--date</span><span class="nv"> </span><span class="s">{{</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">}}"</span><span class="p p-Indicator">]</span>
-<span class="w">          </span><span class="nt">env</span><span class="p">:</span>
-<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OPTIONS</span>
-<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{{</span><span class="w"> </span><span class="nv">options|to_json</span><span class="w"> </span><span class="p p-Indicator">}}</span>
-</code></pre></div>
-<p>輸入資料裡<strong>沒有</strong>的鍵，展開成空字串，不會報錯。打錯鍵名時，產生的 YAML 會少一段或變成空值，請用<a href="#spec-preview">預覽</a>確認。</p>
-<p>用了 <code>{% %}</code> 標籤時，YAML 的結構要到執行時才確定，所以存檔時的 namespace 與資源檢查都略過，並給這個警告：<code>this template uses {% %} tags, so its structure depends on runtime data; ...</code>。略過之後：</p>
-<ul>
-<li>沒宣告 namespace 的，派工時拒絕（見<a href="#spec-namespace">namespace</a>）。</li>
-<li>資源沒寫齊的，派工時不會被擋，要到建立 Pod 時才會被 namespace 的配額拒絕（見<a href="#spec-resources">資源需求</a>）。</li>
-</ul>
+<p>workload spec 是一個 Django 範本，執行時以這次 TI 的輸入資料展開後才解析成 YAML。寫法、可用的值與 filter，見〈參考〉的<a href="../templates/#workload-spec">範本與保留字</a>。</p>
 <h4 id="spec-save-checks">存檔時的檢查<a class="headerlink" href="#spec-save-checks" title="Permanent link">&para;</a></h4>
 <p>錯誤（400，不會存）：</p>
 <table>
@@ -3990,9 +4042,28 @@
 <li>填優先層級的 id；不填（null）表示跟隨 Flow。層級由平台管理者定義，預設有 LOW、NORMAL、HIGH、CRITICAL。</li>
 <li><strong>Task 的層級不能低於所屬 Flow 的層級</strong>，可以高於：
   <code>This Task is at LOW but its Flow is at HIGH. A Task may be raised above its Flow -- for a step on the critical path of a fan-out -- but never dropped below it: no step of an urgent thing should be quietly deprioritised. Lower the Flow instead if that is what you meant.</code></li>
-<li>實際生效的層級是 Task 與 Flow 兩者中較高的那個（讀出時在 <code>effective_priority_tier</code>）。執行時依<a href="#cluster">叢集</a>對這個層級的對應寫入 <code>priorityClassName</code>；叢集沒有對應時不寫，Pod 的優先序為 0。</li>
+<li>實際生效的層級是 Task 與 Flow 兩者中較高的那個（讀出時在 <code>effective_priority_tier</code>，它的 <code>source</code> 說是哪一個，見下表）。執行時依<a href="#cluster">叢集</a>對這個層級的對應寫入 <code>priorityClassName</code>；叢集沒有對應時不寫，Pod 的優先序為 0。</li>
 <li>錯誤：<code>Invalid pk "{id}" - object does not exist.</code></li>
 </ul>
+<!-- catalog: enum EffectivePriorityTierSourceEnum -->
+<table>
+<thead>
+<tr>
+<th><code>source</code></th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task</code></td>
+<td>生效的是 Task 自己的層級</td>
+</tr>
+<tr>
+<td><code>flow</code></td>
+<td>生效的是所屬 Flow 的層級</td>
+</tr>
+</tbody>
+</table>
 <p>已知限制：畫面上會停用「這個叢集沒有對應」的層級，但 API 不檢查。</p>
 <h2 id="dag">上下游與觸發<a class="headerlink" href="#dag" title="Permanent link">&para;</a></h2>
 <h3 id="parent">上游 Task<a class="headerlink" href="#parent" title="Permanent link">&para;</a></h3>
@@ -4125,41 +4196,88 @@
 <ul>
 <li>API：<code>/api/manager/periodic_task_trigger/</code>；讀要 Viewer 以上，新增、修改、刪除要 Editor 以上。</li>
 </ul>
+<!-- catalog: fields PeriodicTaskTrigger -->
 <table>
 <thead>
 <tr>
 <th>欄位</th>
+<th>寫入</th>
 <th>說明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><code>id</code></td>
+<td>唯讀</td>
+<td></td>
+</tr>
+<tr>
 <td><code>task</code></td>
-<td>Task id，必填，建立後不能改</td>
+<td>必填</td>
+<td>Task id，建立後不能改</td>
 </tr>
 <tr>
 <td><code>name</code></td>
-<td>必填，最長 64 字</td>
+<td>必填</td>
+<td>最長 64 字</td>
 </tr>
 <tr>
 <td><code>desc</code></td>
 <td>選填</td>
+<td></td>
 </tr>
 <tr>
 <td><code>cron</code></td>
-<td>必填，五個欄位：分 時 日 月 週。只能用數字與 <code>* , / -</code>，時區是台北時間（UTC+8）</td>
+<td>必填</td>
+<td>五個欄位：分 時 日 月 週。只能用數字與 <code>* , / -</code>，時區是台北時間（UTC+8）</td>
 </tr>
 <tr>
 <td><code>enabled</code></td>
+<td>選填</td>
 <td>預設 <code>true</code></td>
 </tr>
 <tr>
 <td><code>input_payload_template</code></td>
-<td>這次執行的輸入資料，JSON 物件；字串值裡可以用 <code>{{ trigger_at }}</code> 與 filter <code>shift</code>、<code>floor</code>、<code>utc</code>、<code>strftime</code>（見下文）</td>
+<td>選填</td>
+<td>這次執行的輸入資料，JSON 物件；字串值裡可以用 <code>{{ trigger_at }}</code> 與 filter，見<a href="../templates/#periodic-trigger">週期觸發的輸入資料</a></td>
+</tr>
+<tr>
+<td><code>effective_from</code></td>
+<td>唯讀</td>
+<td>在建立時、<strong>改了 <code>cron</code></strong> 時、以及由停用改為啟用時，設為當下；在它之前的排定時間一律不執行</td>
+</tr>
+<tr>
+<td><code>created_by</code></td>
+<td>唯讀</td>
+<td>建立的帳號 id</td>
+</tr>
+<tr>
+<td><code>created_by_name</code></td>
+<td>唯讀</td>
+<td>建立的帳號名稱</td>
+</tr>
+<tr>
+<td><code>updated_by</code></td>
+<td>唯讀</td>
+<td>最後修改的帳號 id</td>
+</tr>
+<tr>
+<td><code>updated_by_name</code></td>
+<td>唯讀</td>
+<td>最後修改的帳號名稱</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>唯讀</td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>唯讀</td>
+<td></td>
 </tr>
 </tbody>
 </table>
-<p>唯讀欄位：<code>effective_from</code>、<code>created_by</code>、<code>created_by_name</code>、<code>updated_by</code>、<code>updated_by_name</code>、<code>created_at</code>、<code>updated_at</code>。<code>effective_from</code> 在建立時、<strong>改了 <code>cron</code></strong> 時、以及由停用改為啟用時，設為當下；在它之前的排定時間一律不執行。</p>
 <ul>
 <li>錯誤：<code>A cron schedule is required, e.g. "0 */6 * * *".</code>、<code>"@daily" is not supported; write the five fields out (e.g. "0 0 * * *" for @daily).</code>、<code>A cron schedule has exactly 5 fields (minute hour day-of-month month day-of-week); this one has {n}.</code>、<code>The {欄位} field "{值}" may use only digits and * , / - (no names such as MON or JAN, and no L W # ?).</code></li>
 <li>錯過排定時間超過寬限（預設 600 秒，由部署時的環境變數 <code>VEGAFLOW_PERIODIC_TASK_TRIGGER_GRACE_SECONDS</code> 決定，不在管理畫面）就不補跑。停用再啟用、或改了 <code>cron</code> 時，從那一刻起算，之前的不補。</li>
@@ -4168,55 +4286,11 @@
 <li>回應的外殼和 Task 的 API 不同：成功時 <code>message</code> 是 <code>Object is successfully created.</code> 這類句子；400 時 <code>message</code> 是 <code>There are mistakes in request parameters</code>，<code>return_data</code> 是 <code>{}</code>；沒有 <code>warnings</code>。</li>
 </ul>
 <h4 id="periodic-trigger-template">輸入資料的範本<a class="headerlink" href="#periodic-trigger-template" title="Permanent link">&para;</a></h4>
-<ul>
-<li>必須是 JSON 物件，否則：<code>The payload template must be a JSON object, like a Task input payload.</code></li>
-<li><strong>只有字串值會展開</strong>，鍵、數字、布林、<code>null</code> 照原樣；每個字串各自展開，展開的結果一律是字串。</li>
-<li>唯一的變數是 <code>trigger_at</code>：這次的排定時間，時區是台北時間（UTC+8）。</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>filter</th>
-<th>參數</th>
-<th>作用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>shift</code></td>
-<td>例如 <code>"-12h"</code>、<code>"+30m"</code>、<code>"-1d6h"</code>；單位 <code>m</code>、<code>h</code>、<code>d</code>、<code>w</code>，可以組合</td>
-<td>加減時間</td>
-</tr>
-<tr>
-<td><code>floor</code></td>
-<td><code>"15m"</code>（能整除 60 的分鐘數）、<code>"6h"</code>（能整除 24 的小時數）或 <code>"1d"</code></td>
-<td>依值本身的時區往下取整</td>
-</tr>
-<tr>
-<td><code>utc</code></td>
-<td>無</td>
-<td>轉成 UTC；要以 UTC 取整，先 <code>utc</code> 再 <code>floor</code></td>
-</tr>
-<tr>
-<td><code>strftime</code></td>
-<td>例如 <code>"%Y%m%d%H"</code></td>
-<td>轉成文字</td>
-</tr>
-</tbody>
-</table>
-<p>例：<code>{{ trigger_at|shift:"-12h"|floor:"6h"|strftime:"%Y%m%d%H" }}</code> 在台北時間 2026-10-08 14:00 得到 <code>"2026100800"</code>。不要用 Django 內建的 <code>|date</code>：它會把時間轉回伺服器時區，前面的 <code>|utc</code> 等於白做。</p>
-<p>範本寫錯時，在預覽、存檔與觸發三個地方都會被擋下，訊息以出錯的位置開頭（例如 <code>input_payload_template["a"][0]: ...</code>）。常見的訊息例如：</p>
-<ul>
-<li><code>unknown variable "{名稱}" (the only variable is trigger_at).</code></li>
-<li><code>|shift:"{參數}" is not a duration; use e.g. "-12h", "+30m", "-1d6h".</code></li>
-<li><code>|floor:"{參數}" is not a step that divides evenly; use minutes that divide 60 ("15m"), hours that divide 24 ("6h"), or "1d".</code></li>
-<li><code>|{filter} needs a time (trigger_at), got {型別} "{值}".</code></li>
-<li><code>a payload template cannot include other templates.</code></li>
-</ul>
-<p>屬性拼錯、未知的 filter 等其他錯誤也會擋下，訊息另有不同的寫法。</p>
-<p>存檔前可以先預覽：<code>POST /api/ui/periodic_task_trigger_preview/</code>，本文 <code>cron</code> 與 <code>input_payload_template</code>，回應 <code>next_times</code>（接下來的排定時間）、<code>rendered_for</code>、<code>rendered</code>（展開結果）與 <code>errors</code>。</p>
+<p><code>input_payload_template</code> 的字串值裡可以用 <code>{{ trigger_at }}</code> 與 VF 加的幾個 filter，寫錯會在預覽、存檔與觸發時擋下。寫法、例子與錯誤訊息，見<a href="../templates/#periodic-trigger">範本與保留字</a>。</p>
 <h4 id="periodic-trigger-instances">觸發紀錄<a class="headerlink" href="#periodic-trigger-instances" title="Permanent link">&para;</a></h4>
 <p>每一個排定時間，VF 有動作就留一筆紀錄：<code>GET /api/manager/periodic_task_trigger_instance/</code>（唯讀，要 Viewer 以上）；要篩選與分頁用 <code>GET /api/ui/periodic_task_trigger_instance_list_data/?periodic_task_trigger_id=...</code>。</p>
+<p>整筆唯讀。</p>
+<!-- catalog: fields PeriodicTaskTriggerInstance -->
 <table>
 <thead>
 <tr>
@@ -4226,12 +4300,24 @@
 </thead>
 <tbody>
 <tr>
+<td><code>id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>periodic_task_trigger</code></td>
+<td>屬於哪一個週期觸發</td>
+</tr>
+<tr>
 <td><code>trigger_at</code></td>
 <td>排定時間；同一個週期觸發同一個時間只有一筆</td>
 </tr>
 <tr>
-<td><code>status</code>／<code>status_text</code></td>
-<td><code>CREATED</code>（1，已登記、還沒回報）、<code>TRIGGERED</code>（2，產生了 TI，不論 TI 之後如何）、<code>FAILED_TO_TRIGGER</code>（3，沒產生 TI，原因在 <code>err_msg</code>）、<code>SKIPPED</code>（4，Task 或 Flow 在等待刪除）</td>
+<td><code>status</code></td>
+<td>值；名稱在 <code>status_text</code>。<code>CREATED</code>、<code>TRIGGERED</code>、<code>FAILED_TO_TRIGGER</code>、<code>SKIPPED</code> 的值與意思見<a href="../statuses/#periodic-trigger-instance">週期觸發的紀錄</a></td>
+</tr>
+<tr>
+<td><code>status_text</code></td>
+<td>狀態的名稱</td>
 </tr>
 <tr>
 <td><code>task_instance_id</code></td>
@@ -4239,11 +4325,19 @@
 </tr>
 <tr>
 <td><code>input_payload</code></td>
-<td>展開後的輸入資料，<strong>只在 <code>FAILED_TO_TRIGGER</code> 時有值</strong>；<code>TRIGGERED</code> 時是 <code>null</code>，這次的輸入資料在產生的 TI 上</td>
+<td>展開後的輸入資料，<strong>只在範本展開成功、卻沒產生 TI（<code>FAILED_TO_TRIGGER</code>）時有值</strong>。範本本身展開失敗時是 <code>null</code>，原因在 <code>err_msg</code>；<code>TRIGGERED</code> 時也是 <code>null</code>，這次的輸入資料在產生的 TI 上</td>
 </tr>
 <tr>
-<td><code>err_msg</code>、<code>created_at</code>、<code>updated_at</code></td>
-<td></td>
+<td><code>err_msg</code></td>
+<td>沒產生 TI 的原因</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>登記的時間</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>最後一次改寫的時間</td>
 </tr>
 </tbody>
 </table>
@@ -4252,8 +4346,61 @@
 <p>TI 的狀態變化時，對外送出 HTTP 請求。</p>
 <ul>
 <li>API：<code>/api/manager/task_webhook/</code>；讀要 Viewer 以上，新增、修改、刪除要 Editor 以上。</li>
-<li>欄位：<code>task</code>、<code>name</code>（必填，最長 64）、<code>desc</code>、<code>trigger_condition</code>、<code>request_template</code>（新增時必填）、<code>secrets</code>（只能寫）、<code>secret_names</code>（唯讀）。只對建立之後發生的狀態變化送出。</li>
+<li>只對建立之後發生的狀態變化送出。</li>
 </ul>
+<!-- catalog: fields TaskWebhook -->
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>寫入</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>唯讀</td>
+<td></td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td>必填</td>
+<td>掛在哪個 Task（id）</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>必填</td>
+<td>最長 64 字</td>
+</tr>
+<tr>
+<td><code>desc</code></td>
+<td>選填</td>
+<td></td>
+</tr>
+<tr>
+<td><code>trigger_condition</code></td>
+<td>選填</td>
+<td>什麼狀態變化時送出，見下表</td>
+</tr>
+<tr>
+<td><code>request_template</code></td>
+<td>新增時必填</td>
+<td>送出的請求，見下文與<a href="../templates/#webhook">範本與保留字</a></td>
+</tr>
+<tr>
+<td><code>secret_names</code></td>
+<td>唯讀</td>
+<td>存著的秘密的名稱，值永遠不回；存著的秘密用目前的金鑰解不開時是 <code>null</code></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>唯讀</td>
+<td>建立的時間</td>
+</tr>
+</tbody>
+</table>
+<p>秘密的值用 <code>secrets</code> 寫入，只能寫、讀不回，見<a href="#task-webhook-secrets">秘密</a>。</p>
 <p><code>trigger_condition</code>（任一個有設定的條件成立就送出）：</p>
 <table>
 <thead>
@@ -4318,86 +4465,7 @@
 </table>
 <p><code>auth</code> 不再接受：存檔時回 400。帳密改放在<a href="#task-webhook-secrets">秘密</a>裡，用 <code>header</code> 送出，寫法見下。</p>
 <h4 id="task-webhook-template">範本<a class="headerlink" href="#task-webhook-template" title="Permanent link">&para;</a></h4>
-<ul>
-<li><strong>只展開字串值</strong>：<code>url</code>、<code>method</code>、<code>header</code> 與 <code>proxies</code> 的值、<code>json</code> 裡的每一個字串。鍵、數字、布林、<code>null</code> 不展開，JSON 的結構在展開前後不變。代入的值只會成為某個字串的內容，不會改變結構，也不做任何跳脫：值裡有引號、換行、反斜線、<code>&amp;</code>、<code>&lt;</code> 都原樣送出。</li>
-<li><strong>只能用 <code>{{ 名稱 }}</code> 與 <code>{{ 名稱|過濾器 }}</code></strong>。任何 <code>{% %}</code> 標籤（<code>if</code>、<code>for</code>、<code>include</code>、<code>load</code>、<code>debug</code> 等）都拒絕。<code>{# 註解 #}</code> 可以用，展開後消失。</li>
-<li><strong>過濾器</strong>：Django 內建的（例如 <code>default</code>、<code>yesno</code>、<code>upper</code>、<code>truncatechars</code>）、<code>dirname</code>、<code>basename</code>、<code>to_json</code>。過濾器的參數用單引號或雙引號都可以，例如 <code>{{ task_instance.exit_code|yesno:"failed,ok" }}</code>。</li>
-<li><strong>存檔時檢查</strong>：用到下表以外的名稱、不存在的秘密、標籤、別的過濾器、或語法錯誤，回 400，訊息帶 JSON 路徑，並列出可用的名稱。觸發時，送出前再用同樣的規則檢查一次（範本可能是升級前存的）。</li>
-<li>展開失敗時不送出、不起算冷卻時間，送出紀錄的 <code>response</code> 記為 <code>{"error": "Could not render the webhook: ..."}</code>，寫明哪個字串、哪個名稱。</li>
-<li><strong>大小上限</strong>，防止範本讓 VF 造出用不完的文字：</li>
-<li>一個範本字串最長 65,536 字元（存檔時檢查）。</li>
-<li><code>center</code>、<code>ljust</code>、<code>rjust</code>、<code>stringformat</code>、<code>floatformat</code> 的參數裡的數字最大 10,000（字面值存檔時檢查，用名稱當參數的在展開時檢查）。</li>
-<li>每個過濾器收到與產出的值最長 1,048,576 字元；只會變短的過濾器（例如 <code>truncatechars</code>、<code>slice</code>、<code>default</code>）不限收到的長度。</li>
-<li>一個請求展開後的所有字串合計最長 1,048,576 字元。超過時這次不送，紀錄寫明原因。</li>
-</ul>
-<p>可以用的名稱。規則是：Flow、Task、FI、TI、webhook 五種物件的欄位，拿掉外鍵、多對多、方法與秘密，其餘都可以用。</p>
-<table>
-<thead>
-<tr>
-<th>名稱</th>
-<th>可用的欄位</th>
-<th>Task webhook</th>
-<th>Flow webhook</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>flow</code></td>
-<td><code>id</code>、<code>name</code>、<code>desc</code>、<code>advance_config</code>、<code>pending_deletion_at</code></td>
-<td>✓</td>
-<td>✓</td>
-</tr>
-<tr>
-<td><code>task</code></td>
-<td><code>id</code>、<code>name</code>、<code>desc</code>、<code>active</code>、<code>pending_deletion_at</code>、<code>max_concurrent_instances</code>、<code>max_running_time</code>、<code>dependancy</code>、<code>k8s_workload_spec_template</code>、<code>output_payload_fullpaths</code>、<code>operation_scenario</code>、<code>scenario_payloads</code>、<code>inherit_input_payload</code>、<code>vegaflow_info_in_payload</code>、<code>rerun_policy</code></td>
-<td>✓</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>flow_instance</code></td>
-<td><code>id</code>、<code>status</code>、<code>status_text</code>、<code>create_at</code>、<code>update_at</code>、<code>share_space_path</code>、<code>dag_snapshot_hash</code></td>
-<td>✓</td>
-<td>✓</td>
-</tr>
-<tr>
-<td><code>task_instance</code></td>
-<td><code>id</code>、<code>status</code>、<code>status_text</code>、<code>err_msg</code>、<code>create_at</code>、<code>issue_at</code>、<code>status_change_at</code>、<code>issue_on_node</code>、<code>namespace</code>、<code>cluster</code>、<code>input_payload</code>、<code>k8s_workload_spec</code>、<code>run_at</code>、<code>container_id</code>、<code>pod_name</code>、<code>exit_code</code>、<code>exit_at</code>、<code>inspect_result</code>、<code>log</code>、<code>merged_output_payload</code>、<code>end_at</code>、<code>note</code></td>
-<td>✓</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>webhook</code></td>
-<td><code>id</code>、<code>name</code>、<code>desc</code>、<code>trigger_condition</code>、<code>created_at</code></td>
-<td>✓</td>
-<td>✓</td>
-</tr>
-<tr>
-<td><code>task_webhook</code>／<code>flow_webhook</code></td>
-<td>同 <code>webhook</code>（舊的名稱，保留給既有的範本）</td>
-<td><code>task_webhook</code></td>
-<td><code>flow_webhook</code></td>
-</tr>
-<tr>
-<td><code>event</code></td>
-<td><code>occurred_at</code>：這次狀態變化的時間</td>
-<td>✓</td>
-<td>✓</td>
-</tr>
-<tr>
-<td><code>secrets</code></td>
-<td><code>secrets.&lt;名稱&gt;</code>：這個 webhook 的<a href="#task-webhook-secrets">秘密</a></td>
-<td>✓</td>
-<td>✓</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><code>status</code>、<code>status_text</code>、<code>exit_code</code> 是<strong>觸發當下那次狀態變化</strong>的值：TI 之後被重跑，照樣是當時的。Task webhook 的 <code>flow_instance.status</code> 是送出前讀到的 FI 狀態。<code>status</code> 是數值，<code>status_text</code> 是狀態名（例如 <code>FAILED_TO_RUN</code>）。</li>
-<li>時間是 ISO 8601 字串，帶時區。</li>
-<li>JSON 欄位（<code>input_payload</code>、<code>k8s_workload_spec</code>、<code>inspect_result</code>、<code>merged_output_payload</code>、<code>dependancy</code>、<code>output_payload_fullpaths</code>、<code>scenario_payloads</code>、<code>rerun_policy</code>、<code>advance_config</code>、<code>trigger_condition</code>）可以往下取，例如 <code>{{ task_instance.input_payload.date }}</code>、<code>{{ task_instance.input_payload.list.0 }}</code>；取不到時展開失敗、不送出。直接寫 <code>{{ task_instance.input_payload }}</code> 會印成 Python 的寫法（例如 <code>{'a': 1}</code>），要 JSON 文字用 <code>{{ task_instance.input_payload|to_json }}</code>。其他欄位不能往下取。</li>
-<li>外鍵（例如 <code>task.cluster</code>、<code>task_instance.task</code>）、多對多（例如 <code>task.parent</code>）、<code>webhook.request_template</code> 都不能用：範本拿到的是上表欄位組成的純資料，沒有任何物件，也就沒有方法可以呼叫。</li>
-<li><strong><code>task_instance.log</code> 可能很大</strong>。VF 不替你截斷：超過上面的上限就這次不送。要送一部分，用 <code>{{ task_instance.log|truncatechars:10000 }}</code>。放進請求本文時，也要留意對方服務能接受的大小與 <code>timeout</code>。</li>
-</ul>
+<p><code>request_template</code> 的字串值可以引用 Flow、Task、FI、TI、webhook 的欄位與這個 webhook 的秘密；<code>{% %}</code> 標籤一律拒絕，寫錯在存檔時就擋下。可用的名稱、filter 與大小上限，見<a href="../templates/#webhook">範本與保留字</a>。</p>
 <h4 id="task-webhook-secrets">秘密<a class="headerlink" href="#task-webhook-secrets" title="Permanent link">&para;</a></h4>
 <p>每個 webhook 有自己的一組秘密（名稱→值），加密存放，<strong>只能寫、不能讀</strong>。</p>
 <ul>
@@ -4450,25 +4518,7 @@
 </ul>
 </li>
 </ul>
-<p>保留字（不是路徑）：</p>
-<table>
-<thead>
-<tr>
-<th>保留字</th>
-<th>作用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>INPUT_PAYLOAD</code></td>
-<td>輸出資料先放入這次的輸入資料，再被檔案的內容覆蓋。同 <a href="#inherit_input_payload"><code>inherit_input_payload</code></a></td>
-</tr>
-<tr>
-<td><code>VEGAFLOW_INFO</code></td>
-<td>輸出資料加入鍵 <code>VFINFO_FLOW_&lt;Flow id&gt;</code>，內容是這次 TI 與 FlowInstance 的資訊。同 <a href="#vegaflow_info_in_payload"><code>vegaflow_info_in_payload</code></a></td>
-</tr>
-</tbody>
-</table>
+<p>保留字（不是路徑）<code>INPUT_PAYLOAD</code>、<code>VEGAFLOW_INFO</code> 與舊名 <code>DOCKERFLOW_INFO</code>，見<a href="../templates/#payload-words">輸出資料的保留字與舊名</a>。</p>
 <p>已知限制：</p>
 <ul>
 <li>畫面上 Output Payload 分頁的「Payload」按鈕預填 <code>/payload/path</code>，不在 <code>/file_exchange_space/</code> 底下，沒改就存會被拒絕。</li>
@@ -4552,6 +4602,8 @@
 <p><code>incompatible</code> 列出不要和這個 Task 排在<strong>同一個節點</strong>上執行的 Task（不是「不同時執行」）。執行時，VF 依它產生 Pod 反親和條款（以節點為單位、跨所有 namespace），附加在你自己寫的 affinity 之後。</p>
 <p>已知限制：目前<strong>無法設定</strong>。畫面上有 incompatible 分頁，但 API 不接受這個欄位，送出會被忽略；只能讀到既有的值。</p>
 <h3 id="read-only">唯讀欄位<a class="headerlink" href="#read-only" title="Permanent link">&para;</a></h3>
+<p>這張表和<a href="#overview">欄位總覽</a>合起來，是 API 讀出的 Task 的全部欄位。</p>
+<!-- catalog: fields Task -->
 <table>
 <thead>
 <tr>
@@ -4563,6 +4615,10 @@
 <tr>
 <td><code>id</code></td>
 <td>Task id</td>
+</tr>
+<tr>
+<td><code>flow_name</code></td>
+<td>所屬 Flow 現在的名稱</td>
 </tr>
 <tr>
 <td><code>pending_deletion_at</code></td>

@@ -1989,6 +1989,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2703,7 +2787,7 @@
 </table>
 <ul>
 <li><strong>管理者不能替別人設定密碼。</strong> 經 API 帶 <code>password</code> 一律被拒。本機帳號的第一個密碼由本人設定；忘記密碼時，用<a href="#rescue">救援</a>。</li>
-<li>經 API 建立時，不帶 <code>platform_role</code> 就是 <code>member</code>；帶空值會被拒絕。<code>status</code> 只接受 <code>active</code> 與 <code>inactive</code>。不帶 <code>first_sign_in</code> 就是寄啟用信，VF 不能寄信時會被拒絕。</li>
+<li>經 API 建立時，不帶 <code>platform_role</code> 就是 <code>member</code>；帶空值會被拒絕。<code>status</code> 只接受 <code>active</code> 與 <code>inactive</code>。<code>first_sign_in</code> 決定本機帳號第一次怎麼登入，見<a href="#first-sign-in">第一次登入</a>；不帶就是寄啟用信，VF 不能寄信時會被拒絕。</li>
 <li>AD/LDAP 與 OIDC 帳號沒有本機密碼。這兩種登入方式也可以設定成第一次登入時自動建立帳號，見<a href="../sign-in-methods/#create-at-first-sign-in">登入方式</a>；自動建立的帳號是 <code>member</code>。</li>
 </ul>
 <h2 id="first-sign-in">第一次登入<a class="headerlink" href="#first-sign-in" title="Permanent link">&para;</a></h2>
@@ -2723,6 +2807,26 @@
 <tr>
 <td><code>A one-time password, shown once now</code></td>
 <td>建立後畫面顯示一組一次性密碼，<strong>只顯示這一次</strong>。當面或用電話交給本人，不要用 email。本人用它登入後只能改密碼</td>
+</tr>
+</tbody>
+</table>
+<p>經 API 建立時，選項寫在 <code>first_sign_in</code>：</p>
+<!-- catalog: enum FirstSignInEnum -->
+<table>
+<thead>
+<tr>
+<th><code>first_sign_in</code></th>
+<th>對應的選項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>activation_mail</code></td>
+<td><code>Mail an activation link (the account chooses its password)</code>（預設）</td>
+</tr>
+<tr>
+<td><code>one_time_password</code></td>
+<td><code>A one-time password, shown once now</code>；回應帶這組密碼，只有這一次</td>
 </tr>
 </tbody>
 </table>

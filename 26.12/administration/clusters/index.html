@@ -2155,6 +2155,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3735,6 +3819,36 @@ kubectl<span class="w"> </span>patch<span class="w"> </span>pv<span class="w"> <
 </tr>
 </tbody>
 </table>
+<p>經 API 要求卸除時，<code>mode</code> 是下面三者之一：</p>
+<!-- catalog: enum OffboardRequestModeEnum -->
+<table>
+<thead>
+<tr>
+<th><code>mode</code></th>
+<th>對應上表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manual</code></td>
+<td>Manual（兩種），勾選與否是 <code>remove_remote</code></td>
+</tr>
+<tr>
+<td><code>automatic</code></td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td><code>interactive</code></td>
+<td>Interactive</td>
+</tr>
+</tbody>
+</table>
+<p>兩種 Manual 怎麼選：</p>
+<ul>
+<li><strong>勾選</strong>（API 帶 <code>"remove_remote": true</code>）：VF 還存著派工用的 token、連得到那座叢集時用。VF 先用這個 token 刪掉 bundle 授權它刪的物件，剩下的列出指令給你。全部成功、而且 TI pod watcher 已經不在時，才記為已卸除；否則回 409，叢集仍是已登錄，已經刪掉的不會回來，可以再按一次，或自己執行列出的指令。沒有存 token、或這套 VF 還沒有 VF ID 時不能勾選。</li>
+<li><strong>不勾選</strong>：VF 連不到那座叢集、token 已經失效，或你要自己執行全部指令時用。VF 看不到你做了什麼，只記下是誰、何時說完成。</li>
+<li><code>remove_remote</code> 只能配 <code>manual</code>；配其他兩種回 400，因為那兩種用你貼的 admin token 刪除。</li>
+</ul>
 <p><strong>Manual 由 VF 刪除時</strong>的順序與規則：</p>
 <ol>
 <li>先刪 TI pod watcher 的 namespace：停止回報，連同 TI pod watcher、它的 key 與 claim 一起移除。</li>

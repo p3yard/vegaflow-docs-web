@@ -1889,6 +1889,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2377,7 +2461,7 @@
 </tr>
 <tr>
 <td>刪除 Flow</td>
-<td><code>DELETE /api/manager/flow/{id}/</code>，回應 <code>{"outcome": "deleted"}</code> 或 <code>{"outcome": "pending_deletion"}</code></td>
+<td><code>DELETE /api/manager/flow/{id}/</code>，回應 <code>{"outcome": "deleted"}</code> 或 <code>{"outcome": "pending_deletion"}</code>；締結的 VF 拿不掉遠端上下游時回 409（見<a href="../../reference/statuses/#deletion-outcome">刪除的結果</a>）</td>
 <td>Manager</td>
 </tr>
 <tr>
@@ -2471,7 +2555,7 @@
 <p>這些寫入也不在 <a href="#openapi">API 規格</a>裡。</p>
 <p><code>/api/manager/</code> 沒有可用的 TI 單筆讀取（見<a href="#limitations">已知限制</a>）；讀一個 TI，用 <code>GET /api/ui/task_instance_card_data/{TI id}/</code>（見<a href="#ui-only">網頁介面用的 API</a>）。RUN 與 RERUN 的回應本身也帶著那個 TI 的內容。</p>
 <ul>
-<li>TI 的 <code>status</code> 是數字，<code>status_text</code> 是狀態名（例如 <code>RUNNING</code>）；數字與名稱的對照見 <a href="../../overview/lifecycle/#ti-status-values">TI 的狀態</a>。列表 API 的篩選寫名稱。</li>
+<li>TI 的 <code>status</code> 是數字，<code>status_text</code> 是狀態名（例如 <code>RUNNING</code>）；數字與名稱的對照見<a href="../../reference/statuses/#ti">狀態值總表</a>。列表 API 的篩選寫名稱。</li>
 <li>RUN 建立的 FI，id 在回應的 <code>return_data.task_instance_details.flow_instance</code>；TI 的 id 是 <code>task_instance_details.id</code>。</li>
 <li>要等一個 TI 結束，定期讀 <code>GET /api/ui/task_instance_card_data/{TI id}/</code>，看 <code>status_text</code>。請放慢間隔：讀取也計入<a href="../../reference/api/#rate-limits">限流</a>。</li>
 </ul>

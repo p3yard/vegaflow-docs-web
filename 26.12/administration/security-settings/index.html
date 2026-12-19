@@ -1849,6 +1849,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2535,6 +2619,30 @@
 <td><code>security.mfa_remember_days</code></td>
 <td>30</td>
 <td><strong>0 表示關閉</strong>，否則 1～90 天。勾了「Remember this browser」的瀏覽器，這段時間內不再要求驗證碼；本人改了密碼或被重設兩步驟登入，記住就失效。縮短天數也適用已經記住的瀏覽器。<strong>改成 0 會同時忘掉所有帳號記住的瀏覽器，之後改回非 0 也不會恢復</strong>。生效：下次登入</td>
+</tr>
+</tbody>
+</table>
+<p><code>security.mfa_policy</code> 的值，也是帳號 API 的 <code>mfa.policy</code>：</p>
+<!-- catalog: enum PolicyEnum -->
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>off</code></td>
+<td>不要求任何人輸入驗證碼，也不能新設定</td>
+</tr>
+<tr>
+<td><code>optional</code></td>
+<td>設定了的人登入時要輸入驗證碼。預設</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td>每個適用的帳號都必須設定</td>
 </tr>
 </tbody>
 </table>

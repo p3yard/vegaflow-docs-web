@@ -1794,6 +1794,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2165,7 +2249,26 @@
 <li>頁面下方寫著救援登入頁的網址 <code>&lt;網頁介面的網址&gt;/login/rescue</code>。<strong>先把它記在 VF 以外的地方</strong>，見<a href="#rescue-page">救援登入頁</a>。</li>
 </ul>
 <h2 id="common-fields">新增與共同欄位<a class="headerlink" href="#common-fields" title="Permanent link">&para;</a></h2>
-<p>按新增後先選類型：OpenID Connect 或 AD/LDAP Bind。本機登入方式只有內建的一個，不能新增。</p>
+<p>按新增後先選類型：OpenID Connect 或 AD/LDAP Bind。本機登入方式只有內建的一個，不能新增。經 API 新增時寫在 <code>provider_type</code>：</p>
+<!-- catalog: enum ProviderTypeEnum -->
+<table>
+<thead>
+<tr>
+<th><code>provider_type</code></th>
+<th>類型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oidc</code></td>
+<td>OpenID Connect</td>
+</tr>
+<tr>
+<td><code>ad</code></td>
+<td>AD/LDAP Bind</td>
+</tr>
+</tbody>
+</table>
 <p>選類型時要注意：Active Directory 前面如果有 ADFS 2019／2022 或 Microsoft Entra ID，選 <strong>OpenID Connect</strong>，使用者的密碼不會經過 VF；只有要讓 VF 直接對目錄服務驗證帳號密碼時，才選 AD/LDAP Bind。</p>
 <table>
 <thead>

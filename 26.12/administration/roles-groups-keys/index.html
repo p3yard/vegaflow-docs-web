@@ -1884,6 +1884,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2655,24 +2739,29 @@
 </tr>
 </tbody>
 </table>
-<p>每個例外三選一：</p>
+<p>每個例外三選一（API 的 <code>mode</code>）：</p>
+<!-- catalog: enum RateLimitModeEnum -->
 <table>
 <thead>
 <tr>
-<th>選項</th>
+<th><code>mode</code></th>
+<th>畫面上的選項</th>
 <th>意思</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><code>default</code></td>
 <td>Follow the Security page</td>
 <td>照 Security 頁的數字</td>
 </tr>
 <tr>
+<td><code>limit</code></td>
 <td>Its own number a minute</td>
-<td>自己的數字，1～100000</td>
+<td>自己的數字，1～100000，放在 <code>per_minute</code></td>
 </tr>
 <tr>
+<td><code>unlimited</code></td>
 <td>No limit</td>
 <td>不限流</td>
 </tr>

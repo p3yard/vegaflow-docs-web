@@ -1795,6 +1795,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/statuses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    狀態值總表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    對外欄位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    範本與保留字
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2195,7 +2279,7 @@
 </tbody>
 </table>
 <ul>
-<li>字串值可以用 <code>{{ trigger_at }}</code> 與 <code>shift</code>、<code>floor</code>、<code>utc</code>、<code>strftime</code> 四個 filter，說明在對話框的 <code>Template syntax</code>。<strong>唯一的變數是 <code>trigger_at</code></strong>：沒有 Flow 或 Task 的 id，也沒有「現在」；寫了不存在的變數，預覽、存檔與執行時都會報錯。只有字串值會展開，鍵、數字、布林值照原樣。例如 <code>{{ trigger_at|shift:"-12h"|floor:"6h"|strftime:"%Y%m%d%H" }}</code>，在 2026-10-08 14:00 得到 <code>"2026100800"</code>。</li>
+<li>字串值可以用 <code>{{ trigger_at }}</code> 與 VF 加的幾個 filter（見<a href="../../reference/templates/#periodic-trigger">週期觸發的輸入資料</a>），說明也在對話框的 <code>Template syntax</code>。<strong>唯一的變數是 <code>trigger_at</code></strong>：沒有 Flow 或 Task 的 id，也沒有代表「現在」的變數（Django 的 <code>{% now %}</code> 標籤可以用，但它是展開當下的時間，不是排定時間）；寫了不存在的變數，預覽、存檔與執行時都會報錯。只有字串值會展開，鍵、數字、布林值照原樣。例如 <code>{{ trigger_at|shift:"-12h"|floor:"6h"|strftime:"%Y%m%d%H" }}</code>，在 2026-10-08 14:00 得到 <code>"2026100800"</code>。</li>
 <li><code>trigger_at</code> 是這次<strong>排定</strong>的時間，不是實際開始的時間。</li>
 <li>要以 UTC 取整，<code>utc</code> 要放在 <code>floor</code> 前面。格式化用 <code>strftime</code>，不要用 <code>date</code>：<code>date</code> 會把 UTC 轉回 VF 的時區。</li>
 <li>打字停下 0.4 秒後，畫面就請伺服器檢查 cron 與範本，錯誤寫在欄位下方。預覽、存檔與實際執行用的是同一套檢查，所以預覽沒錯的，存檔和執行也不會因為格式出錯。</li>
