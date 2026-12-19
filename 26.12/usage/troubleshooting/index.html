@@ -1901,6 +1901,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    錯誤訊息索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2198,7 +2226,7 @@
 
 
 <h1 id="troubleshooting">常見問題<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h1>
-<p>這一頁從 Flow 與 Task 作者看到的症狀出發，說明先看哪裡、常見的原因與處理。TI 與 FI 每個狀態的意思見<a href="../../overview/lifecycle/">生命週期</a>；錯誤訊息照畫面原文（英文）列出，方便比對。</p>
+<p>這一頁從 Flow 與 Task 作者看到的症狀出發，說明先看哪裡、常見的原因與處理。手上已經有一則訊息時，也可以直接查<a href="../../reference/errors/">錯誤訊息索引</a>。TI 與 FI 每個狀態的意思見<a href="../../overview/lifecycle/">生命週期</a>；錯誤訊息照畫面原文（英文）列出，方便比對。</p>
 <p>處理不了、看起來是叢集或平台的問題時，把 TI 的 id、狀態與 <code>Error Msg</code> 一起交給管理者。</p>
 <h2 id="screen">畫面與權限<a class="headerlink" href="#screen" title="Permanent link">&para;</a></h2>
 <table>
@@ -2295,7 +2323,7 @@
 <td>這個 Flow 不能派到那個 namespace：沒登錄、沒授權給群組，或 Flow 沒有綁定。照訊息處理，見<a href="../run-and-rerun/#namespace-refused">派工被 namespace 擋下時</a>；綁好之後 RERUN 那個 TI</td>
 </tr>
 <tr>
-<td>RUN 或 RERUN 後出現 <code>Task instance is recorded but could not be issued.</code>，訊息含 <code>Cluster "&lt;代號&gt;" is disabled</code> 或 <code>is not fully onboarded yet</code></td>
+<td>RUN 或 RERUN 後出現 <code>Task instance is recorded but could not be issued.</code>（RERUN 是 <code>Rerun task instance is recorded but could not be issued.</code>），訊息含 <code>Cluster "&lt;代號&gt;" is disabled</code> 或 <code>is not fully onboarded yet</code></td>
 <td>Task 的叢集</td>
 <td>那座叢集被停用或還沒登錄完成。<strong>TI 已經記為 <code>FAILED_TO_ISSUE</code></strong>，不要再 RUN，那會多建一個 FI。請管理者處理叢集，或把 Task 改到別的叢集，然後 RERUN 那個 TI</td>
 </tr>

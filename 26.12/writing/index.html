@@ -1773,6 +1773,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    錯誤訊息索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2368,6 +2396,7 @@
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json,sys; sys.path.insert(0,"docs/tools"); import reference_catalog_checker as c; print("\n".join(c.known_variables(json.load(open("facts.json")))))'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">LC_ALL</span><span class="o">=</span>C<span class="w"> </span>sort<span class="w"> </span>&gt;<span class="w"> </span>known_now.txt
 </code></pre></div>
 <p>剩下的名稱中，這幾類不是部署者設的環境變數，人工排除：Django 的設定名稱（例如 <code>OIDC_OP_*</code>、<code>OIDC_RP_SIGN_*</code>）、建置腳本的變數（<code>VEGAFLOW_BUILD_*</code>，以及指定映像名稱與 tag 的那幾個）、另一個程式 agent client 的變數（<code>VEGAFLOW_AGENT_CLIENT_*</code>）、程式裡的常數名（例如登入方式的程式裡以 <code>OIDC_</code> 開頭的模組常數），以及比第一個版本 tag 還早就不讀、之後只留在註解裡的名字。其餘的，程式已經不讀又不警告的，加進改名表。平台設定的部署預設 <code>VEGAFLOW_SETTING_&lt;鍵&gt;</code> 是由鍵組出來的，不會以字面出現在程式裡，這個掃描抓不到：設定的鍵改名時（看 migration 與升級表），另外加列。
+- <a href="../reference/errors/">錯誤訊息索引</a>引用的訊息是文字，上面的工具不比對。另有 <code>docs/tools/message_reference_checker.py</code>：把每段引用以 <code>&lt;…&gt;</code> 與 <code>…</code> 切開，切出的固定文字要<strong>依序出現在程式寫出的同一個字串</strong>裡（<code>core/</code>，不含測試、migrations 與 docstring）。它<strong>只報告、不擋</strong>，出版前看一次它的報告：找不到的，改頁面；是程式執行時才拼起來的，加進工具的 <code>ASSEMBLED</code>，寫明怎麼拼的，並列出程式裡一定還在的固定片段，工具照樣比對這些片段；是別的程式（例如 Django REST framework）寫的，加進 <code>OTHER_PROGRAMS</code>。太短、沒有可比對文字的引用不比對，報告裡寫出有幾段。不需要後端的環境。
 - 改了這些表、送審之前，以及每次發布之前，都跑一次。挑進版本分支之前，用版本分支的程式另外產生一份事實檔再跑；對不上的列不挑。
 - 每份清單用哪幾欄、怎麼比對，寫在檢查工具開頭的說明裡。新增一份清單，要同時改檢查工具與它的測試。</p>
 </li>

@@ -2040,6 +2040,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    錯誤訊息索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2580,7 +2608,7 @@
 </ul>
 <h3 id="refusal-codes">帶代碼的回應<a class="headerlink" href="#refusal-codes" title="Permanent link">&para;</a></h3>
 <p>有些回應在外殼的頂層另帶 <code>code</code>，讓呼叫端不必讀訊息就能決定下一步。大多是拒絕，也有幾個是成功的回應。下面依 API 列出這一版所有會帶 <code>code</code> 的回應；沒有 <code>code</code> 的，照狀態碼與訊息處理。</p>
-<p>帳號與登入的兩張表，API 規格列出了 <code>code</code> 的每一個值，每一版發布前由工具和規格比對。其餘各組，規格沒有列出 <code>code</code> 的值，這幾張表是照程式整理的，工具目前不比對。</p>
+<p>每一版發布前，這些表都由工具比對：帳號與登入的兩張表，和 API 規格列出的 <code>code</code> 值比對；其餘各組，規格沒有列出 <code>code</code> 的值，改和程式裡寫出的 <code>code</code> 比對：呼叫時以關鍵字或位置給的 <code>code</code>（函式或類別定義在同一個模組時，類別看它的 <code>__init__</code>）、字典的 <code>'code'</code>、<code>X['code'] = …</code> 的指定、<code>X.setdefault('code', …)</code>，以及 <code>CODE_</code> 開頭的常數。以這些寫法多寫或少寫一個，都會被找出來；從別的模組的函式傳進來、由幾段字拼出來，或是查找的預設值（例如 <code>d.get(k, 'x')</code> 的 <code>'x'</code>）的代碼，工具看不到。</p>
 <h4 id="codes-account">帳號與登入<a class="headerlink" href="#codes-account" title="Permanent link">&para;</a></h4>
 <!-- catalog: enum CodedRefusalCodeEnum -->
 <table>
@@ -2642,6 +2670,7 @@
 </tbody>
 </table>
 <h4 id="codes-rate-limit">限流<a class="headerlink" href="#codes-rate-limit" title="Permanent link">&para;</a></h4>
+<!-- catalog: response-codes -->
 <table>
 <thead>
 <tr>
@@ -2660,6 +2689,7 @@
 </table>
 <h4 id="codes-flow-members">Flow 的成員<a class="headerlink" href="#codes-flow-members" title="Permanent link">&para;</a></h4>
 <p><code>/api/authz/flow_permission/</code>（讀取與儲存）：</p>
+<!-- catalog: response-codes -->
 <table>
 <thead>
 <tr>
@@ -2683,6 +2713,7 @@
 </table>
 <h4 id="codes-grants">namespace 的授權<a class="headerlink" href="#codes-grants" title="Permanent link">&para;</a></h4>
 <p><code>/api/authz/admin/user_group_onboarded_namespace_grants/</code> 與它的單筆、刪除前影響：</p>
+<!-- catalog: response-codes -->
 <table>
 <thead>
 <tr>
@@ -2722,6 +2753,7 @@
 <p>本文不是 JSON 物件時，全站的本文檢查先擋下，回沒有 <code>code</code> 的 400 <code>{"detail": "…"}</code>（見<a href="#envelopes">回應的外殼</a>）。程式裡另有一道同樣的檢查，回 <code>code: "not_an_object"</code>，只是防禦用，經 HTTP 呼叫遇不到；下一組也是。</p>
 <h4 id="codes-bindings">namespace 的綁定<a class="headerlink" href="#codes-bindings" title="Permanent link">&para;</a></h4>
 <p><code>/api/authz/flow_onboarded_namespace_bindings/</code>（列出、綁定、依 Flow 刪除）與它的單筆刪除，以及使用者群組的綁定清單 <code>/api/authz/user_groups/{id}/flow_onboarded_namespace_bindings/</code>：</p>
+<!-- catalog: response-codes -->
 <table>
 <thead>
 <tr>
@@ -2790,6 +2822,7 @@
 </table>
 <h4 id="codes-clusters">叢集<a class="headerlink" href="#codes-clusters" title="Permanent link">&para;</a></h4>
 <p><code>/api/manager/admin/clusters/{slug}/</code> 與它的 bundle：</p>
+<!-- catalog: response-codes -->
 <table>
 <thead>
 <tr>

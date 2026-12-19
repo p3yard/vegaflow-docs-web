@@ -2572,6 +2572,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    錯誤訊息索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4806,7 +4834,12 @@
 <td><code>Rerun task instance is pending to issue.</code></td>
 </tr>
 <tr>
-<td>RERUN 送不出去（叢集的問題以外）：TI 記為 <code>FAILED_TO_ISSUE</code></td>
+<td>RERUN 被 namespace 擋下（沒登錄、沒授權、沒綁定、不屬於任何 Flow）：TI 記為 <code>FAILED_TO_ISSUE</code></td>
+<td>409</td>
+<td><code>Rerun task instance is failed to issue.</code></td>
+</tr>
+<tr>
+<td>RERUN 送不出去（叢集停用與 namespace 擋下以外，例如沒宣告 namespace、叢集 API 的錯誤）：TI 記為 <code>FAILED_TO_ISSUE</code></td>
 <td><strong>500</strong></td>
 <td><code>Rerun task instance is failed to issue.</code></td>
 </tr>
