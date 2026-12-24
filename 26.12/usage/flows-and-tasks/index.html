@@ -959,6 +959,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#json-tabs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON 分頁的內容
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#save" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2255,6 +2266,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#json-tabs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON 分頁的內容
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#save" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2594,8 +2616,8 @@
 </tr>
 <tr>
 <td>Scenario Payload</td>
-<td>情境</td>
-<td><a href="../../reference/task/#operation_scenario">情境</a>；目前在畫面上設定不了，見<a href="#known-limits">已知限制</a></td>
+<td>情境，與各情境的輸入資料</td>
+<td><a href="../../reference/task/#operation_scenario">情境</a>、<a href="../../reference/task/#scenario_payloads">各情境的輸入資料</a></td>
 </tr>
 <tr>
 <td>Dependancy（<code>&gt;&gt;</code> 之後）</td>
@@ -2630,7 +2652,14 @@
 <li><code>Preview complete manifest</code> 顯示 VF 會送出的完整 Job，見<a href="../../reference/task/#spec-preview">預覽</a>。</li>
 <li>nodeSelector、nodeAffinity 的產生器會列出所選叢集上實際的節點標籤；叢集沒有開放讀取節點時，改成自己輸入。</li>
 </ul>
+<p><strong>Parent</strong>：沒有按鈕，照 <code>{"parent": [12, 15]}</code> 的樣子列出上游的 Task id。寫成別的形狀（例如只寫 <code>[12, 15]</code>）存檔會被拒絕；例外是 API 的寫法，也就是不加括號的 <code>12, 15</code>（有沒有引號都可以），存得進去。清空就是沒有上游，和 <code>{"parent": []}</code> 一樣。</p>
 <p><strong>Output Payload</strong>：<code>Payload</code> 加一個路徑（預設值要改成 <code>/file_exchange_space/</code> 底下的路徑，見<a href="#known-limits">已知限制</a>）、<code>Inherit Input Payload</code> 加 <code>INPUT_PAYLOAD</code>、<code>Add VegaFlow Information</code> 加 <code>VEGAFLOW_INFO</code>。畫面上沒有 <code>inherit_input_payload</code>、<code>vegaflow_info_in_payload</code> 的開關，用這兩個保留字達到同樣的效果。</p>
+<p><strong>Scenario Payload</strong>：編輯器裡寫各情境的內容，例如 <code>{"test": {"target": "staging"}, "production": {"target": "live"}}</code>；下方的 <code>Operation Scenario</code> 選單挑執行時用哪一個。</p>
+<ul>
+<li>選單的選項是編輯器裡最上層的名稱，加上 <code>None</code>（不用情境）。</li>
+<li>Task 存著的情境名稱不在編輯器裡時，選單顯示 <code>&lt;名稱&gt; (not in Scenario Payload)</code>。存檔不會清掉它，但執行時沒有內容可以合併。</li>
+<li>內容怎麼合併進輸入資料，見<a href="../../reference/task/#scenario_payloads">各情境的輸入資料</a>。最容易弄錯的是巢狀的物件：<strong>同名的鍵整包取代，不會往下合併</strong>。</li>
+</ul>
 <p><strong>Dependancy</strong>：</p>
 <table>
 <thead>
@@ -2658,24 +2687,59 @@
 </tr>
 </tbody>
 </table>
-<p>編輯時畫面不檢查觸發條件，存檔時才由伺服器檢查：格式錯誤拒絕存檔；格式正確但永遠不會成立，照存並以 <code>Saved, with notes</code> 列出原因，卡片上標 <code>dependancy: check</code>。</p>
+<p>前兩個按鈕要讀 Parent 分頁：</p>
+<ul>
+<li>是空白：當成沒有本機上游，<code>All parents need to be done</code> 寫 <code>[]</code>；也沒有遠端上游時，<code>Minimum(Done)</code> 寫 0。</li>
+<li>是合法的 JSON，但形狀不是 <code>{"parent": […]}</code>：什麼都不寫，提示 <code>The Parent tab is not {"parent": [Task IDs]}: fix it there, then press this button again.</code></li>
+<li>不是合法的 JSON：用的是它<strong>上一次合法</strong>的內容，可能和畫面上不同。先把 Parent 分頁改對再按。</li>
+</ul>
+<p>編輯時畫面只檢查是不是合法的 JSON，觸發條件對不對要到存檔時才由伺服器檢查：格式錯誤拒絕存檔；格式正確但永遠不會成立，照存並以 <code>Saved, with notes</code> 列出原因，卡片上標 <code>dependancy: check</code>。</p>
 <p><strong>Rerun Policy</strong>：<code>status</code> 寫入 <code>["pending_to_issue"]</code>（重跑規則的狀態名不分大小寫）、<code>delay</code> 寫入 90、<code>max attempts</code> 寫入 1。自訂的 <code>status</code> 會<strong>取代</strong>預設清單，見<a href="../../reference/task/#rerun_policy">重跑規則</a>。</p>
+<h3 id="json-tabs">JSON 分頁的內容<a class="headerlink" href="#json-tabs" title="Permanent link">&para;</a></h3>
+<p>Parent、Output Payload、Scenario Payload、Dependancy、Rerun Policy 這五個分頁是 JSON 編輯器。<strong>存檔送出的就是畫面上的文字</strong>：寫錯了也照原樣送出，由伺服器拒絕並說明原因，VF 不會改用別的內容存進去。停在哪個分頁按 <code>submit</code> 都一樣。</p>
+<table>
+<thead>
+<tr>
+<th>分頁的內容</th>
+<th>畫面</th>
+<th>存檔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不是合法的 JSON，例如少了逗號</td>
+<td>編輯器下方寫 <code>Not valid JSON: …</code>，指出錯在哪裡</td>
+<td>拒絕，訊息寫第幾行第幾欄（Parent 分頁的訊息改寫哪一段不是 Task id）</td>
+</tr>
+<tr>
+<td>清空</td>
+<td>編輯器下方寫 <code>Blank is not valid JSON.</code></td>
+<td>拒絕。<strong>清空不等於用預設值</strong>：不要任何內容時，Output Payload 寫 <code>[]</code>，其他寫 <code>{}</code></td>
+</tr>
+<tr>
+<td>Parent 清空</td>
+<td>沒有錯誤</td>
+<td>存成沒有上游</td>
+</tr>
+<tr>
+<td>合法的 JSON，但不是那個欄位要的型別，例如 Rerun Policy 寫成 <code>[]</code></td>
+<td>沒有錯誤</td>
+<td>拒絕，訊息寫收到什麼、該寫什麼</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>分頁標題的警告圖示</strong>：有錯的分頁，標題旁出現警告圖示，滑鼠移上去是 <code>The text on this tab has an error. Open it to see where.</code>，人在別的分頁時也看得到。視窗較窄時，排在後面的分頁要捲動分頁列才看得到，圖示也是；沒看到圖示就送出時，拒絕的訊息仍會寫是哪個欄位。K8s Workload Spec 的 YAML 語法錯誤也有。圖示只提醒，<strong>不擋送出</strong>；型別不對的沒有圖示，要到存檔時才知道。</li>
+<li><strong>清空 Parent 之後，Dependancy 也要改</strong>：觸發條件還列著原來的上游時，存得進去，但會提醒這個 Task 永遠不會被觸發。到 Dependancy 分頁再按一次 <code>All parents need to be done</code>。</li>
+<li><strong>內容不合法時不要按分頁上的按鈕</strong>：按鈕是在<strong>上一次合法</strong>的內容上加，再把整個編輯器重寫，打到一半的文字會不見。先把 JSON 改對，或先複製到別處再按。</li>
+</ul>
+<p>各欄位要什麼型別與訊息的全文，見 <a href="../../reference/task/#json-fields">JSON 欄位</a>。</p>
 <h3 id="save">存檔<a class="headerlink" href="#save" title="Permanent link">&para;</a></h3>
 <ul>
 <li>按 <code>submit</code> 存檔。新增與複製時，畫面先確認你在目標 Flow 有 Editor 以上的角色，沒有就顯示 <code>Permission Denied</code>，不送出。</li>
 <li>沒選叢集時，畫面跳回 Basic 分頁，提示 <code>Pick a cluster on the Basic tab before saving. Every Task names the cluster it runs in — there is no default.</code></li>
-<li>伺服器拒絕時，錯誤對話框列出原因，<strong>編輯器保持打開</strong>，內容還在。</li>
-<li>
-<p><strong>按了 <code>submit</code> 之後對話框沒有關（伺服器拒絕、被擋回 Basic 要你選叢集、被限流）時，Parent 分頁有內容就不要在同一個對話框改好再送</strong>：第二次送出時 Parent 分頁的內容會遺失。</p>
-<ul>
-<li>新增、複製：存進去的 Task 沒有上游。</li>
-<li>編輯：這次對 Parent 的修改沒有存進去，上游維持原樣。</li>
-</ul>
-<p>按 <code>cancel</code> 關掉，重新打開（新增或複製就重做一次，編輯就再按 <code>Edit</code>）再改。</p>
-</li>
-<li>
-<p>存檔成功但有要注意的地方（例如 workload spec 沒宣告 namespace、觸發條件永遠不會成立），先出現 <code>Saved, with notes</code> 對話框，按 <code>OK</code> 後頁面重新載入。</p>
-</li>
+<li>伺服器拒絕時，錯誤對話框列出原因，<strong>編輯器保持打開</strong>，每個分頁的內容都還在，改好可以直接再按 <code>submit</code>。好幾個分頁的 JSON 都寫錯時，一次全部列出。被擋回 Basic 要你選叢集、被限流時也一樣。</li>
+<li>存檔成功但有要注意的地方（例如 workload spec 沒宣告 namespace、觸發條件永遠不會成立），先出現 <code>Saved, with notes</code> 對話框，按 <code>OK</code> 後頁面重新載入。</li>
 <li>編輯既有的 Task 時，畫面送出整份設定（全量更新，見 <a href="../../reference/task/#put-vs-patch">PUT 和 PATCH 的差別</a>）。</li>
 <li>按 <code>cancel</code> 或右上角的 ×，放棄這次在編輯器裡的修改。<strong>Remote Parent 分頁的新增與移除不在此限</strong>，它們按下就生效，見<a href="#remote-parents">遠端上游</a>。</li>
 </ul>
@@ -2742,7 +2806,7 @@
 <h2 id="copy-task">複製 Task<a class="headerlink" href="#copy-task" title="Permanent link">&para;</a></h2>
 <p>Task 側欄的 <code>Copy</code> 打開 <code>Copy a Task</code>，內容是原 Task 的設定，<code>Belong to Flow</code> 預設是目前這個 Flow。改好後 <code>submit</code>，建立一個新的 Task。</p>
 <ul>
-<li>會複製：Basic、K8s Workload Spec、Parent、Output Payload、Dependancy、Rerun Policy 等編輯器裡的設定。</li>
+<li>會複製：Basic、K8s Workload Spec、Parent、Output Payload、Scenario Payload、Dependancy、Rerun Policy 等編輯器裡的設定。</li>
 <li><strong>不會複製</strong>：週期觸發、webhook、遠端上游。</li>
 <li>原 Task 有遠端上游時，觸發條件的 <code>required_done_remote_parent_task_IDs</code> 照樣複製過來，但新 Task 沒有那些遠端上游，存檔時會提出警告，說這個 Task 永遠不會被觸發。到新 Task 的 Remote Parent 分頁把遠端上游加回來，或改觸發條件。</li>
 </ul>
@@ -2750,13 +2814,13 @@
 <h3 id="export">匯出<a class="headerlink" href="#export" title="Permanent link">&para;</a></h3>
 <p>在 Flow 頁的選單按 Export，下載 <code>&lt;Flow 名稱&gt;.json</code>。Viewer 以上都可以匯出。</p>
 <ul>
-<li>包含：Flow 的名稱、描述、標籤、優先層級；這個 Flow 的 Task 與它們的全部設定；在其他 Flow 的直接上下游 Task（id 與所屬 Flow；你在那個 Flow 有 Viewer 以上的角色時，另有名稱與說明）；遠端上游（只有對方的 VF ID 與 Task id）；週期觸發。</li>
+<li>包含：Flow 的名稱、描述、標籤、優先層級；這個 Flow 的 Task 與它們的全部設定（包括情境與各情境的內容）；在其他 Flow 的直接上下游 Task（id 與所屬 Flow；你在那個 Flow 有 Viewer 以上的角色時，另有名稱與說明）；遠端上游（只有對方的 VF ID 與 Task id）；週期觸發。</li>
 <li>不包含：等待刪除的 Task、webhook、成員與角色、執行紀錄。檔案裡有最近一次 FI 的摘要，匯入時不使用。</li>
 </ul>
 <h3 id="import">匯入<a class="headerlink" href="#import" title="Permanent link">&para;</a></h3>
 <p>在 Flow 列表的選單按匯入鈕，打開 <code>Import a Flow</code>。不需要任何角色就能匯入；經 API 匯入只限人，機器 key 不行（見<a href="../../reference/endpoints/#ui-cards">端點目錄</a>）。</p>
 <ol>
-<li><code>Upload File:</code> 選 <code>.json</code> 檔，或直接在 <code>File Preview:</code> 貼上、修改。JSON 有錯時 <code>import</code> 不能按。</li>
+<li><code>Upload File:</code> 選 <code>.json</code> 檔，或直接在 <code>File Preview:</code> 貼上、修改。JSON 有錯時 <code>import</code> 不能按；選到不是 JSON 的檔案時，<code>File Preview:</code> 照原文顯示它的內容，下方寫出錯在哪裡。</li>
 <li>檔案裡有週期觸發時，可以勾選 <code>Include the N periodic run(s) in this file (imported disabled)</code>。</li>
 <li>按 <code>import</code>。</li>
 </ol>
@@ -2765,6 +2829,8 @@
 <li><strong>一定建立新的 Flow</strong>，不會覆蓋既有的。匯入的人成為它的 Manager，預設角色是 Viewer。</li>
 <li><strong>全部成功，或什麼都不建立</strong>：任何一個 Task 被拒絕，整個匯入取消，訊息以 <code>Failed to import task tree data. Nothing was imported.</code> 開頭，後面是被拒絕的原因。</li>
 <li>每個 Task 的叢集，必須是<strong>這套 VF</strong> 已登錄的叢集代號，否則被拒絕：<code>No cluster with slug "&lt;代號&gt;". Register it in Admin Center &gt; Clusters first.</code> 從別套 VF 匯出的檔案，先把叢集代號改成這裡的。</li>
+<li><strong>情境照檔案保留</strong>：用哪個情境（<code>operation_scenario</code>）與各情境的內容（<code>scenario_payloads</code>）都會帶過來。所以可以在一個 Task 裡把各環境的設定寫成情境，匯出後匯入到各個環境，再到每個 Task 的 Scenario Payload 分頁把 <code>Operation Scenario</code> 改成那個環境的。</li>
+<li><strong>觸發條件的型別不對時不會被拒絕，會改寫成等全部上游</strong>，並列出警告，寫明原本的值與改寫後的內容。只有手改過的檔案或舊版匯出的檔案會遇到，匯入後核對這幾個 Task 的 Dependancy 分頁。其他 JSON 欄位的型別不對時照樣拒絕，見 <a href="../../reference/task/#json-fields">JSON 欄位</a>。</li>
 <li><strong>跨 Flow 上游與遠端上游都不會接上</strong>。結果列在 <code>Not brought along; link them again where they are wanted:</code> 底下；觸發條件裡因此失效的 id 會被拿掉，遠端的清單會清成 <code>{}</code>，並寫出原本的值。要的話在新 Flow 裡重新接上。</li>
 <li>勾選了週期觸發時，它們<strong>一律以停用的狀態匯入</strong>：<code>N periodic run(s) imported, all disabled. Enable each one from its Task's PERIODIC RUN drawer.</code></li>
 <li>webhook、成員與角色不會匯入。</li>
@@ -2809,8 +2875,7 @@
 <p><strong>有遠端上下游關係時</strong>：只有真正刪除時（立即刪除，或等待刪除之後由 VF 自動刪除），VF 才先請每一套締結的 VF 刪掉它們那邊的關係；標成等待刪除不會動到這些關係，也不會出現下面的對話框。立即刪除時任何一套沒有完成，就<strong>什麼都不刪</strong>，對話框顯示 <code>Not deleted: a peer VegaFlow could not remove its links to it.</code> 與每一套的原因。可以再試一次，或按 <code>Delete Anyway (skip &lt;VF ID&gt;)</code>：略過連不上的那幾套，只刪這一方的紀錄，不通知它們。自動刪除時有一套沒有完成，就繼續等待刪除，下一次清理時再試。</p>
 <h2 id="known-limits">已知限制<a class="headerlink" href="#known-limits" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>情境在畫面上設定不了</strong>：Scenario Payload 分頁送出的欄位名和 API 不一致，填了也不會存；編輯既有的 Task 時，這個分頁看不到已經用 API 設定的各情境內容，Task 側欄的 <code>Scenario Payload</code> 也一直是空的。情境請用 API 設定，見<a href="../../reference/task/#scenario_payloads">各情境的輸入資料</a>。</li>
-<li>incompatible 分頁可以編輯，但送出的內容會被忽略，見<a href="../../reference/task/#incompatible">互斥</a>。</li>
+<li>incompatible 分頁可以編輯，但送出的內容會被忽略，見<a href="../../reference/task/#incompatible">互斥</a>。內容寫錯時，分頁標題也沒有警告圖示。</li>
 <li>Output Payload 分頁的 <code>Payload</code> 鈕預填 <code>/payload/path</code>，不在 <code>/file_exchange_space/</code> 底下，沒改就存會被拒絕。</li>
 <li>K8s Workload Spec 分頁 <code>Namespace</code> 鈕的說明寫「改用指定的 namespace，而不是叢集預設的那個」，但 VF 沒有預設的 namespace：沒寫 namespace 的 Task 不會被送出。</li>
 <li><code>Max Concurrent Instance Number</code> 欄位標示最小值 1，但 0（不限制）存得進去；新 Task 的 <code>Max Execution Time in Second(s)</code> 預設固定是 3600，不跟隨平台設定的預設值。兩個欄位的 0 在畫面上都沒有說明，意思見<a href="../../reference/task/#max_concurrent_instances">同時執行上限</a>與<a href="../../reference/task/#max_running_time">最長執行時間</a>。</li>

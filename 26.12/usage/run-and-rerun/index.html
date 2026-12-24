@@ -2334,6 +2334,8 @@
 <li><code>input_payload</code> 預填的是<strong>這個 Task 最近一個 TI 的輸入資料</strong>（沒有就是 <code>{}</code>），改成這次要的值。它必須是 JSON 物件（<code>{...}</code>）；改成陣列、字串或數字送出，會被拒絕並顯示原因，什麼都不建立。</li>
 <li><code>note</code> 最多 255 字，會記在這次的 TI 上，例如寫為什麼手動執行。</li>
 <li>按 <code>run</code> 送出。JSON 照你編輯的樣子送出；只收這三個欄位，其他的不採用，見<a href="#unused-fields">沒採用的欄位</a>。</li>
+<li><strong>內容不是合法的 JSON 時不會執行</strong>：編輯器下方寫 <code>Not valid JSON: …</code>；照樣按 <code>run</code>，伺服器會拒絕，錯誤對話框寫 <code>JSON parse error - …</code> 與第幾行第幾欄。什麼都不建立，對話框與內容都還在，改好直接再按。</li>
+<li>整個清空再按 <code>run</code> 也不會執行：錯誤對話框寫 <code>task_id</code> 與 <code>This field is required.</code>，因為要執行哪個 Task 也寫在這份內容裡。按 <code>cancel</code> 關掉再打開，就會重新預填。</li>
 </ul>
 <p>RUN 的行為：</p>
 <ul>
@@ -2452,6 +2454,7 @@
 <li>對話框裡只有一個 JSON 編輯器，預填 <code>{"task_instance_id": …, "input_payload": …, "ignore_rerun_policy": true, "note": ""}</code>。<code>input_payload</code> 是這個 TI 目前的輸入資料。</li>
 <li><code>input_payload</code> 會<strong>整個取代</strong>原本的輸入資料：刪掉的鍵，這一次就沒有了。它必須是 JSON 物件，和 RUN 一樣。</li>
 <li><code>note</code> 只屬於這一次：留空，這一次就沒有 note；上一次的 note 留在執行歷史。</li>
+<li>內容不是合法的 JSON、或整個清空時不會重跑，和 RUN 一樣（清空時訊息寫的是 <code>task_instance_id</code>）；這個 TI 的狀態與結果不變。</li>
 <li>按 <code>run</code> 送出；成功時顯示後端的訊息，有<a href="#unused-fields">沒採用的欄位</a>時一併列出，和 RUN 一樣。</li>
 </ul>
 <p>RERUN 的行為（完整說明見<a href="../../overview/execution/#rerun">重跑</a>）：</p>

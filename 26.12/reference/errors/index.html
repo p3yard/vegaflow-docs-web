@@ -1989,6 +1989,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#save-json-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON 欄位
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#save-task" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2394,6 +2405,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#save-json-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON 欄位
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#save-task" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2726,7 +2748,7 @@
 </tbody>
 </table>
 <h2 id="run-rerun">RUN 與 RERUN 的回應<a class="headerlink" href="#run-rerun" title="Permanent link">&para;</a></h2>
-<p>表中是回應外殼 <code>handling_result.message</code> 的開頭。兩種例外在外殼之外：權限不夠的 403 是 <code>{"detail": "You do not have permission to perform this action."}</code>；RUN 的 <code>task_id</code> 不是整數時的 400 是欄位字典，例如 <code>{"task_id": ["task_id must be a whole number from 1 to 2147483647; …"]}</code>。沒用到的參數，VF 會在訊息後面加句子說明，見<a href="../../usage/run-and-rerun/#unused-fields">沒採用的欄位</a>。</p>
+<p>表中是回應外殼 <code>handling_result.message</code> 的開頭。三種例外在外殼之外：權限不夠的 403 是 <code>{"detail": "You do not have permission to perform this action."}</code>；本文不是合法的 JSON，或不是 JSON 物件時的 400 也在 <code>detail</code>，例如 <code>JSON parse error - Expecting ',' delimiter: line 2 column 2 (char 15)</code>，這時什麼都沒有執行；RUN 的 <code>task_id</code> 不是整數時的 400 是欄位字典，例如 <code>{"task_id": ["task_id must be a whole number from 1 to 2147483647; …"]}</code>，畫面不會顯示這句話，只顯示狀態碼（<code>400 Bad Request</code>）。沒用到的參數，VF 會在訊息後面加句子說明，見<a href="../../usage/run-and-rerun/#unused-fields">沒採用的欄位</a>。</p>
 <h3 id="run">RUN<a class="headerlink" href="#run" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2785,7 +2807,7 @@
 <tr>
 <td><code>There are mistakes in request parameters</code></td>
 <td>400</td>
-<td>本文有誤，<code>error</code> 欄寫哪裡錯。<code>task_id</code> 不是整數時不是這一句，見上面</td>
+<td>本文有誤，<code>error</code> 欄寫哪裡錯。沒有帶 <code>task_id</code>（例如把對話框的內容整個清空）時，<code>error</code> 是 <code>{"task_id": ["This field is required."]}</code>。<code>task_id</code> 不是整數時不是這一句，見上面</td>
 </tr>
 <tr>
 <td><code>You do not have permission to perform this action.</code></td>
@@ -2876,6 +2898,11 @@
 <td>TI 記下了，被同時執行上限扣在 <code>PENDING_TO_ISSUE</code>。<strong>不是伺服器故障</strong>，見下面的已知限制</td>
 </tr>
 <tr>
+<td><code>There are mistakes in request parameters</code></td>
+<td>400</td>
+<td>本文有誤，<code>error</code> 欄寫哪裡錯。沒有帶 <code>task_instance_id</code>（例如把對話框的內容整個清空）時，<code>error</code> 是 <code>{"task_instance_id": ["This field is required."]}</code></td>
+</tr>
+<tr>
 <td><code>Task instance ID:&lt;id&gt; does not exist.</code></td>
 <td>404</td>
 <td>沒有這個 TI。只有持「管理所有 Flow」的人看得到；其他人看到下一列的 403</td>
@@ -2928,6 +2955,39 @@
 <p>得到了 RERUN 的回答，只表示送出了，不表示重跑成功：例如 <code>HTTP 409: Task instance ID:&lt;id&gt; is still running.</code> 也是一個回答。最常見的是預設重跑規則自動重試 <code>PENDING_TO_ISSUE</code> 時，同時執行上限仍然是滿的：<code>HTTP 500: Rerun task instance is pending to issue.</code>，TI 繼續等，直到等候逾時。</p>
 <h2 id="save-refused">存檔被拒<a class="headerlink" href="#save-refused" title="Permanent link">&para;</a></h2>
 <p>存檔 Task 被拒時，回應的 <code>handling_result.error</code> 依欄位列出訊息，畫面也顯示同樣的話。</p>
+<h3 id="save-json-fields">JSON 欄位<a class="headerlink" href="#save-json-fields" title="Permanent link">&para;</a></h3>
+<p>Task 的 <code>dependancy</code>、<code>rerun_policy</code>、<code>scenario_payloads</code>、<code>output_payload_fullpaths</code>，與 webhook 的 <code>trigger_condition</code>、<code>request_template</code>，內容的型別不對時，訊息以 <code>&lt;欄位&gt; must be a JSON object</code>（<code>output_payload_fullpaths</code> 是 <code>must be a JSON list</code>）開頭，後半說收到了什麼。表中是後半：</p>
+<table>
+<thead>
+<tr>
+<th>長相</th>
+<th>意思與處理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>… got a string. Read as JSON, it fails:</code></td>
+<td>內容不是合法的 JSON，後面寫錯在第幾行第幾欄，多半是少了逗號或引號</td>
+</tr>
+<tr>
+<td><code>… got an empty text.</code></td>
+<td>空白。不要任何內容時，照訊息寫 <code>{}</code> 或 <code>[]</code>；<code>request_template</code> 不能是空的</td>
+</tr>
+<tr>
+<td><code>… got a string. If it holds the JSON itself, send that JSON, not a string.</code></td>
+<td>送的是字串，字串裡面才是 JSON。直接送那段 JSON，不要再包成字串</td>
+</tr>
+<tr>
+<td><code>… got &lt;型別&gt;.</code></td>
+<td>是合法的 JSON，但型別不對，例如 <code>got a list.</code>、<code>got a number.</code>、<code>got null.</code></td>
+</tr>
+<tr>
+<td><code>Each scenario in &lt;欄位&gt; must be a JSON object:</code></td>
+<td><code>scenario_payloads</code> 裡有情境的內容不是物件，後面寫是哪一個，見<a href="../task/#scenario_payloads">各情境的輸入資料</a></td>
+</tr>
+</tbody>
+</table>
+<p>每個欄位要什麼型別、能不能是 <code>null</code>，見 <a href="../task/#json-fields">JSON 欄位</a>。</p>
 <h3 id="save-task">Task<a class="headerlink" href="#save-task" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -3001,7 +3061,7 @@
 <tr>
 <td>parent</td>
 <td><code>parent must be Task IDs separated by commas</code></td>
-<td>上游要寫成逗號分隔的 Task ID，例如 <code>12,15</code></td>
+<td>上游要寫成逗號分隔的 Task ID，例如 <code>12,15</code>；在畫面的 Parent 分頁寫 <code>{"parent": [12, 15]}</code>。後半寫哪個值不是 id，或收到什麼型別</td>
 </tr>
 <tr>
 <td>parent</td>

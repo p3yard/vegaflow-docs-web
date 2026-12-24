@@ -2374,7 +2374,7 @@
 <p>四個都存好後，Flow 頁畫出 A → B、C → D 的圖。點任一張卡片，它的上游與下游會框起來，可以用來檢查有沒有接對。</p>
 <ul>
 <li><strong>先改 Parent，再按 <code>All parents need to be done</code>。</strong> 這個按鈕照 Parent 分頁<strong>當下</strong>的內容寫入；順序反了，寫進去的是空清單 <code>[]</code>。<strong>存檔不會擋</strong>，但 D 會在 B 或 C 任一個完成時就跑，不等兩個都完成。存好後，打開 D 的側欄，按一下 <code>Dependancy</code> 展開，確認列了兩個 id。</li>
-<li>有上游卻沒有觸發條件，存檔會被拒絕。<strong>按了 <code>submit</code> 之後對話框沒有關（伺服器拒絕、被擋回 Basic 要你選叢集、被限流），都按 <code>cancel</code> 關掉對話框，重新 <code>Copy</code> 一次再做</strong>；不要在同一個對話框改了再存，那樣存進去的 Task 會沒有上游。觸發條件的其他寫法見<a href="../reference/task/#dependancy">觸發條件</a>。</li>
+<li>有上游卻沒有觸發條件，存檔會被拒絕。對話框會留著，內容也還在，回 Dependancy 分頁補上，再按一次 <code>submit</code> 就好。觸發條件的其他寫法見<a href="../reference/task/#dependancy">觸發條件</a>。</li>
 </ul>
 <h2 id="run">5. 執行<a class="headerlink" href="#run" title="Permanent link">&para;</a></h2>
 <ol>

@@ -2286,14 +2286,19 @@
 <td>輸出檔的路徑必須在共享儲存底下。分頁上 <code>Payload</code> 按鈕預填的 <code>/payload/path</code> 不合規定，要改掉，見<a href="../../reference/task/#output_payload_fullpaths">要讀回的輸出</a></td>
 </tr>
 <tr>
-<td>新增或複製 Task 時，按了 <code>submit</code> 之後對話框沒有關（伺服器拒絕、被擋回 Basic 要你選叢集、被限流），在同一個對話框改好再存，存進去的 Task 沒有上游</td>
-<td>Task 的 Parent</td>
-<td>對話框沒有關之後再送出，Parent 分頁的內容會遺失。按 <code>cancel</code> 關掉，重新新增或複製一次</td>
+<td>存檔 Task 或 webhook 被拒，訊息是 <code>&lt;欄位&gt; must be a JSON object, …</code> 或 <code>… must be a JSON list, …</code></td>
+<td>標題有警告圖示的分頁，或訊息寫的那個欄位</td>
+<td>那個分頁不是合法的 JSON、是空白，或型別不對。訊息後半寫出是哪一種與該寫什麼。對話框裡的內容都還在，改好直接再送，見 <a href="../flows-and-tasks/#json-tabs">JSON 分頁的內容</a></td>
 </tr>
 <tr>
-<td>編輯 Task 時，按了 <code>submit</code> 之後對話框沒有關（伺服器拒絕、被擋回 Basic 要你選叢集、被限流），在同一個對話框改好再存，這次對 Parent 的修改沒有存進去</td>
-<td>Task 的 Parent</td>
-<td>同上：上游維持原樣，存檔不會報錯（若觸發條件列了新加的上游，會跳出 <code>Saved, with notes</code>）。按 <code>cancel</code> 關掉，再按 <code>Edit</code> 重改</td>
+<td>存檔被拒：<code>parent must be Task IDs separated by commas, …</code></td>
+<td>Parent 分頁</td>
+<td>照訊息裡的寫法改成 <code>{"parent": [12, 15]}</code>。沒有上游就清空，或寫 <code>{"parent": []}</code></td>
+</tr>
+<tr>
+<td>按了分頁上的按鈕，剛才打到一半的 JSON 不見了</td>
+<td>—</td>
+<td>內容不合法時，按鈕會用上一次合法的內容重寫編輯器。先把 JSON 改對再按</td>
 </tr>
 <tr>
 <td>存檔後跳出 <code>Saved, with notes</code></td>
@@ -2312,6 +2317,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>按 <code>run</code> 之後跳出 <code>JSON parse error - …</code></td>
+<td>對話框編輯器下方的說明</td>
+<td>內容不是合法的 JSON，<strong>沒有執行</strong>。訊息寫第幾行第幾欄，改好直接再按 <code>run</code></td>
+</tr>
 <tr>
 <td>RUN 後跳出錯誤，TI 是 <code>FAILED_TO_ISSUE</code>，<code>Error Msg</code> 是 <code>Task &lt;id&gt; declares no namespace, so there is nowhere to dispatch it.</code></td>
 <td>Task 的 workload spec</td>
@@ -2466,7 +2476,7 @@
 <tr>
 <td>webhook 沒有送出</td>
 <td>webhook 的觸發條件</td>
-<td>只對 webhook 建立<strong>之後</strong>的狀態變化送出；<code>cool_down_time</code>（預設 3600 秒）內不再送；送出失敗不重試；狀態名要大寫。見 <a href="../../reference/task/#task-webhook">Webhook</a></td>
+<td>只對 webhook 建立<strong>之後</strong>的狀態變化送出；<code>cool_down_time</code>（預設 3600 秒）內不再送；送出失敗不重試；狀態名要大寫。條件裡有 VF 讀不懂的值（例如大得不合理的 <code>cool_down_time</code>）時，這個 webhook 會被略過，畫面與送出紀錄都看不到，只有 manager 的 log 有，請管理者查。見 <a href="../../reference/task/#task-webhook">Webhook</a></td>
 </tr>
 <tr>
 <td>週期觸發某一次沒有跑</td>

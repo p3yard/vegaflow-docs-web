@@ -1775,6 +1775,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#json-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON 欄位
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2902,6 +2913,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#json-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON 欄位
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3772,6 +3794,109 @@
 </ul>
 <h3 id="query-override">網址參數會覆寫本文<a class="headerlink" href="#query-override" title="Permanent link">&para;</a></h3>
 <p>新增與更新時，網址參數（query string）裡和欄位同名的值會蓋過本文的同名欄位，例如 <code>PATCH /api/manager/task/12/?name=x</code> 會把名稱改成 <code>x</code>。不要在網址上帶和欄位同名的參數。</p>
+<h3 id="json-fields">JSON 欄位<a class="headerlink" href="#json-fields" title="Permanent link">&para;</a></h3>
+<p>下面的欄位只收一種型別，存檔、匯入 Flow 時都檢查，只有匯入時的 <code>dependancy</code> 例外（見表後）。不對就回 400，什麼都不改；好幾個欄位都不對時，一次全部列出。</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>要什麼</th>
+<th>空的寫法</th>
+<th><code>null</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#dependancy"><code>dependancy</code></a></td>
+<td>物件</td>
+<td><code>{}</code>（沒有上游時）</td>
+<td>拒絕</td>
+</tr>
+<tr>
+<td><a href="#rerun_policy"><code>rerun_policy</code></a></td>
+<td>物件</td>
+<td><code>{}</code>，全部用預設</td>
+<td>拒絕</td>
+</tr>
+<tr>
+<td><a href="#scenario_payloads"><code>scenario_payloads</code></a></td>
+<td>物件，裡面每個情境也是物件</td>
+<td><code>{}</code></td>
+<td>接受，等於沒有情境</td>
+</tr>
+<tr>
+<td><a href="#output_payload_fullpaths"><code>output_payload_fullpaths</code></a></td>
+<td>陣列</td>
+<td><code>[]</code></td>
+<td>拒絕</td>
+</tr>
+<tr>
+<td>webhook 的 <a href="#task-webhook"><code>trigger_condition</code></a></td>
+<td>物件</td>
+<td><code>{}</code>，永遠不送</td>
+<td>接受，永遠不送</td>
+</tr>
+<tr>
+<td>webhook 的 <a href="#task-webhook"><code>request_template</code></a></td>
+<td>物件，至少有 <code>url</code></td>
+<td>沒有</td>
+<td>拒絕</td>
+</tr>
+</tbody>
+</table>
+<p><strong>例外：匯入 Flow 時，型別不對的 <code>dependancy</code> 不會被拒絕，而是改寫。</strong> 舊版匯出的檔案裡可能有這種內容，當時的意思是等全部上游，所以匯入時照這個意思寫好，並附上警告：</p>
+<table>
+<thead>
+<tr>
+<th>匯入檔裡的內容</th>
+<th>改寫成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dependancy</code> 不是物件（包括 <code>null</code> 與空字串）</td>
+<td>等全部上游；沒有上游時是 <code>{}</code></td>
+</tr>
+<tr>
+<td><code>required_done_parent_task_IDs</code> 不是陣列</td>
+<td>等全部上游；沒有上游時是 <code>[]</code>。<code>dependancy</code> 裡其他的鍵不變</td>
+</tr>
+</tbody>
+</table>
+<p>警告寫出原本的值與改寫後的內容，例如 <code>…: its dependancy was null, not an object; set to {}, as the upgrade does</code>。匯入後照警告核對這幾個 Task 的觸發條件。</p>
+<p>訊息先說要什麼，再說收到什麼。以 <code>rerun_policy</code> 為例：</p>
+<table>
+<thead>
+<tr>
+<th>收到</th>
+<th>訊息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>陣列、數字、布林、<code>null</code></td>
+<td><code>rerun_policy must be a JSON object, e.g. {}; got a list.</code>（或 <code>a number</code>、<code>a boolean</code>、<code>null</code>）</td>
+</tr>
+<tr>
+<td>讀不成 JSON 的字串</td>
+<td><code>rerun_policy must be a JSON object, e.g. {}; got a string. Read as JSON, it fails: Expecting ',' delimiter: line 1 column 8.</code></td>
+</tr>
+<tr>
+<td>讀得成 JSON 的字串，例如 <code>"{\"delay\": 90}"</code></td>
+<td><code>rerun_policy must be a JSON object, e.g. {}; got a string. If it holds the JSON itself, send that JSON, not a string.</code></td>
+</tr>
+<tr>
+<td>空字串，或只有空白</td>
+<td><code>rerun_policy must be a JSON object, e.g. {}; got an empty text. Write {} for an empty one.</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>換成別的欄位，開頭跟著換：<code>output_payload_fullpaths must be a JSON list, e.g. ["/file_exchange_space/out.json"]; …</code>、<code>request_template must be a JSON object with at least a url, e.g. {"url": "https://example.com/"}; …</code>。</li>
+<li>畫面的編輯器把不合法的內容當成字串照原樣送出，所以在畫面上少打一個逗號，看到的是「讀不成 JSON 的字串」那一則。</li>
+<li>訊息只說位置，不引用你送的內容。</li>
+<li>用表單（<code>multipart/form-data</code>、<code>application/x-www-form-urlencoded</code>）送時，欄位的文字會先當成 JSON 讀，再檢查型別。</li>
+</ul>
 <h2 id="overview">欄位總覽<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <!-- catalog: fields Task -->
 <table>
@@ -4152,9 +4277,10 @@
 <h2 id="dag">上下游與觸發<a class="headerlink" href="#dag" title="Permanent link">&para;</a></h2>
 <h3 id="parent">上游 Task<a class="headerlink" href="#parent" title="Permanent link">&para;</a></h3>
 <ul>
-<li>逗號分隔的 Task id，例如 <code>"12,15"</code>。送 <code>""</code> 清除所有上游。上游可以在其他 Flow（跨 Flow 上游）。</li>
+<li>逗號分隔的 Task id，例如 <code>"12,15"</code>；畫面的 Parent 分頁則寫成 <code>{"parent": [12, 15]}</code>。送 <code>""</code>（在畫面上是清空分頁）清除所有上游。上游可以在其他 Flow（跨 Flow 上游）。</li>
 <li>錯誤：<ul>
-<li><code>parent must be Task IDs separated by commas, e.g. "12,15"; "{值}" is not one.</code></li>
+<li>不是 Task id：<code>parent must be Task IDs separated by commas, e.g. "12,15" (on the web UI's Parent tab: {"parent": [12, 15]}); "{值}" is not one.</code></li>
+<li>送陣列、物件、布林或 <code>null</code>：開頭相同，結尾是 <code>got a list.</code>、<code>got an object.</code>、<code>got a boolean.</code>、<code>got null.</code></li>
 <li><code>Task {id} does not exist.</code></li>
 <li>新增的上游正在等待刪除：<code>"{名稱}" (ID:{id}) is pending deletion; a new child cannot be added under it. Undo its deletion first.</code></li>
 </ul>
@@ -4210,8 +4336,8 @@
 <ul>
 <li>有上游卻沒寫：<code>This task has parents, so its dependancy must list required_done_parent_task_IDs; write [] to wait for none.</code></li>
 <li>有遠端上游卻沒寫：<code>This task has remote parents, so its dependancy must list required_done_remote_parent_task_IDs, with each peer it has remote parents on; write [] for a peer to wait for none of it. ...</code></li>
-<li>送 <code>null</code>：<code>This field may not be null.</code>（要清空請送 <code>{}</code>）</li>
-<li>型別不對：<code>dependancy must be a JSON object.</code>、<code>required_done_parent_task_IDs must be a list of task ids.</code>、<code>required_done_parent_task_IDs must hold task ids (positive integers), not ...</code>、<code>minimum_done_parent_task_instance_amount must be a non-negative integer, not ...</code></li>
+<li>不是物件（包括 <code>null</code> 與空字串）：<code>dependancy must be a JSON object, e.g. {}; got …</code>，見 <a href="#json-fields">JSON 欄位</a></li>
+<li>裡面的鍵型別不對：<code>required_done_parent_task_IDs must be a list of task ids.</code>、<code>required_done_parent_task_IDs must hold task ids (positive integers), not ...</code>、<code>minimum_done_parent_task_instance_amount must be a non-negative integer, not ...</code></li>
 <li>列了自己：<code>required_done_parent_task_IDs lists this task itself ({id}).</code></li>
 <li><code>compare_keys</code> 或 <code>compare_time_range</code> 格式不對：<code>compare_keys must be a list of keys, not ...</code>、<code>compare_time_range must be a whole number of seconds above 0 and at most 315360000 (ten years), not ...</code></li>
 </ul>
@@ -4465,12 +4591,12 @@
 <tr>
 <td><code>trigger_condition</code></td>
 <td>選填</td>
-<td>什麼狀態變化時送出，見下表</td>
+<td>什麼狀態變化時送出，見下表。<a href="#json-fields">只收物件或 <code>null</code></a></td>
 </tr>
 <tr>
 <td><code>request_template</code></td>
 <td>新增時必填</td>
-<td>送出的請求，見下文與<a href="../templates/#webhook">範本與保留字</a></td>
+<td>送出的請求，見下文與<a href="../templates/#webhook">範本與保留字</a>。<a href="#json-fields">只收物件</a></td>
 </tr>
 <tr>
 <td><code>secret_names</code></td>
@@ -4574,10 +4700,11 @@
 <li>每次送出留一筆紀錄：<code>GET /api/ui/task_webhook_instance_list_data/?task_webhook_id=...</code>（分頁用 <code>limit</code>、<code>page</code>）。每筆的 <code>request</code> 是 <code>{method, url, headers, payload}</code>（秘密已遮蔽），<code>response</code> 是 <code>{status_code, error, elapsed_ms}</code>。<code>error</code> 是錯誤的類型加一句固定的說明，例如 <code>ConnectionError: could not connect (refused, unreachable, or the name did not resolve)</code>、<code>ReadTimeout: timed out waiting for the answer</code>、<code>SSLError: TLS failed (certificate or handshake)</code>；送到哪裡看 <code>request</code>。</li>
 <li>升級到 26.12.2 之前的紀錄照舊保留：<code>response</code> 可能有 <code>body</code>（對方當時的回應），<code>request</code> 可能有當時直接寫在設定裡的權杖。有疑慮時由 webhook 的擁有者自行處理。</li>
 <li>因為冷卻時間、Task 等待刪除或已處理過而沒送出的，<strong>不留紀錄</strong>。</li>
+<li><code>trigger_condition</code> 有 VF 讀不懂的值時，<strong>只略過這一個 webhook</strong>，同一個狀態變化的其他 webhook 照送。略過也不留紀錄，只有 manager 的 log 看得到。</li>
 <li>回應的外殼和<a href="#periodic-trigger">週期觸發</a>相同。</li>
 <li>已知限制：送出紀錄的時間篩選（<code>request_after</code>、<code>request_before</code>、<code>response_after</code>、<code>response_before</code>）目前會回 500，請不要使用。</li>
 <li>已知限制：<code>status_in</code> 與 <code>status_not_in</code> 的狀態名<strong>請用大寫</strong>（例如 <code>DONE</code>）。存檔時小寫也能通過，但比對時區分大小寫：小寫寫在 <code>status_in</code> 永遠不會觸發，寫在 <code>status_not_in</code> 則每次狀態變化都觸發。</li>
-<li>已知限制：<code>exit_code_*</code>、<code>cool_down_time</code> 存檔時不檢查格式。</li>
+<li>已知限制：<code>exit_code_*</code>、<code>cool_down_time</code> 存檔時不檢查格式。<code>cool_down_time</code> 大到換算不成時間（例如 <code>1e18</code>）時，第一次照送，之後每次都被略過。</li>
 </ul>
 <h2 id="payload">輸出資料<a class="headerlink" href="#payload" title="Permanent link">&para;</a></h2>
 <h3 id="output_payload_fullpaths">要讀回的輸出<a class="headerlink" href="#output_payload_fullpaths" title="Permanent link">&para;</a></h3>
@@ -4591,7 +4718,7 @@
 <li><code>'../x' climbs out of /file_exchange_space/ with "..".</code></li>
 <li><code>'/file_exchange_space/' names /file_exchange_space/ itself, not a file in it.</code></li>
 <li><code>3 is a int, not a path.</code></li>
-<li>整個值不是陣列：<code>'a.json' is a str, not a list of paths.</code></li>
+<li>整個值不是陣列（包括 <code>null</code> 與空字串）：<code>output_payload_fullpaths must be a JSON list, e.g. ["/file_exchange_space/out.json"]; got …</code>，見 <a href="#json-fields">JSON 欄位</a>。要清空請送 <code>[]</code></li>
 </ul>
 </li>
 <li>讀回的規則：<ul>
@@ -4606,7 +4733,6 @@
 <p>已知限制：</p>
 <ul>
 <li>畫面上 Output Payload 分頁的「Payload」按鈕預填 <code>/payload/path</code>，不在 <code>/file_exchange_space/</code> 底下，沒改就存會被拒絕。</li>
-<li>經 API 送 <code>null</code> 會得到 500，要清空請送 <code>[]</code>。</li>
 </ul>
 <h3 id="inherit_input_payload">輸出帶上輸入<a class="headerlink" href="#inherit_input_payload" title="Permanent link">&para;</a></h3>
 <p>布林，預設 <code>false</code>。效果和在<a href="#output_payload_fullpaths">要讀回的輸出</a>加 <code>INPUT_PAYLOAD</code> 相同。</p>
@@ -4637,9 +4763,35 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>物件的每個鍵是情境名稱，值是要合併進輸入資料的物件。存檔時不檢查內容結構。</p>
+<p>最上層的每個鍵是情境名稱，值是要合併進輸入資料的物件。在畫面上，寫在 Task 編輯器的 Scenario Payload 分頁。</p>
+<p><strong>值必須是物件。</strong> 寫成別的型別，存檔就拒絕，訊息說出是哪個情境、收到什麼：<code>Each scenario in scenario_payloads must be a JSON object: "test" is a number, "prod" is a string.</code></p>
+<p><strong>最上層的鍵整包取代，不會往下合併。</strong> 值是巢狀的物件時也一樣，所以巢狀的物件要寫完整。例如：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原本的輸入資料</td>
+<td><code>{"date": "20261202", "model": {"name": "wrf", "version": "1.0"}}</code></td>
+</tr>
+<tr>
+<td>情境 <code>test</code></td>
+<td><code>{"model": {"version": "2.0"}}</code></td>
+</tr>
+<tr>
+<td>合併之後</td>
+<td><code>{"date": "20261202", "model": {"version": "2.0"}}</code>：<code>model</code> 整個換掉，<code>name</code> 不見了</td>
+</tr>
+</tbody>
+</table>
+<p>要保留 <code>name</code>，情境要寫成 <code>{"model": {"name": "wrf", "version": "2.0"}}</code>。</p>
+<p><strong>同名的鍵以情境為準</strong>，蓋過執行請求給的值，也蓋過上游的輸出。所以情境只放依環境切換、平常不變的設定，例如映像的版本、要寫到哪個目標；<strong>不要放會隨上游輸出改變的值</strong>，否則這個 Task 每次拿到的都是情境裡寫死的那一個。這一點由你自己把關，VF 不會提醒。</p>
+<p><strong>匯出、匯入 Flow 時保留</strong> <code>operation_scenario</code> 與 <code>scenario_payloads</code>。可以在一個 Task 裡把各環境的設定都寫成情境，匯出後匯入到各個環境，再把 <code>operation_scenario</code> 改成那個環境的，見<a href="../../usage/flows-and-tasks/#import">匯入</a>。</p>
 <p>情境只合併進<strong>這個 Task</strong> 的輸入資料，不會自動傳給下游；要讓下游也拿到，在<a href="#output_payload_fullpaths">要讀回的輸出</a>加 <code>INPUT_PAYLOAD</code>。</p>
-<p>已知限制：畫面上的 Scenario Payload 分頁目前<strong>無法設定這個欄位</strong>（畫面送出的欄位名和 API 不一致，會被忽略），請用 API 設定。</p>
 <h2 id="other">其他<a class="headerlink" href="#other" title="Permanent link">&para;</a></h2>
 <h3 id="rerun_policy">重跑規則<a class="headerlink" href="#rerun_policy" title="Permanent link">&para;</a></h3>
 <p>TI 失敗時，VF 依這個規則決定要不要自動重跑。</p>
@@ -4677,11 +4829,11 @@
 </ul>
 </li>
 <li>狀態名不分大小寫。存檔時接受的狀態：<code>CREATED</code>、<code>DONE</code>、<code>DONE_WITH_ERROR</code>、<code>FAILED_TO_CREATE</code>、<code>FAILED_TO_ISSUE</code>、<code>FAILED_TO_REAP</code>、<code>FAILED_TO_RUN</code>、<code>FAILED_TO_SCHEDULE</code>、<code>ISSUED</code>、<code>JOB_MISSING</code>、<code>NORMAL_STOP</code>、<code>PENDING_TO_ISSUE</code>、<code>PENDING_TO_SCHEDULE</code>、<code>RUNNING</code>、<code>SCHEDULED</code>。</li>
-<li>錯誤：<code>rerun_policy['status'] must be a list of status names, got ...</code>、<code>rerun_policy['status'] names statuses that do not exist: [...]. ...</code></li>
+<li>錯誤：<code>rerun_policy['status'] must be a list of status names, got ...</code>、<code>rerun_policy['status'] names statuses that do not exist: [...]. ...</code>；整個值不是物件（包括 <code>null</code> 與空字串）時見 <a href="#json-fields">JSON 欄位</a>，要用預設值請送 <code>{}</code></li>
 <li>在畫面上手動 RERUN 不受這個規則限制，但手動重跑也算進重跑次數：手動重跑過一次之後，依預設的 <code>max_attempts: 1</code>，這個 TI 就不會再自動重跑。</li>
 <li>平台可以整個關閉自動重跑。</li>
 </ul>
-<p>已知限制：<code>delay</code> 與 <code>max_attempts</code> 存檔時不檢查型別；<code>delay</code> 寫成文字會在自動重跑時出錯。經 API 送 <code>null</code> 會得到 500，要用預設值請送 <code>{}</code>。</p>
+<p>已知限制：<code>delay</code> 與 <code>max_attempts</code> 存檔時不檢查型別；<code>delay</code> 寫成文字會在自動重跑時出錯。</p>
 <h3 id="incompatible">互斥<a class="headerlink" href="#incompatible" title="Permanent link">&para;</a></h3>
 <p><code>incompatible</code> 列出不要和這個 Task 排在<strong>同一個節點</strong>上執行的 Task（不是「不同時執行」）。執行時，VF 依它產生 Pod 反親和條款（以節點為單位、跨所有 namespace），附加在你自己寫的 affinity 之後。</p>
 <p>已知限制：目前<strong>無法設定</strong>。畫面上有 incompatible 分頁，但 API 不接受這個欄位，送出會被忽略；只能讀到既有的值。</p>

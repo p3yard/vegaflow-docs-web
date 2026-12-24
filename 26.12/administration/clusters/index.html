@@ -3658,7 +3658,7 @@ k8s/tools/vegaflow-objects.sh<span class="w"> </span>--context<span class="w"> <
 </tbody>
 </table>
 <ul>
-<li>畫面最多等 40 秒左右：要趕在瀏覽器與 manager 之間的逾時之前回答。</li>
+<li>畫面最多等 40 秒左右：要趕在瀏覽器與 manager 之間的逾時之前回答。Pod 從建立到開始執行每次都超過這個時間的叢集，畫面一直會是 inconclusive；這時改用<a href="#cli">指令列</a>的 <code>preflight --slug &lt;叢集&gt; --namespace &lt;namespace&gt;</code>，它最多等 180 秒。</li>
 <li><strong>結果不會存下來</strong>，儲存有任何變動之後要重跑。</li>
 <li><code>Check VegaFlow's own mount</code> 先確認 VF 自己的掛載點真的寫得進去。這一端壞了，<code>Verify FISS</code> 的失敗和那座叢集無關，畫面會停用它。</li>
 </ul>

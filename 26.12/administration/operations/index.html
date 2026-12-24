@@ -2360,6 +2360,7 @@
 <li><code>refused API key with prefix "&lt;前 12 個字元&gt;" (unknown, revoked or expired)</code>：有人拿不認得、已撤銷或已過期的 key 呼叫。用 prefix 在 API Access 頁找出是哪一把。訊息若說「not in VegaFlow API key format」，多半是某座叢集的 TI pod watcher 還拿著很舊的憑證。</li>
 <li><code>OIDC sign-in refused: sso_error=&lt;代碼&gt; provider=&lt;slug&gt;</code>：單一登入失敗，代碼的意思見<a href="../sign-in-methods/">登入方式</a>。</li>
 <li><code>Sandbox ticket issued: cluster=… user=… action=…</code>：有人用 kubectl 沙盒對某座叢集開了終端機。</li>
+<li><code>task_instance webhook &lt;id&gt; skipped for event &lt;事件 id&gt;: its condition could not be read, …</code>（Flow webhook 是 <code>flow_instance webhook</code>）：這個 webhook 的觸發條件有 VF 讀不懂的值，被略過了；其他 webhook 照送。它的擁有者在畫面上看不到，請用這個 id 找出是哪一個，請他們改 <code>trigger_condition</code>。行尾是例外的型別與程式的位置，不含條件的內容。</li>
 </ul>
 <p>只能在資料庫裡看的紀錄（以 <code>kubectl -n vegaflow exec vegaflow-db-0 -- psql -U vegaflow -d vegaflow</code> 查；<code>-U</code>、<code>-d</code> 是部署設定的 <code>VEGAFLOW_DB_USER</code>、<code>VEGAFLOW_DB_NAME</code>，隨附的值都是 <code>vegaflow</code>）：</p>
 <table>

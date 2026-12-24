@@ -2354,7 +2354,7 @@
 </tr>
 <tr>
 <td><code>Input payload template</code></td>
-<td>每次執行的輸入資料。新增時從這個 Task <strong>最新一個 TI 的輸入資料</strong>開始，因為 Task 本身沒有輸入資料；從沒執行過的 Task 從 <code>{}</code> 開始</td>
+<td>每次執行的輸入資料。新增時從這個 Task <strong>最新一個 TI 的輸入資料</strong>開始，因為 Task 本身沒有輸入資料；從沒執行過的 Task 從 <code>{}</code> 開始。不是合法的 JSON 時寫 <code>Not valid JSON yet.</code>，<code>save</code> 不能按</td>
 </tr>
 <tr>
 <td><code>Rendered</code></td>
@@ -2461,7 +2461,7 @@
 <h3 id="webhook-list">清單<a class="headerlink" href="#webhook-list" title="Permanent link">&para;</a></h3>
 <p>側欄 <code>Hook of this Flow</code> 或 <code>Hook of this Task</code> 列出 <code>ID</code> 與 <code>Name</code>，底下 <code>add new hook</code> 新增。點 <code>ID</code> 看一個 webhook：<code>Description</code>、<code>Trigger Condition</code>、<code>Request Template</code>，以及 <code>Edit</code>、<code>Delete</code>。</p>
 <h3 id="webhook-edit">新增與修改<a class="headerlink" href="#webhook-edit" title="Permanent link">&para;</a></h3>
-<p>對話框有三個分頁：</p>
+<p>對話框有四個分頁：</p>
 <table>
 <thead>
 <tr>
@@ -2491,7 +2491,13 @@
 <p>選單裡的狀態名由伺服器提供，Flow webhook 列 FI 的狀態，Task webhook 列 TI 的狀態。選單要先按 <code>status in</code> 或 <code>status not in</code> 才能用，否則寫著 <code>add 'status_in' above to use it</code>。<strong>為什麼</strong>：狀態名是固定的一組，不存在的名稱永遠比對不到，webhook 就永遠不送；從清單挑才不會打錯。存檔時伺服器也會檢查 <code>status_in</code>、<code>status_not_in</code>：有不存在的狀態名就拒絕存檔（400），訊息列出有效的名稱。</p>
 <p><strong>狀態名一律寫大寫</strong>，例如 <code>DONE_WITH_ERROR</code>。檢查時不分大小寫，所以經 API 寫的小寫名稱存得進去；但觸發時比對分大小寫：小寫寫在 <code>status_in</code> 永遠不成立，寫在 <code>status_not_in</code> 則<strong>每次狀態變化都成立</strong>。從選單挑的一定是大寫。</p>
 <p><strong>幾個條件是「或」</strong>：設了好幾個條件（<code>status_in</code>、<code>status_not_in</code>、<code>exit_code_eq</code>、<code>exit_code_ne</code>）時，任何一個成立就送出。結束碼的兩個條件只對 Task webhook 有作用，而且要知道結束碼才會成立。例如 <code>{"status_in": ["DONE_WITH_ERROR"], "exit_code_eq": 137}</code>，每次 <code>DONE_WITH_ERROR</code> 都送，結束碼是 137 的任何狀態變化也送。<strong>沒有「且」的寫法</strong>，「只在某種失敗、而且結束碼是 137 時才通知」做不到；要這樣篩，在接收端判斷（範本可以把狀態與結束碼放進請求，見下）。</p>
-<p>按 <code>submit</code> 存檔。</p>
+<p>按 <code>submit</code> 存檔。<code>Request Template</code> 與 <code>Trigger Condition</code> 送出的就是畫面上的文字：</p>
+<ul>
+<li><strong>不是合法的 JSON，或清空時，不會存</strong>。編輯器下方寫出錯在哪裡，分頁標題出現警告圖示；照樣按 <code>submit</code>，伺服器拒絕並說明原因。對話框留著，包括 <code>Secrets</code> 分頁填好的值，改好直接再送。原本存著的 webhook 不變。</li>
+<li><code>Trigger Condition</code> 不要任何條件時寫 <code>{}</code>；這樣的 webhook 永遠不會送。<code>Request Template</code> 至少要有 <code>url</code>。</li>
+<li><strong>內容不合法時不要按按鈕、開關或狀態選單</strong>：它們在<strong>上一次合法</strong>的內容上改，再重寫整個編輯器，打到一半的文字會不見。先把 JSON 改對再按。</li>
+</ul>
+<p>訊息的全文見 <a href="../../reference/task/#json-fields">JSON 欄位</a>。</p>
 <h3 id="webhook-pitfalls">要注意的地方<a class="headerlink" href="#webhook-pitfalls" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>權杖、密碼放在 <code>Secrets</code>，不要直接寫在範本裡。</strong> 範本用 <code>{{ secrets.&lt;名稱&gt; }}</code> 引用，例如 <code>"header": {"Authorization": "Bearer {{ secrets.token }}"}</code>。送出時才代入真的值；送出紀錄裡一律是 <code>[secret: &lt;名稱&gt;]</code>。值存檔之後讀不回來，只能換值或刪除。Basic 認證要自己把 <code>帳號:密碼</code> 轉成 base64 存成秘密，寫法見 <a href="../../reference/task/#task-webhook-secrets">Task 設定規格的秘密</a>。</li>
@@ -2503,6 +2509,7 @@
 <li><strong>能改 webhook 的人就能決定秘密送到哪裡。</strong> 秘密讀不回來，防的是只能看的 Viewer；Editor 把網址改成自己的伺服器，下一次送出就拿到秘密。</li>
 <li><strong><code>url</code> 要自己填完整的網址。</strong> <code>POST</code>、<code>GET</code> 按鈕只寫入空字串。網址要代入秘密的值展開後才知道完不完整，所以存檔時不檢查；不完整時觸發不會送出，只在送出紀錄裡記下原因。畫面上看不到送出紀錄（見<a href="#known-limits">已知限制</a>），要用 API 查：<code>GET /api/ui/task_webhook_instance_list_data/?task_webhook_id=&lt;id&gt;</code> 或 <code>GET /api/ui/flow_webhook_instance_list_data/?flow_webhook_id=&lt;id&gt;</code>。</li>
 <li><strong>沒有挑狀態就不會送。</strong> 按了 <code>status in</code> 卻沒有挑狀態，清單是空的，這個條件永遠不成立。所有條件都沒設，webhook 永遠不送。</li>
+<li><strong>條件裡有 VF 讀不懂的值時，只略過這一個 webhook，其他的照送。</strong> 存檔會檢查條件是不是物件、狀態名對不對，但不檢查數字的大小：例如 <code>cool_down_time</code> 寫成大得不合理的數字，存得進去，第一次照送，之後就每次都略過。被略過時<strong>畫面與送出紀錄都看不到，也不會通知你</strong>，只有 manager 的 log 會留一行錯誤。webhook 該送卻沒送、送出紀錄也沒有時，先檢查條件，再請管理者<a href="../../administration/operations/#logs">查 log</a>。</li>
 <li><strong>只看建立之後的狀態變化。</strong> 建立 webhook 之前已經發生的狀態變化不會補送。</li>
 <li><strong>預設一小時最多送一次。</strong> 沒設 <code>cool_down_time</code> 時冷卻時間是 3600 秒；要每次都送，設成 0。冷卻期間被壓下的狀態變化不留紀錄。</li>
 <li><strong>失敗不重試。</strong> 對方當下沒有回應，這一次就錯過了。</li>

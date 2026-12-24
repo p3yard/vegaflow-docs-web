@@ -2508,7 +2508,15 @@
 <ul>
 <li>點資料夾進入，點檔案在右側預覽。上方的路徑可以點回上層。</li>
 <li>一個資料夾最多列出 1000 筆，超過時說 <code>Showing the first N of M entries.</code>。</li>
-<li><strong>預覽</strong>最多 1 MiB，一律當純文字顯示；<code>.json</code> 會排版。看起來不是文字的檔案要下載。<strong>為什麼</strong>：Task 可以寫出 HTML 或 SVG 檔，如果照原本的型態從 VF 的網址送出，檔案裡的 script 會帶著看的人的登入身分執行。</li>
+<li><strong>圖片預覽</strong>：PNG、JPEG、GIF、WebP、SVG、BMP、AVIF 直接顯示成圖，依副檔名判斷，不分大小寫。<ul>
+<li>圖會縮到預覽區的大小；點一下（或用鍵盤選到圖，按 Enter）切換成原尺寸，再點一下縮回去。</li>
+<li>最多 20 MiB，而且不超過下載上限。超過時說 <code>Over the image preview limit of 20.0 MiB — download it instead.</code>。</li>
+<li>瀏覽器完全讀不出來時（檔案損壞、空檔，或其實不是圖），說 <code>This image could not be shown.</code>，可以下載下來檢查。</li>
+<li><strong>還沒寫完的圖通常沒有訊息</strong>，只會缺一塊或整片空白。等 Task 寫完，按對話框右上角的重新讀取鈕（滑鼠移上去說 <code>Read the folder again</code>），再點一次那個檔案。</li>
+<li>TIFF（包括 GeoTIFF）瀏覽器畫不出來，只能下載。</li>
+</ul>
+</li>
+<li><strong>其他檔案的預覽</strong>最多 1 MiB，一律當純文字顯示；<code>.json</code> 會排版。看起來不是文字的檔案要下載。<strong>為什麼</strong>：Task 可以寫出 HTML 或 SVG 檔，如果照原本的型態從 VF 的網址送出，檔案裡的 script 會帶著看的人的登入身分執行。SVG 預覽時只當成圖來畫，裡面的 script 不會執行。</li>
 <li><strong>下載</strong>的上限預設 100 MiB，由部署設定 <code>VEGAFLOW_FISS_BROWSE_DOWNLOAD_LIMIT_MB</code>（單位是 MiB）決定（見<a href="../../installation/configuration/#common">部署設定</a>），不在 Admin Center 裡。超過時要直接從共享儲存讀。</li>
 <li>符號連結只列出它指向哪裡，不能打開，也不會被跟隨。管線、裝置等不是檔案也不是資料夾的項目，只列出名稱。</li>
 </ul>
