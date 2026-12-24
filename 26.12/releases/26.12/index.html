@@ -2956,7 +2956,7 @@
 <li><strong>manager 與 Task 的 Pod 用不同的 UID 時，共享儲存檢查（Verify FISS）得不到結果</strong>：<ul>
 <li>探測 Pod 沒有權限寫回確認檔，所以共享儲存正常也是 inconclusive。OpenShift 就是這種環境，這是 <a href="#v26-12-2-known-issues">26.12.2 的已知問題</a>之一。</li>
 <li>現在每次檢查都會先開放探測用的資料夾，舊版留下的也會一起修好，不用手動處理。實際的 Task 本來就不受影響。</li>
-<li><strong>驗證的範圍</strong>：在 UID 不同的 Kubernetes 測試叢集上，畫面與指令列都得到 pass；<strong>還沒有在 OpenShift 上確認過</strong>。升級之後，請在你的叢集上各跑一次。</li>
+<li><strong>驗證的範圍</strong>：在 UID 不同的 Kubernetes 測試叢集，與一座 OpenShift 叢集上，畫面與指令列都得到 pass。升級之後，請在你的叢集上各跑一次。</li>
 <li>見<a href="../../administration/clusters/#verify-fiss">共享儲存檢查</a>。</li>
 </ul>
 </li>
